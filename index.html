@@ -738,6 +738,14 @@ body::before{
 }
 .leaflet-control-attribution a{color:#2f6b57;text-decoration:none}
 
+/* ===== أسماء المناطق كبيرة جوّه المنطقة ===== */
+.z-name{background:none;border:none}
+.z-name span{
+  display:inline-block;white-space:nowrap;font-weight:800;line-height:1;
+  letter-spacing:.2px;pointer-events:none;transform-origin:50% 50%;
+  text-shadow:0 0 5px rgba(255,253,247,.92),0 0 11px rgba(255,253,247,.62);
+}
+
 /* ===== دبوس نابض + تراكب أنعم للمناطق ===== */
 .z-pin{background:none;border:none}
 .z-pin i{
@@ -1551,14 +1559,107 @@ function initLeaflet() {
         }).addTo(lmap);
         lpolys.push({ branch: z.branch, layer: poly });
     });
-    LABELS.forEach(function (b) {
-        L.tooltip({ permanent: true, direction: 'center', className: 'zone-tip', interactive: false, opacity: 1 })
-            .setLatLng([b.lat, b.lon])
-            .setContent('<span style="color:' + b.color + '">' + b.name + '</span>')
-            .addTo(lmap);
-    });
+    lmap.on('zoomend moveend', placeLabels);
     zMap.style.display = 'none';
     return true;
+}
+
+/* ---------- أسماء المناطق كبيرة جوّه كل منطقة، على محورها الطويل ---------- */
+var lnames = [], lnameB = {};
+function shadeHex(hex, f) {
+    var m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
+    if (!m) return hex;
+    var v = parseInt(m[1], 16);
+    var r = Math.round(((v >> 16) & 255) * f), g = Math.round(((v >> 8) & 255) * f), b = Math.round((v & 255) * f);
+    return 'rgb(' + r + ',' + g + ',' + b + ')';
+}
+function pipPts(x, y, pts) {
+    var inside = false, i, j;
+    for (i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+        var xi = pts[i].x, yi = pts[i].y, xj = pts[j].x, yj = pts[j].y;
+        if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) inside = !inside;
+    }
+    return inside;
+}
+function segD(px, py, ax, ay, bx, by) {
+    var dx = bx - ax, dy = by - ay, d2 = dx * dx + dy * dy, t = 0;
+    if (d2 > 0) { t = ((px - ax) * dx + (py - ay) * dy) / d2; t = Math.max(0, Math.min(1, t)); }
+    var qx = ax + t * dx, qy = ay + t * dy;
+    return Math.sqrt((px - qx) * (px - qx) + (py - qy) * (py - qy));
+}
+function placeLabels() {
+    if (!lmap || !lmap._loaded) return;
+    lnames.forEach(function (o) { try { lmap.removeLayer(o); } catch (e) { } });
+    lnames = []; lnameB = {};
+    var seen = {};
+    ZONES.forEach(function (z) {
+        if (seen[z.branch]) return;
+        seen[z.branch] = 1;
+        var name = String(z.branch).replace(/^\s*فرع\s+/, '').trim();
+        var pts = z.outer.map(function (p) { return lmap.latLngToLayerPoint([p[1], p[0]]); });
+        if (pts.length < 3) return;
+        var n = pts.length, cx = 0, cy = 0, i, dx, dy;
+        for (i = 0; i < n; i++) { cx += pts[i].x; cy += pts[i].y; }
+        cx /= n; cy /= n;
+        var sxx = 0, syy = 0, sxy = 0;
+        for (i = 0; i < n; i++) { dx = pts[i].x - cx; dy = pts[i].y - cy; sxx += dx * dx; syy += dy * dy; sxy += dx * dy; }
+        sxx /= n; syy /= n; sxy /= n;
+        var th = 0.5 * Math.atan2(2 * sxy, sxx - syy);
+        var ux = Math.cos(th), uy = Math.sin(th);
+        var minU = 1e9, maxU = -1e9, minV = 1e9, maxV = -1e9, u, v;
+        for (i = 0; i < n; i++) {
+            dx = pts[i].x - cx; dy = pts[i].y - cy;
+            u = dx * ux + dy * uy; v = -dx * uy + dy * ux;
+            if (u < minU) minU = u; if (u > maxU) maxU = u;
+            if (v < minV) minV = v; if (v > maxV) maxV = v;
+        }
+        var len = Math.max(1, maxU - minU), wid = Math.max(1, maxV - minV);
+        var ang = th * 180 / Math.PI;
+        if (ang > 90) ang -= 180; else if (ang < -90) ang += 180;
+        var chars = Math.max(3, name.length);
+        var fs = Math.min(len * 0.74 / (chars * 0.62), wid * 0.62);
+        fs = Math.max(10, Math.min(fs, 30));
+        var px = cx, py = cy, best = -1, gi, gj, gx, gy, md, k2;
+        for (gi = 1; gi <= 13; gi++) {
+            gx = cx - len / 2 + len * gi / 14 + 0;
+            for (gj = 1; gj <= 13; gj++) {
+                gy = cy - wid / 2 + wid * gj / 14;
+                if (!pipPts(gx, gy, pts)) continue;
+                md = 1e9;
+                for (k2 = 0; k2 < n; k2++) {
+                    var a1 = pts[k2], b1 = pts[(k2 + 1) % n];
+                    var d1 = segD(gx, gy, a1.x, a1.y, b1.x, b1.y);
+                    if (d1 < md) md = d1;
+                }
+                if (md > best) { best = md; px = gx; py = gy; }
+            }
+        }
+        var ll = lmap.layerPointToLatLng(L.point(px, py));
+        var mk = L.marker(ll, {
+            icon: L.divIcon({
+                className: 'z-name',
+                html: '<span style="font-size:' + fs.toFixed(1) + 'px;transform:rotate(' + ang.toFixed(1) + 'deg);color:' + shadeHex(z.color, .55) + '">' + name + '</span>',
+                iconSize: [0, 0]
+            }),
+            interactive: false, keyboard: false
+        }).addTo(lmap);
+        mk._ax = { ux: ux, uy: uy, len: len, ll: ll };
+        lnames.push(mk); lnameB[z.branch] = mk;
+    });
+    nudgeLabels(lastPt, lastInside);
+}
+function nudgeLabels(pt, inside) {
+    if (!lmap) return;
+    Object.keys(lnameB).forEach(function (k) {
+        var mk = lnameB[k], el = mk.getElement ? mk.getElement() : null;
+        if (!el) return;
+        el.style.transition = 'opacity .18s';
+        if (!pt || !inside || inside.indexOf(k) < 0) { el.style.opacity = ''; return; }
+        var mp = lmap.latLngToLayerPoint([pt.lat, pt.lon]);
+        var c = lmap.latLngToLayerPoint(mk._ax.ll);
+        var d = Math.sqrt(Math.pow(mp.x - c.x, 2) + Math.pow(mp.y - c.y, 2));
+        el.style.opacity = d < 64 ? '0' : '';
+    });
 }
 
 var ZB = null;
