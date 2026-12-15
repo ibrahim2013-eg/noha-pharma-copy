@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>شركة النها فارما - نسخ البيانات</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            color: #2d3748;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .container {
+            max-width: 650px;
+            margin: 20px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+        .main-title {
+            color: #1a365d;
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #e2e8f0;
+            padding-bottom: 12px;
+        }
+        .section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            text-align: right;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+        .section-title {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 15px;
+            color: #4a5568;
+            font-size: 1.05rem;
+        }
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: flex-start;
+        }
+        .copy-btn {
+            display: inline-block;
+            padding: 12px 20px;
+            color: #fff;
+            background-color: #6b46c1; /* لون بنفسجي مميز للإنستاباي */
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.15s ease;
+            border: none;
+            font-size: 0.95rem;
+            -webkit-appearance: none;
+            touch-action: manipulation;
+        }
+        .copy-btn:active {
+            background-color: #553c9a;
+            transform: scale(0.97);
+        }
+        .copy-link {
+            color: #2b6cb0;
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: inline-block;
+            margin-top: 5px;
+            padding: 6px 4px;
+            touch-action: manipulation;
+        }
+        .copy-link:active {
+            color: #1a365d;
+        }
+        .open-link {
+            color: #2f855a;
+        }
+        .open-link:active {
+            color: #22543d;
+        }
+        .open-link .shortcut-badge {
+            background-color: #f0fff4;
+            color: #2f855a;
+            border: 1px solid #c6f6d5;
+        }
+        /* شارة رقم الاختصار (Ctrl + رقم) */
+        .shortcut-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            margin-inline-end: 6px;
+            background-color: rgba(255,255,255,0.25);
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            vertical-align: middle;
+        }
+        .copy-link .shortcut-badge {
+            background-color: #ebf4ff;
+            color: #2b6cb0;
+            border: 1px solid #bee3f8;
+        }
+        .shortcuts-hint {
+            margin-top: 22px;
+            font-size: 0.8rem;
+            color: #a0aec0;
+        }
+        /* تصميم إشعار النسخ السفلي */
+        .toast {
+            visibility: hidden;
+            min-width: 250px;
+            max-width: 85vw;
+            background-color: #1a202c;
+            color: #fff;
+            text-align: center;
+            border-radius: 8px;
+            padding: 14px;
+            position: fixed;
+            z-index: 1000;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .toast.show {
+            visibility: visible;
+            animation: fadein 0.4s, fadeout 0.4s 2.6s;
+        }
+        .toast.error {
+            background-color: #9b2c2c;
+        }
+        @keyframes fadein {
+            from {bottom: 0; opacity: 0;}
+            to {bottom: 30px; opacity: 1;}
+        }
+        @keyframes fadeout {
+            from {bottom: 30px; opacity: 1;}
+            to {bottom: 0; opacity: 0;}
+        }
+        /* منطقة نسخ احتياطية تظهر لو النسخ التلقائي اتمنع من المتصفح */
+        .manual-copy-box {
+            display: none;
+            margin-top: 15px;
+            text-align: right;
+        }
+        .manual-copy-box.show {
+            display: block;
+        }
+        .manual-copy-box textarea {
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 140px;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e0;
+            font-family: inherit;
+            font-size: 0.9rem;
+            direction: rtl;
+            resize: vertical;
+        }
+        .manual-copy-hint {
+            font-size: 0.8rem;
+            color: #718096;
+            margin-top: 6px;
+        }
+        .branch-numbers {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .branch-numbers-item {
+            background-color: #f7fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 0.95rem;
+            direction: rtl;
+        }
+        .branch-numbers-item strong {
+            color: #1a365d;
+        }
+        .header-illustration {
+            font-size: 2.4rem;
+            margin-bottom: 6px;
+            line-height: 1;
+        }
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .quick-btn {
+            flex: 1;
+            min-width: 140px;
+            padding: 14px 16px;
+            border-radius: 10px;
+            border: none;
+            color: #fff;
+            font-weight: bold;
+            font-size: 0.95rem;
+            cursor: pointer;
+            touch-action: manipulation;
+            text-align: center;
+            -webkit-appearance: none;
+        }
+        .quick-btn.location-all {
+            background-color: #2f855a;
+        }
+        .quick-btn.location-all:active {
+            background-color: #22543d;
+        }
+        .quick-btn.instapay-all {
+            background-color: #6b46c1;
+        }
+        .quick-btn.instapay-all:active {
+            background-color: #553c9a;
+        }
+        .branch-list {
+            display: flex;
+            flex-direction: column;
+        }
+        .branch-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 12px 0;
+            border-bottom: 1px solid #edf2f7;
+        }
+        .branch-row:last-child {
+            border-bottom: none;
+        }
+        .branch-name {
+            font-weight: bold;
+            color: #1a365d;
+            font-size: 0.98rem;
+        }
+        .branch-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .mini-btn {
+            padding: 9px 14px;
+            border-radius: 8px;
+            border: none;
+            font-weight: bold;
+            font-size: 0.85rem;
+            cursor: pointer;
+            color: #fff;
+            touch-action: manipulation;
+            -webkit-appearance: none;
+        }
+        .mini-btn.instapay {
+            background-color: #6b46c1;
+        }
+        .mini-btn.instapay:active {
+            background-color: #553c9a;
+        }
+        .mini-btn.location {
+            background-color: #2f855a;
+        }
+        .mini-btn.location:active {
+            background-color: #22543d;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-illustration">🏥📞💊</div>
+    <div class="main-title">📋 نظام نسخ بيانات فروع شركة النها فارما</div>
+
+    <!-- 0. أزرار سريعة لكل الفروع دفعة واحدة -->
+    <div class="section">
+        <span class="section-title">⚡ اضغط لنسخ بيانات كل الفروع دفعة واحدة:</span>
+        <div class="quick-actions">
+            <button class="quick-btn location-all" onclick="copyLocations()">📍 Location كل الفروع</button>
+            <button class="quick-btn instapay-all" onclick="copyAllInstapay()">📱 Instapay كل الفروع</button>
+        </div>
+    </div>
+
+    <!-- 1. قسم الفروع: Instapay + Location لكل فرع -->
+    <div class="section">
+        <span class="section-title">🏬 اضغط على Instapay لنسخ بيانات التحويل الخاصة بالفرع، أو Location لنسخ رابط موقعه:</span>
+        <div class="branch-list">
+            <div class="branch-row">
+                <span class="branch-name">💜 فرع البنفسج</span>
+                <div class="branch-actions">
+                    <button class="mini-btn instapay" onclick="copyBranchData('البنفسج')"><span class="shortcut-badge">Ctrl+1</span>Instapay</button>
+                    <button class="mini-btn location" onclick="copyBranchLocation('البنفسج')">Location</button>
+                </div>
+            </div>
+            <div class="branch-row">
+                <span class="branch-name">💜 فرع الخامس - الحي الثاني</span>
+                <div class="branch-actions">
+                    <button class="mini-btn instapay" onclick="copyBranchData('الخامس')"><span class="shortcut-badge">Ctrl+2</span>Instapay</button>
+                    <button class="mini-btn location" onclick="copyBranchLocation('الخامس')">Location</button>
+                </div>
+            </div>
+            <div class="branch-row">
+                <span class="branch-name">💜 فرع وايتس (فرع المحكمة)</span>
+                <div class="branch-actions">
+                    <button class="mini-btn instapay" onclick="copyBranchData('المحكمة')"><span class="shortcut-badge">Ctrl+3</span>Instapay</button>
+                    <button class="mini-btn location" onclick="copyBranchLocation('المحكمة')">Location</button>
+                </div>
+            </div>
+            <div class="branch-row">
+                <span class="branch-name">💜 فرع اللوتس</span>
+                <div class="branch-actions">
+                    <button class="mini-btn instapay" onclick="copyBranchData('اللوتس')"><span class="shortcut-badge">Ctrl+4</span>Instapay</button>
+                    <button class="mini-btn location" onclick="copyBranchLocation('اللوتس')">Location</button>
+                </div>
+            </div>
+            <div class="branch-row">
+                <span class="branch-name">💜 فرع الجزيرة</span>
+                <div class="branch-actions">
+                    <button class="mini-btn instapay" onclick="copyBranchData('الجزيرة')"><span class="shortcut-badge">Ctrl+5</span>Instapay</button>
+                    <button class="mini-btn location" onclick="copyBranchLocation('الجزيرة')">Location</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. قسم شيت التحويل (فتح رابط - مش نسخ) -->
+    <div class="section">
+        <span class="section-title">📊 اضغط على الكلمة بالأسفل لتحويلك لشيت التحويل من فرع الأول:</span>
+        <span class="copy-link open-link" onclick="openTransferSheet()">شيت التحويل</span>
+    </div>
+
+    <!-- 3. قسم كارت مركز التمريض -->
+    <div class="section">
+        <span class="section-title">🩺 اضغط على الكلمة بالأسفل لنسخ بيانات كارت مركز التمريض للخدمات المنزلية:</span>
+        <span class="copy-link" onclick="copyNursingCard()">كارت التمريض</span>
+    </div>
+
+    <!-- 4. قسم أرقام التواصل -->
+    <div class="section">
+        <span class="section-title">📞 اضغط على الكلمة بالأسفل لنسخ أرقام التواصل معنا لطلب الأوردرات:</span>
+        <span class="copy-link" onclick="copyOurNumbers()">أرقامنا</span>
+    </div>
+
+    <!-- 6. قسم رقم الـ HR -->
+    <div class="section">
+        <span class="section-title">🧑‍💼 اضغط على الكلمة بالأسفل لنسخ رقم الـ HR:</span>
+        <span class="copy-link" onclick="copyHR()">رقم الـ HR</span>
+    </div>
+
+    <!-- 7. قسم أرقام الفروع للتواصل معها -->
+    <div class="section">
+        <span class="section-title">☎️ أرقام الفروع للتواصل معها:</span>
+        <div class="branch-numbers">
+            <div class="branch-numbers-item">
+                <strong>فرع التجمع الأول:</strong> 23080825 — 01153511058 — 01123431446
+            </div>
+            <div class="branch-numbers-item">
+                <strong>فرع التجمع الخامس:</strong> 25648235 — 01288939739
+            </div>
+            <div class="branch-numbers-item">
+                <strong>فرع اللوتس:</strong> 01119022376
+            </div>
+            <div class="branch-numbers-item">
+                <strong>فرع وايتس:</strong> 01009324203
+            </div>
+            <div class="branch-numbers-item">
+                <strong>فرع الجزيرة:</strong> 01098795167
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. قسم رقم الـ Deposit -->
+    <div class="section">
+        <span class="section-title">💰 اضغط على الرقم بالأسفل لنسخ رقم الـ Deposit:</span>
+        <span class="copy-link" onclick="copyDeposit()">01119022564</span>
+    </div>
+
+    <div class="shortcuts-hint">💡 يمكنك استخدام اختصارات لوحة المفاتيح Ctrl+1 إلى Ctrl+5 لنسخ بيانات الفروع بسرعة بدون فأرة</div>
+
+    <!-- صندوق النسخ اليدوي الاحتياطي (يظهر تلقائيًا فقط لو النسخ التلقائي اتمنع) -->
+    <div id="manualCopyBox" class="manual-copy-box">
+        <textarea id="manualCopyText" readonly onclick="this.select()"></textarea>
+        <div class="manual-copy-hint">تعذّر النسخ التلقائي على متصفحك — اضغط مطولاً على النص بالأعلى ثم اختر "تحديد الكل" و"نسخ"</div>
+    </div>
+</div>
+
+<!-- إشعار تم النسخ بنجاح -->
+<div id="toast" class="toast">📋 تم نسخ النص بنجاح إلى الحافظة!</div>
+
+<script>
+    // إظهار إشعار للمستخدم (نجاح أو خطأ)
+    function showToast(message, isError) {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.className = isError ? "toast show error" : "toast show";
+        setTimeout(function () {
+            toast.className = toast.className.replace("show", "").trim();
+        }, 3000);
+    }
+
+    // طريقة النسخ الاحتياطية القديمة (تعمل حتى بدون HTTPS وبدون Clipboard API،
+    // وهي التي تشتغل فعليًا لو الصفحة اتفتحت كملف مباشرة من الهاتف)
+    function legacyCopy(text) {
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        // تثبيت العنصر خارج الشاشة المرئية بدون إخفائه فعليًا (display:none يمنع select على بعض المتصفحات)
+        textArea.style.position = "fixed";
+        textArea.style.top = "0";
+        textArea.style.left = "0";
+        textArea.style.width = "1px";
+        textArea.style.height = "1px";
+        textArea.style.padding = "0";
+        textArea.style.border = "none";
+        textArea.style.outline = "none";
+        textArea.style.boxShadow = "none";
+        textArea.style.background = "transparent";
+        textArea.style.fontSize = "16px"; // يمنع تكبير الصفحة تلقائيًا على آيفون
+        document.body.appendChild(textArea);
+
+        textArea.focus();
+        textArea.select();
+        textArea.setSelectionRange(0, textArea.value.length); // ضروري لأجهزة آيفون
+
+        let success = false;
+        try {
+            success = document.execCommand("copy");
+        } catch (err) {
+            success = false;
+        }
+
+        document.body.removeChild(textArea);
+        return success;
+    }
+
+    // إظهار صندوق النسخ اليدوي كحل أخير لو كل الطرق فشلت
+    function showManualCopyFallback(text) {
+        const box = document.getElementById("manualCopyBox");
+        const area = document.getElementById("manualCopyText");
+        area.value = text;
+        box.className = "manual-copy-box show";
+        area.focus();
+        area.select();
+        box.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    // الدالة العامة لنسخ أي نص - تجرب الطريقة الحديثة أولاً ثم القديمة ثم الحل اليدوي
+    function executeCopy(textToCopy) {
+        // الطريقة الحديثة تعمل فقط في سياق آمن (https) وليس عند فتح ملف محلي (file://)
+        if (window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(textToCopy).then(function () {
+                showToast("📋 تم نسخ النص بنجاح إلى الحافظة!", false);
+            }).catch(function () {
+                // فشلت الطريقة الحديثة (مثلاً المستخدم رفض الإذن) -> جرّب القديمة
+                if (legacyCopy(textToCopy)) {
+                    showToast("📋 تم نسخ النص بنجاح إلى الحافظة!", false);
+                } else {
+                    showManualCopyFallback(textToCopy);
+                }
+            });
+        } else {
+            // لا يوجد Clipboard API (الحالة الشائعة عند فتح الملف مباشرة من الهاتف بدون سيرفر)
+            if (legacyCopy(textToCopy)) {
+                showToast("📋 تم نسخ النص بنجاح إلى الحافظة!", false);
+            } else {
+                showManualCopyFallback(textToCopy);
+            }
+        }
+    }
+
+    // 1. نسخ بيانات إنستاباي للفروع بمرونة السطور المطلوبة
+    function copyBranchData(branchName) {
+        let accountNumber = "";
+        let branchLabel = "";
+
+        if (branchName === 'البنفسج') {
+            accountNumber = "20318092615";
+            branchLabel = "فرع البنفسج";
+        } else if (branchName === 'الخامس') {
+            accountNumber = "20318092703";
+            branchLabel = "فرع التجمع الخامس";
+        } else if (branchName === 'اللوتس') {
+            accountNumber = "20318092642";
+            branchLabel = "فرع اللوتس";
+        } else if (branchName === 'الجزيرة') {
+            accountNumber = "20318092683";
+            branchLabel = "فرع الجزيرة";
+        } else if (branchName === 'المحكمة') {
+            accountNumber = "20318092629";
+            branchLabel = "فرع المحكمة";
+        }
+
+        const message = `بيانات التحويل من خلال ال instapay
+البنك : QNB
+بنك قطر الوطني ش.م.م
+رقم الحساب: 
+برجاء اختيار رقم الحساب للفرع المرسل منه الأوردر
+***
+${branchLabel}
+${accountNumber}
+**
+اسم المستفيد: شركة النها فارما
+برجاء ارسال صورة التحويل عالواتساب بعد الارسال
+-------------
+شرح طريقة التحويل
+https://www.youtube.com/watch?v=EAwgkoDcQ5E`;
+
+        executeCopy(message);
+    }
+
+    // 2. نسخ عناوين ومواقع الفروع
+    function copyLocations() {
+        const message = `مرحباً! 🌟 يمكنك العثور على مواقع فروعنا على الروابط التالية:
+
+📍 التجمع الأول:
+https://maps.app.goo.gl/KWY36QZVsFRCnjWq8?g_st=com.google.maps.preview.copy
+
+📍 التجمع الخامس - الحي الثاني:
+https://maps.app.goo.gl/XdhHTXcG9MDCcxBu6?g_st=com.google.maps.preview.copy
+
+📍 التجمع الخامس - المحكمة:
+https://maps.app.goo.gl/zX9z6xZ5mhg7umKRA?g_st=com.google.maps.preview.copy
+
+📍 اللوتس الجنوبية:
+https://maps.app.goo.gl/USSEmfuKZscunUrb6?g_st=com.google.maps.preview.copy
+
+📍 شارع الجزيرة:
+https://maps.app.goo.gl/JnURLgFCDNKVkLKA8?g_st=ipc`;
+
+        executeCopy(message);
+    }
+
+    // 2ب. نسخ بيانات الإنستاباي لكل الفروع دفعة واحدة
+    function copyAllInstapay() {
+        const message = `بيانات التحويل من خلال ال instapay
+البنك : QNB
+بنك قطر الوطني ش.م.م
+رقم الحساب: 
+برجاء اختيار رقم الحساب للفرع المرسل منه الأوردر
+***
+فرع البنفسج
+20318092615
+فرع التجمع الخامس
+20318092703
+فرع اللوتس
+20318092642
+فرع الجزيرة
+20318092683
+فرع المحكمة
+20318092629
+**
+اسم المستفيد: شركة النها فارما
+برجاء ارسال صورة التحويل عالواتساب بعد الارسال
+-------------
+شرح طريقة التحويل
+https://www.youtube.com/watch?v=EAwgkoDcQ5E`;
+
+        executeCopy(message);
+    }
+
+    // 2ج. نسخ رابط موقع فرع واحد بعينه
+    function copyBranchLocation(branchName) {
+        let label = "";
+        let url = "";
+
+        if (branchName === 'البنفسج') {
+            label = "📍 التجمع الأول:";
+            url = "https://maps.app.goo.gl/KWY36QZVsFRCnjWq8?g_st=com.google.maps.preview.copy";
+        } else if (branchName === 'الخامس') {
+            label = "📍 التجمع الخامس - الحي الثاني:";
+            url = "https://maps.app.goo.gl/XdhHTXcG9MDCcxBu6?g_st=com.google.maps.preview.copy";
+        } else if (branchName === 'المحكمة') {
+            label = "📍 التجمع الخامس - المحكمة:";
+            url = "https://maps.app.goo.gl/zX9z6xZ5mhg7umKRA?g_st=com.google.maps.preview.copy";
+        } else if (branchName === 'اللوتس') {
+            label = "📍 اللوتس الجنوبية:";
+            url = "https://maps.app.goo.gl/USSEmfuKZscunUrb6?g_st=com.google.maps.preview.copy";
+        } else if (branchName === 'الجزيرة') {
+            label = "📍 شارع الجزيرة:";
+            url = "https://maps.app.goo.gl/JnURLgFCDNKVkLKA8?g_st=ipc";
+        }
+
+        executeCopy(`${label}\n${url}`);
+    }
+    // 3. نسخ بيانات كارت مركز التمريض
+    function copyNursingCard() {
+        const message = `رقم مركز تمريض بيقدم خدمات تمريضية منزلية 
+ممرض يجي لحضرتك لحد البيت
+دي أرقامهم
+اسمه TOP CARE
+وأرقامهم
+01145056291
+01008205140`;
+
+        executeCopy(message);
+    }
+
+    // 4. نسخ أرقام التواصل والطلبات
+    function copyOurNumbers() {
+        const message = `دي جميع أرقامنا المتاحة لطلب الأوردرات من خلالها
+15509
+01022777676
+01113555573
+01271430006`;
+
+        executeCopy(message);
+    }
+
+    // 5. فتح شيت التحويل من فرع الأول في تبويب جديد بالمتصفح (وليس نسخ)
+    function openTransferSheet() {
+        window.open(
+            "https://docs.google.com/spreadsheets/d/14WCTG9RXWCyKs9iJstalo8Q9dA_WHuwmIyO6GOxt8x8/edit?usp=sharing",
+            "_blank",
+            "noopener"
+        );
+    }
+
+    // 6. نسخ رقم الـ HR
+    function copyHR() {
+        executeCopy("01101737531");
+    }
+
+    // 8. نسخ رقم الـ Deposit
+    function copyDeposit() {
+        executeCopy("01119022564");
+    }
+
+    // اختصارات لوحة المفاتيح: Ctrl + رقم (1 إلى 4) = نفس تأثير الضغط بالماوس لبيانات الفروع فقط
+    document.addEventListener('keydown', function (e) {
+        // بعض المتصفحات على ويندوز/لينكس تستخدم Ctrl، وعلى ماك يفضل Cmd (metaKey) كبديل شائع
+        if (!(e.ctrlKey || e.metaKey)) return;
+
+        // نتجاهل الاختصار لو المستخدم بيكتب جوه صندوق النسخ اليدوي (Ctrl+A مثلاً لتحديد النص)
+        if (document.activeElement && document.activeElement.id === 'manualCopyText') return;
+
+        const shortcuts = {
+            '1': function () { copyBranchData('البنفسج'); },
+            '2': function () { copyBranchData('الخامس'); },
+            '3': function () { copyBranchData('المحكمة'); },
+            '4': function () { copyBranchData('اللوتس'); },
+            '5': function () { copyBranchData('الجزيرة'); }
+        };
+
+        const action = shortcuts[e.key];
+        if (action) {
+            e.preventDefault(); // يمنع أي سلوك افتراضي للمتصفح مرتبط بالرقم
+            action();
+        }
+    });
+</script>
+
+</body>
+</html>
