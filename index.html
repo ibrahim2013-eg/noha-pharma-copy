@@ -738,6 +738,19 @@ body::before{
 }
 .leaflet-control-attribution a{color:#2f6b57;text-decoration:none}
 
+/* ===== عارض صورة كبير (حساب جرعة المونجارو) ===== */
+.tile.t-violet{background:linear-gradient(180deg,#fffdf8,#f6eef2)}
+.tile.t-violet .ico{color:#7b5170}
+.mv{position:fixed;inset:0;z-index:9999;background:#0d0f10;display:flex;flex-direction:column}
+.mv[hidden]{display:none}
+.mv-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#141719;color:#fff}
+.mv-t{flex:1;font-size:16px;font-weight:800;color:#fff}
+.mv-x{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:20px;border:0;line-height:1}
+.mv-dl{background:#1f6f57;color:#fff;text-decoration:none;padding:11px 18px;border-radius:12px;font-size:16px;font-weight:800;white-space:nowrap}
+.mv-stage{flex:1;min-height:0;overflow:hidden;touch-action:none;display:flex;align-items:center;justify-content:center;background:#0d0f10}
+.mv-stage img{max-width:100%;max-height:100%;width:auto;height:auto;transform-origin:50% 50%;will-change:transform;user-select:none;-webkit-user-drag:none;-webkit-user-select:none}
+.mv-hint{padding:8px 14px calc(8px + env(safe-area-inset-bottom));text-align:center;color:#cfc9bd;font-size:12.5px;line-height:1.5;background:#141719}
+
 /* ===== أسماء المناطق كبيرة جوّه المنطقة ===== */
 .z-name{background:none;border:none}
 .z-name span{
@@ -860,6 +873,12 @@ body::before{
     <section class="panel p-tools">
       <div class="p-head"><h2>نسخ سريع</h2><span class="p-hint">نسخ بضغطة</span></div>
       <div class="tiles">
+        <button class="tile t-violet wide" data-act="dose" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.6" y="2.6" width="14.8" height="18.8" rx="3"/><path d="M8.2 7.4h7.6M8.2 11.4h7.6M8.2 15.4h4.6"/></svg></span>
+          <span class="txt"><span class="nm">حساب جرعة المونجارو</span><span class="ds">افتح جدول الدرجات</span></span>
+          <span class="pill open">فتح</span>
+        </button>
+
         <button class="tile t-teal wide" data-act="numbers" data-k="7" type="button">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 3.5h2.3l1.5 3.6-1.9 1.4a11.5 11.5 0 0 0 5.2 5.2l1.4-1.9 3.6 1.5v2.3a2.4 2.4 0 0 1-2.6 2.4A15.6 15.6 0 0 1 4 6.1 2.4 2.4 0 0 1 6.4 3.5Z"/></svg></span>
           <span class="txt"><span class="nm">أرقامنا</span>
@@ -983,6 +1002,18 @@ body::before{
     <span>دكتورة نهى فارما · كل الأرقام والروابط زي ما هي</span>
     <span class="keys">اختصار سريع <kbd>Alt</kbd> + <kbd>1</kbd>…<kbd>9</kbd> · <kbd>Alt</kbd> + <kbd>Z</kbd> للفاحص</span>
   </footer>
+</div>
+
+<div class="mv" id="mv" hidden>
+  <div class="mv-bar">
+    <button class="mv-x" id="mvClose" type="button" aria-label="قفل">✕</button>
+    <span class="mv-t">حساب جرعة المونجارو</span>
+    <a class="mv-dl" id="mvDl" href="#" download="حساب-جرعة-المونجارو.jpg">تنزيل</a>
+  </div>
+  <div class="mv-stage" id="mvStage">
+    <img id="mvImg" alt="حساب جرعة المونجارو" draggable="false">
+  </div>
+  <div class="mv-hint">اسحب بإيدك للتحريك · قرّب بإصبعين للتكبير · دوس مرتين للتكبير · على الآيفون اضغط مطوّل على الصورة واختار «حفظ»</div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1876,6 +1907,93 @@ document.addEventListener('keydown', function (e) {
     zIn.scrollIntoView({ block: 'center' });
 });
 
+</script>
+<script>
+(function () {
+  var mv = document.getElementById('mv'), stage = document.getElementById('mvStage'), img = document.getElementById('mvImg');
+  if (!mv || !stage || !img) return;
+  var sc = 1, tx = 0, ty = 0, pts = {}, lastMid = null, lastDist = 0, lastTap = 0;
+  function apply() { img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + sc + ')'; }
+  function clamp() {
+    var r = stage.getBoundingClientRect(), w = img.clientWidth * sc, hh = img.clientHeight * sc;
+    var mx = Math.max(0, (w - r.width) / 2), my = Math.max(0, (hh - r.height) / 2);
+    tx = Math.min(mx, Math.max(-mx, tx));
+    ty = Math.min(my, Math.max(-my, ty));
+  }
+  function reset() { sc = 1; tx = 0; ty = 0; apply(); }
+  var dl = document.getElementById('mvDl'), hint = mv.querySelector('.mv-hint'), hint0 = hint.textContent;
+  function ensureImage(cb) {
+    if (window.MOUNJARO_IMG) { cb(); return; }
+    var sc2 = document.createElement('script');
+    sc2.src = 'mounjaro-chart.js';
+    sc2.onload = cb;
+    sc2.onerror = function () { hint.textContent = 'الصورة مش راضية تفتح، اقفل وجرّب تاني.'; };
+    document.head.appendChild(sc2);
+  }
+  function open() {
+    mv.hidden = false; document.documentElement.style.overflow = 'hidden'; reset();
+    hint.textContent = 'بيفتح الصورة…';
+    ensureImage(function () {
+      if (!img.getAttribute('src')) {
+        img.src = window.MOUNJARO_IMG;
+        dl.href = window.MOUNJARO_IMG;
+        img.onload = function () { hint.textContent = hint0; reset(); };
+      } else { hint.textContent = hint0; }
+    });
+  }
+  function close() { mv.hidden = true; document.documentElement.style.overflow = ''; reset(); }
+  var btns = document.querySelectorAll('[data-act="dose"]');
+  for (var i = 0; i < btns.length; i++) { btns[i].addEventListener('click', open); }
+  document.getElementById('mvClose').addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !mv.hidden) close(); });
+
+  function mid() {
+    var k = Object.keys(pts); if (k.length < 2) return null;
+    var a = pts[k[0]], b = pts[k[1]];
+    return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.sqrt(Math.pow(a.x - b.x, 2) + Math.pow(a.y - b.y, 2)) };
+  }
+  stage.addEventListener('pointerdown', function (e) {
+    pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+    try { stage.setPointerCapture(e.pointerId); } catch (err) { }
+    var m = mid(); if (m) { lastMid = m; lastDist = m.d; }
+    if (e.pointerType === 'touch') {
+      var now = Date.now();
+      if (now - lastTap < 300) {
+        sc = sc > 1.2 ? 1 : 2.4; tx = 0; ty = 0; clamp(); apply(); lastTap = 0;
+      } else { lastTap = now; }
+    }
+  });
+  stage.addEventListener('pointermove', function (e) {
+    if (!pts[e.pointerId]) return;
+    var prev = pts[e.pointerId];
+    pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var m = mid();
+    if (m && lastMid && m.d > 0 && lastDist > 0) {
+      var k = m.d / lastDist;
+      sc = Math.min(6, Math.max(1, sc * k));
+      tx += m.x - lastMid.x; ty += m.y - lastMid.y;
+      lastMid = m; lastDist = m.d;
+    } else {
+      tx += e.clientX - prev.x; ty += e.clientY - prev.y;
+    }
+    clamp(); apply();
+  });
+  function up(e) {
+    delete pts[e.pointerId];
+    var m = mid();
+    if (m) { lastMid = m; lastDist = m.d; } else { lastMid = null; lastDist = 0; }
+    if (sc <= 1.02) { sc = 1; tx = 0; ty = 0; apply(); }
+  }
+  stage.addEventListener('pointerup', up);
+  stage.addEventListener('pointercancel', up);
+  stage.addEventListener('wheel', function (e) {
+    if (mv.hidden) return;
+    e.preventDefault();
+    sc = Math.min(6, Math.max(1, sc * (e.deltaY < 0 ? 1.12 : 0.9)));
+    clamp(); apply();
+  }, { passive: false });
+  window.addEventListener('resize', function () { if (!mv.hidden) { clamp(); apply(); } });
+})();
 </script>
 </body>
 </html>
