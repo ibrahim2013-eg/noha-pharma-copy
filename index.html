@@ -1,667 +1,763 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-    <title>شركة النها فارما - نسخ البيانات</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f0f4f8;
-            color: #2d3748;
-            margin: 0;
-            padding: 20px;
-            text-align: center;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .container {
-            max-width: 650px;
-            margin: 20px auto;
-            background: white;
-            padding: 30px;
-            border-radius: 16px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-        }
-        .main-title {
-            color: #1a365d;
-            font-size: 1.6rem;
-            margin-bottom: 25px;
-            border-bottom: 3px solid #e2e8f0;
-            padding-bottom: 12px;
-        }
-        .section {
-            margin-bottom: 25px;
-            padding: 20px;
-            background-color: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            text-align: right;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
-        }
-        .section-title {
-            font-weight: bold;
-            display: block;
-            margin-bottom: 15px;
-            color: #4a5568;
-            font-size: 1.05rem;
-        }
-        .btn-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            justify-content: flex-start;
-        }
-        .copy-btn {
-            display: inline-block;
-            padding: 12px 20px;
-            color: #fff;
-            background-color: #6b46c1; /* لون بنفسجي مميز للإنستاباي */
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: all 0.15s ease;
-            border: none;
-            font-size: 0.95rem;
-            -webkit-appearance: none;
-            touch-action: manipulation;
-        }
-        .copy-btn:active {
-            background-color: #553c9a;
-            transform: scale(0.97);
-        }
-        .copy-link {
-            color: #2b6cb0;
-            text-decoration: underline;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 1.1rem;
-            display: inline-block;
-            margin-top: 5px;
-            padding: 6px 4px;
-            touch-action: manipulation;
-        }
-        .copy-link:active {
-            color: #1a365d;
-        }
-        .open-link {
-            color: #2f855a;
-        }
-        .open-link:active {
-            color: #22543d;
-        }
-        .open-link .shortcut-badge {
-            background-color: #f0fff4;
-            color: #2f855a;
-            border: 1px solid #c6f6d5;
-        }
-        /* شارة رقم الاختصار (Ctrl + رقم) */
-        .shortcut-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 20px;
-            height: 20px;
-            padding: 0 5px;
-            margin-inline-end: 6px;
-            background-color: rgba(255,255,255,0.25);
-            border-radius: 6px;
-            font-size: 0.75rem;
-            font-weight: bold;
-            vertical-align: middle;
-        }
-        .copy-link .shortcut-badge {
-            background-color: #ebf4ff;
-            color: #2b6cb0;
-            border: 1px solid #bee3f8;
-        }
-        .shortcuts-hint {
-            margin-top: 22px;
-            font-size: 0.8rem;
-            color: #a0aec0;
-        }
-        /* تصميم إشعار النسخ السفلي */
-        .toast {
-            visibility: hidden;
-            min-width: 250px;
-            max-width: 85vw;
-            background-color: #1a202c;
-            color: #fff;
-            text-align: center;
-            border-radius: 8px;
-            padding: 14px;
-            position: fixed;
-            z-index: 1000;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 15px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-        }
-        .toast.show {
-            visibility: visible;
-            animation: fadein 0.4s, fadeout 0.4s 2.6s;
-        }
-        .toast.error {
-            background-color: #9b2c2c;
-        }
-        @keyframes fadein {
-            from {bottom: 0; opacity: 0;}
-            to {bottom: 30px; opacity: 1;}
-        }
-        @keyframes fadeout {
-            from {bottom: 30px; opacity: 1;}
-            to {bottom: 0; opacity: 0;}
-        }
-        /* منطقة نسخ احتياطية تظهر لو النسخ التلقائي اتمنع من المتصفح */
-        .manual-copy-box {
-            display: none;
-            margin-top: 15px;
-            text-align: right;
-        }
-        .manual-copy-box.show {
-            display: block;
-        }
-        .manual-copy-box textarea {
-            width: 100%;
-            box-sizing: border-box;
-            min-height: 140px;
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid #cbd5e0;
-            font-family: inherit;
-            font-size: 0.9rem;
-            direction: rtl;
-            resize: vertical;
-        }
-        .manual-copy-hint {
-            font-size: 0.8rem;
-            color: #718096;
-            margin-top: 6px;
-        }
-        .branch-numbers {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .branch-numbers-item {
-            background-color: #f7fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 10px 14px;
-            font-size: 0.95rem;
-            direction: rtl;
-        }
-        .branch-numbers-item strong {
-            color: #1a365d;
-        }
-        .header-illustration {
-            font-size: 2.4rem;
-            margin-bottom: 6px;
-            line-height: 1;
-        }
-        .quick-actions {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .quick-btn {
-            flex: 1;
-            min-width: 140px;
-            padding: 14px 16px;
-            border-radius: 10px;
-            border: none;
-            color: #fff;
-            font-weight: bold;
-            font-size: 0.95rem;
-            cursor: pointer;
-            touch-action: manipulation;
-            text-align: center;
-            -webkit-appearance: none;
-        }
-        .quick-btn.location-all {
-            background-color: #2f855a;
-        }
-        .quick-btn.location-all:active {
-            background-color: #22543d;
-        }
-        .quick-btn.instapay-all {
-            background-color: #6b46c1;
-        }
-        .quick-btn.instapay-all:active {
-            background-color: #553c9a;
-        }
-        .branch-list {
-            display: flex;
-            flex-direction: column;
-        }
-        .branch-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-            padding: 12px 0;
-            border-bottom: 1px solid #edf2f7;
-        }
-        .branch-row:last-child {
-            border-bottom: none;
-        }
-        .branch-name {
-            font-weight: bold;
-            color: #1a365d;
-            font-size: 0.98rem;
-        }
-        .branch-actions {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-        .mini-btn {
-            padding: 9px 14px;
-            border-radius: 8px;
-            border: none;
-            font-weight: bold;
-            font-size: 0.85rem;
-            cursor: pointer;
-            color: #fff;
-            touch-action: manipulation;
-            -webkit-appearance: none;
-        }
-        .mini-btn.instapay {
-            background-color: #6b46c1;
-        }
-        .mini-btn.instapay:active {
-            background-color: #553c9a;
-        }
-        .mini-btn.location {
-            background-color: #2f855a;
-        }
-        .mini-btn.location:active {
-            background-color: #22543d;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#eef5f1">
+<title>دكتورة نهى فارما · نسخ سريع</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --ink:#0f2e26;
+  --ink2:#37564c;
+  --muted:#64806f;
+  --line:rgba(18,51,43,.12);
+  --line2:rgba(18,51,43,.18);
+  --brand:#1f6f57;
+  --brand2:#2c8b6c;
+  --brand-soft:#e1f0e8;
+  --teal:#2a6b7b;
+  --teal-soft:#e2eef1;
+  --amber:#8a6127;
+  --amber-soft:#f7efe0;
+  --card:rgba(255,255,255,.82);
+  --r:22px;
+  --r-t:15px;
+  --sh:0 1px 2px rgba(16,48,40,.05),0 18px 38px -28px rgba(16,48,40,.6);
+  --sh-t:0 1px 1px rgba(16,48,40,.05),inset 0 1px 0 #fff;
+  --fs-nm:clamp(15px,1.2vw,18.5px);
+  --fs-ds:clamp(11.5px,.86vw,13.5px);
+  --fs-pill:clamp(11px,.8vw,12.5px);
+  --fs-num:clamp(14px,1.02vw,16.5px);
+  --ico:clamp(34px,2.7vw,44px);
+  --gap:clamp(10px,.9vw,16px);
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100vh;
+  min-height:100dvh;
+  font-family:"Noto Sans Arabic","Noto Kufi Arabic","Segoe UI",Tahoma,"Geeza Pro",system-ui,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1100px 680px at 88% -14%,#d9efe4 0%,rgba(217,239,228,0) 62%),
+    radial-gradient(900px 640px at 2% 114%,#dceaf1 0%,rgba(220,234,241,0) 58%),
+    linear-gradient(168deg,#eef6f1 0%,#e8f0f3 58%,#edf3ee 100%);
+  background-attachment:fixed;
+  -webkit-tap-highlight-color:transparent;
+  text-align:right;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(31,111,87,.13) 1px,transparent 1px);
+  background-size:24px 24px;opacity:.55;
+  mask-image:radial-gradient(130% 95% at 50% -5%,#000 0%,transparent 72%);
+  -webkit-mask-image:radial-gradient(130% 95% at 50% -5%,#000 0%,transparent 72%);
+}
+.app{
+  position:relative;z-index:1;
+  min-height:100vh;min-height:100dvh;
+  display:flex;flex-direction:column;
+  gap:clamp(10px,.9vw,16px);
+  padding:clamp(12px,1.1vw,20px) clamp(12px,1.5vw,28px) clamp(8px,.8vw,14px);
+  max-width:1760px;margin:0 auto;width:100%;
+}
+
+/* ===== top bar ===== */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.mark{
+  width:clamp(42px,3.2vw,52px);height:clamp(42px,3.2vw,52px);
+  border-radius:15px;flex:none;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(150deg,#33997a,var(--brand) 58%,#14523f);
+  box-shadow:0 10px 22px -12px rgba(31,111,87,.9),inset 0 1px 0 rgba(255,255,255,.3);
+}
+.mark svg{width:54%;height:54%}
+.brand-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.brand-name{font-size:clamp(18px,1.5vw,24px);font-weight:700;line-height:1.22}
+.brand-sub{font-size:clamp(11px,.82vw,13px);color:var(--muted);font-weight:500;line-height:1.4}
+.topbar-end{display:flex;align-items:center;gap:10px;flex:none}
+.greet{
+  font-size:clamp(11px,.82vw,13px);color:var(--ink2);font-weight:600;
+  background:rgba(255,255,255,.7);border:1px solid var(--line);
+  padding:8px 14px;border-radius:999px;white-space:nowrap;
+}
+.clock{
+  display:flex;flex-direction:column;align-items:center;
+  background:rgba(255,255,255,.84);border:1px solid var(--line);
+  padding:6px 14px;border-radius:15px;box-shadow:var(--sh-t);white-space:nowrap;
+}
+.clock b{
+  font-size:clamp(16px,1.3vw,21px);font-weight:700;line-height:1.15;
+  font-variant-numeric:tabular-nums;letter-spacing:.4px;
+}
+.clock span{font-size:clamp(9.5px,.72vw,11.5px);color:var(--muted);line-height:1.35}
+
+/* ===== grid ===== */
+.grid{
+  flex:1;display:grid;
+  grid-template-columns:1.1fr .98fr 1.02fr;
+  gap:var(--gap);min-height:0;
+}
+.panel{
+  display:flex;flex-direction:column;gap:clamp(8px,.7vw,11px);
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r);padding:clamp(12px,1.05vw,18px);
+  box-shadow:var(--sh);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  min-height:0;
+}
+.p-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 3px 1px}
+.p-head h2{
+  margin:0;font-size:clamp(12.5px,.94vw,14px);font-weight:700;color:var(--ink2);
+  display:flex;align-items:center;gap:8px;
+}
+.p-head h2::before{
+  content:"";width:7px;height:7px;border-radius:50%;flex:none;
+  background:var(--brand);box-shadow:0 0 0 3.5px rgba(31,111,87,.14);
+}
+.p-tools .p-head h2::before{background:var(--teal);box-shadow:0 0 0 3.5px rgba(42,107,123,.14)}
+.p-phones .p-head h2::before{background:#a07a3c;box-shadow:0 0 0 3.5px rgba(160,122,60,.14)}
+.p-hint{font-size:clamp(10px,.72vw,11.5px);color:var(--muted);white-space:nowrap;font-weight:500}
+.tiles{display:flex;flex-direction:column;gap:clamp(7px,.62vw,10px);flex:1;min-height:0}
+
+/* ===== tiles ===== */
+.tile{
+  position:relative;display:flex;align-items:center;
+  gap:clamp(9px,.8vw,14px);
+  width:100%;flex:1;min-height:0;
+  padding:clamp(8px,.7vw,13px) clamp(10px,.85vw,15px);
+  border:1px solid var(--line);background:#fff;border-radius:var(--r-t);
+  font:inherit;color:inherit;text-align:right;cursor:pointer;
+  box-shadow:var(--sh-t);
+  transition:border-color .16s ease,box-shadow .16s ease,transform .12s ease,background .16s ease;
+  -webkit-appearance:none;touch-action:manipulation;overflow:hidden;
+}
+.tile:hover{border-color:rgba(31,111,87,.4);box-shadow:0 12px 24px -16px rgba(16,48,40,.5),inset 0 1px 0 #fff}
+.tile:active{transform:scale(.985);background:#fafdfb}
+.tile:focus-visible{outline:2px solid var(--brand2);outline-offset:2px}
+.tile .ico{
+  flex:none;display:grid;place-items:center;
+  width:var(--ico);height:var(--ico);
+  border-radius:calc(var(--ico)/2.9);
+  color:var(--brand);background:var(--brand-soft);
+}
+.tile .ico svg{width:56%;height:56%}
+.tile .txt{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.tile .nm{font-size:var(--fs-nm);font-weight:700;line-height:1.32;color:var(--ink)}
+.tile .ds{
+  font-size:var(--fs-ds);color:var(--muted);font-weight:500;line-height:1.4;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.tile .mini{
+  display:grid;grid-template-columns:auto auto;justify-content:start;
+  gap:0 14px;margin-top:2px;
+  font-size:clamp(11.5px,.86vw,13.5px);font-weight:600;color:var(--ink2);
+  font-variant-numeric:tabular-nums;letter-spacing:.2px;
+}
+.pill{
+  flex:none;font-size:var(--fs-pill);font-weight:700;
+  padding:5px 11px;border-radius:999px;
+  background:var(--brand-soft);color:#165c47;white-space:nowrap;
+}
+.pill.open{background:var(--teal-soft);color:#1f5563}
+.kbd{
+  position:absolute;top:6px;left:7px;
+  font-size:9.5px;font-weight:700;color:var(--muted);
+  border:1px solid var(--line2);border-radius:5px;
+  padding:0 3px;line-height:13px;min-width:14px;text-align:center;opacity:.6;
+}
+.tile.primary{
+  background:linear-gradient(150deg,#33997a,var(--brand) 56%,#155a46);
+  border-color:transparent;color:#fff;
+  box-shadow:0 16px 30px -20px rgba(24,92,74,1),inset 0 1px 0 rgba(255,255,255,.18);
+}
+.tile.primary .nm{color:#fff}
+.tile.primary .ds{color:rgba(255,255,255,.8)}
+.tile.primary .ico{background:rgba(255,255,255,.17);color:#fff}
+.tile.primary .pill{background:rgba(255,255,255,.19);color:#fff}
+.tile.primary .kbd{color:rgba(255,255,255,.85);border-color:rgba(255,255,255,.34)}
+.tile.primary:hover{border-color:transparent;box-shadow:0 20px 34px -18px rgba(24,92,74,1)}
+.tile.primary:active{background:linear-gradient(150deg,#2b8b6e,#175d49)}
+.tile.t-teal .ico{color:var(--teal);background:var(--teal-soft)}
+.tile.t-amber .ico{color:var(--amber);background:var(--amber-soft)}
+.tile.ok{border-color:rgba(44,139,108,.6);background:#f3fbf7}
+.tile.ok .ico{background:#d6f1e3;color:#12795a}
+.tile .check{
+  position:absolute;inset:0;display:none;place-items:center;gap:6px;
+  grid-auto-flow:column;
+  background:rgba(255,255,255,.95);color:#12795a;
+  font-size:clamp(12px,1vw,14.5px);font-weight:700;
+}
+.tile.primary .check{background:rgba(19,84,66,.95);color:#fff}
+.tile.ok .check{display:grid;animation:pop .18s ease}
+@keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+
+/* ===== numbers ===== */
+.ph-list{display:flex;flex-direction:column;gap:clamp(6px,.52vw,9px);flex:1;min-height:0}
+.ph{
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:clamp(7px,.6vw,11px);
+  flex:1;min-height:0;
+  padding:clamp(11px,.9vw,17px) clamp(12px,.95vw,17px);
+  border:1px solid var(--line);border-radius:14px;background:#fff;
+  box-shadow:var(--sh-t);
+}
+.ph-name{
+  font-size:clamp(12.5px,.92vw,14.5px);font-weight:700;color:var(--ink2);
+  white-space:nowrap;display:flex;align-items:center;gap:7px;
+}
+.ph-name::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brand2);flex:none}
+.nums{display:flex;gap:clamp(6px,.5vw,9px);flex-wrap:wrap;justify-content:center}
+.num{
+  font:inherit;font-size:clamp(14px,1.08vw,19px);font-weight:700;
+  font-variant-numeric:tabular-nums;letter-spacing:.3px;
+  color:var(--ink);background:#f4faf7;border:1px solid var(--line);
+  border-radius:11px;padding:clamp(6px,.5vw,9px) clamp(10px,.8vw,13px);
+  cursor:pointer;touch-action:manipulation;-webkit-appearance:none;
+  transition:background .15s,border-color .15s,color .15s,transform .12s;
+}
+.num:hover{border-color:rgba(31,111,87,.4);color:var(--brand)}
+.num:active{background:var(--brand-soft);transform:scale(.97)}
+.num:focus-visible{outline:2px solid var(--brand2);outline-offset:2px}
+.num.ok{background:var(--brand-soft);border-color:rgba(44,139,108,.6);color:#126b4f}
+.num.land{background:#fbf8f2;border-color:rgba(138,97,39,.2);color:#6b4c1f}
+
+/* ===== footer ===== */
+.foot{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  font-size:clamp(10px,.74vw,12px);color:var(--muted);
+  padding:0 6px;flex-wrap:wrap;
+}
+.foot .keys{display:flex;align-items:center;gap:6px}
+.foot kbd{
+  font-family:inherit;font-size:.95em;font-weight:700;color:var(--ink2);
+  border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;
+  padding:0 4px;line-height:15px;
+}
+
+/* ===== toast ===== */
+.toast{
+  position:fixed;z-index:90;bottom:26px;left:50%;transform:translate(-50%,14px);
+  min-width:220px;max-width:88vw;
+  background:#0f2e26;color:#fff;text-align:center;
+  border-radius:13px;padding:12px 20px;
+  font-size:clamp(12.5px,.98vw,14.5px);font-weight:600;
+  box-shadow:0 20px 38px -18px rgba(0,0,0,.6);
+  opacity:0;pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.error{background:#8f2f2f}
+
+/* ===== manual copy sheet (fallback) ===== */
+.sheet{
+  position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px;
+  background:rgba(10,32,26,.48);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+}
+.sheet[hidden]{display:none}
+.sheet-card{
+  width:min(560px,100%);max-height:88vh;
+  display:flex;flex-direction:column;gap:10px;
+  background:#fff;border-radius:20px;padding:18px;
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.65);
+}
+.sheet-card h3{margin:0;font-size:15.5px;font-weight:700}
+.sheet-card p{margin:0;font-size:13px;color:var(--muted);line-height:1.65}
+.sheet-card textarea{
+  width:100%;min-height:180px;flex:1;resize:vertical;
+  font-family:inherit;font-size:13.5px;line-height:1.8;direction:rtl;
+  text-align:right;
+  padding:11px 13px;border-radius:13px;border:1px solid var(--line2);
+  background:#f7fbf9;color:var(--ink);
+}
+.sheet-card button{
+  font:inherit;font-weight:700;font-size:15px;color:#fff;
+  background:var(--brand);border:none;border-radius:13px;
+  padding:13px;cursor:pointer;
+}
+
+/* ===== responsive ===== */
+@media (max-width:1080px){
+  .grid{grid-template-columns:1fr 1fr}
+  .panel.p-phones{grid-column:1 / -1}
+  .panel.p-phones .ph-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+}
+/* short desktop windows: compact so nothing needs scrolling */
+@media (min-width:901px) and (max-height:850px){
+  :root{
+    --fs-nm:clamp(13.5px,1.02vw,15.5px);
+    --fs-ds:clamp(10.5px,.74vw,12px);
+    --fs-num:clamp(12.5px,.92vw,14.5px);
+    --ico:clamp(30px,2.3vw,36px);
+    --r:17px;--r-t:12px;
+  }
+  .app{gap:8px;padding:9px 16px 7px}
+  .panel{padding:10px;gap:7px}
+  .tiles{gap:6px}
+  .tile{padding:6px 10px}
+  .ph{padding:5px 10px}
+  .ph-list{gap:5px}
+  .mark{width:38px;height:38px;border-radius:12px}
+  .brand-sub{display:none}
+  .clock{padding:4px 11px}
+  .clock b{font-size:16px}
+  .foot{display:none}
+  .p-hint{font-size:10px}
+}
+/* phones */
+@media (max-width:760px){
+  body{background-attachment:scroll}
+  .app{padding:7px 7px 9px;gap:6px;min-height:0}
+  .topbar{gap:8px}
+  .mark{width:36px;height:36px;border-radius:11px}
+  .brand-name{font-size:16px}
+  .brand-sub{font-size:9.5px}
+  .greet{display:none}
+  .clock{padding:4px 9px;border-radius:11px}
+  .clock b{font-size:14.5px}
+  .clock span{font-size:8.5px}
+  .grid{grid-template-columns:1fr;gap:6px}
+  .panel{padding:7px;border-radius:14px;gap:4px}
+  .panel.p-phones{grid-column:auto}
+  .panel.p-phones .ph-list{display:flex;gap:5px}
+  .p-head h2{font-size:12px}
+  .p-head h2::before{width:6px;height:6px}
+  .p-hint{display:none}
+
+  /* locations: one compact row each, nothing truncated */
+  .p-loc .tiles{display:flex;flex-direction:column;gap:5px}
+  .p-loc .tile{flex:none;min-height:42px;padding:3px 8px;gap:7px;border-radius:10px}
+  .p-loc .tile .ico{width:25px;height:25px;border-radius:8px}
+  .p-loc .tile .nm{font-size:14px;line-height:1.3}
+  .p-loc .tile .ds{display:none}
+  .p-loc .pill{font-size:10.5px;padding:4px 9px}
+
+  /* quick actions: two columns */
+  .p-tools .tiles{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:6px}
+  .p-tools .tile{flex:none;min-height:52px;padding:5px 8px;gap:6px;border-radius:10px}
+  .p-tools .tile .ico{width:26px;height:26px;border-radius:8px}
+  .p-tools .tile .nm{font-size:13px;line-height:1.3}
+  .p-tools .tile .ds{display:none}
+  .p-tools .tile .ds.keep{display:block;font-size:10.5px}
+  .p-tools .tile .pill{display:none}
+  .p-tools .tile.wide{grid-column:1 / -1;min-height:46px;align-items:center}
+  .p-tools .tile.wide .mini{grid-template-columns:auto auto auto auto;gap:0 9px;font-size:11px;margin-top:0}
+  .p-tools .tile.wide .nm{font-size:13.5px}
+
+  /* numbers */
+  .ph-list{gap:5px}
+  .ph{flex-direction:row;flex-wrap:wrap;align-items:center;padding:4px 7px;gap:5px;border-radius:10px;flex:none;min-height:36px}
+  .ph-name{font-size:11px;gap:5px}
+  .ph-name::before{width:5px;height:5px}
+  .nums{gap:5px;margin-inline-start:auto}
+  .num{font-size:12.5px;font-weight:600;padding:2px 7px;border-radius:8px;line-height:1.6}
+  .kbd{display:none}
+  .foot{display:none}
+  .toast{bottom:16px;padding:11px 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
 </head>
 <body>
+<div class="app">
 
-<div class="container">
-    <div class="header-illustration">🏥📞💊</div>
-    <div class="main-title">📋 نظام نسخ بيانات فروع شركة النها فارما</div>
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M12 5.5v13M5.5 12h13"/>
+        </svg>
+      </span>
+      <span class="brand-txt">
+        <span class="brand-name">دكتورة نهى فارما</span>
+        <span class="brand-sub">مركز خدمة العملاء · نسخ سريع</span>
+      </span>
+    </div>
+    <div class="topbar-end">
+      <span class="greet" id="greet">أهلاً بيك</span>
+      <span class="clock"><b id="clock">--:--</b><span id="date">—</span></span>
+    </div>
+  </header>
 
-    <!-- 0. أزرار سريعة لكل الفروع دفعة واحدة -->
-    <div class="section">
-        <span class="section-title">⚡ اضغط لنسخ بيانات كل الفروع دفعة واحدة:</span>
-        <div class="quick-actions">
-            <button class="quick-btn location-all" onclick="copyLocations()">📍 Location كل الفروع</button>
-            <button class="quick-btn instapay-all" onclick="copyAllInstapay()">📱 Instapay كل الفروع</button>
+  <main class="grid">
+
+    <!-- مواقع الفروع -->
+    <section class="panel p-loc">
+      <div class="p-head"><h2>مواقع الفروع</h2><span class="p-hint">اضغط لنسخ رابط الموقع</span></div>
+      <div class="tiles">
+        <button class="tile primary" data-act="all" data-k="1" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6 21 7l-9 4.4L3 7l9-4.4Z"/><path d="M3 12l9 4.4L21 12"/><path d="M3 17l9 4.4L21 17"/></svg></span>
+          <span class="txt"><span class="nm">كل الفروع مرة واحدة</span><span class="ds">رسالة واحدة فيها الخمس مواقع</span></span>
+          <span class="pill">Location</span>
+          <span class="kbd">1</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+
+        <button class="tile" data-act="branch" data-key="البنفسج" data-k="2" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+          <span class="txt"><span class="nm">فرع البنفسج</span><span class="ds">التجمع الأول</span></span>
+          <span class="pill">Location</span>
+          <span class="kbd">2</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+
+        <button class="tile" data-act="branch" data-key="الخامس" data-k="3" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+          <span class="txt"><span class="nm">فرع الخامس - الحي الثاني</span><span class="ds">التجمع الخامس · الحي الثاني</span></span>
+          <span class="pill">Location</span>
+          <span class="kbd">3</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+
+        <button class="tile" data-act="branch" data-key="المحكمة" data-k="4" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+          <span class="txt"><span class="nm">فرع وايتس (فرع المحكمة)</span><span class="ds">التجمع الخامس · المحكمة</span></span>
+          <span class="pill">Location</span>
+          <span class="kbd">4</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+
+        <button class="tile" data-act="branch" data-key="اللوتس" data-k="5" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+          <span class="txt"><span class="nm">فرع اللوتس</span><span class="ds">اللوتس الجنوبية</span></span>
+          <span class="pill">Location</span>
+          <span class="kbd">5</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+
+        <button class="tile" data-act="branch" data-key="الجزيرة" data-k="6" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+          <span class="txt"><span class="nm">فرع الجزيرة</span><span class="ds">شارع الجزيرة</span></span>
+          <span class="pill">Location</span>
+          <span class="kbd">6</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- نسخ سريع -->
+    <section class="panel p-tools">
+      <div class="p-head"><h2>نسخ سريع</h2><span class="p-hint">نسخ بضغطة</span></div>
+      <div class="tiles">
+        <button class="tile t-teal wide" data-act="numbers" data-k="7" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 3.5h2.3l1.5 3.6-1.9 1.4a11.5 11.5 0 0 0 5.2 5.2l1.4-1.9 3.6 1.5v2.3a2.4 2.4 0 0 1-2.6 2.4A15.6 15.6 0 0 1 4 6.1 2.4 2.4 0 0 1 6.4 3.5Z"/></svg></span>
+          <span class="txt"><span class="nm">أرقامنا</span>
+            <span class="mini"><bdi>15509</bdi><bdi>01022777676</bdi><bdi>01113555573</bdi><bdi>01271430006</bdi></span>
+          </span>
+          <span class="pill">نسخ</span>
+          <span class="kbd">7</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+
+        <button class="tile t-teal" data-act="sheet" data-k="8" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="4" width="17.6" height="16" rx="2.4"/><path d="M3.2 9.6h17.6M3.2 14.8h17.6M9.6 9.6V20"/></svg></span>
+          <span class="txt"><span class="nm">شيت التحويل</span><span class="ds">يفتح من فرع الأول</span></span>
+          <span class="pill open">فتح</span>
+          <span class="kbd">8</span>
+          <span class="check">✓ تم الفتح</span>
+        </button>
+
+        <button class="tile" data-act="nursing" data-k="9" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 3.4v4.2a3.2 3.2 0 0 0 6.4 0V3.4"/><path d="M7.8 3.4v13.2"/><path d="M7.8 16.6a3.6 3.6 0 0 0 3.6 3.6h1.4a4.2 4.2 0 0 0 4.2-4.2v-1.6"/><circle cx="17" cy="10.6" r="3.2"/></svg></span>
+          <span class="txt"><span class="nm">كارت التمريض</span><span class="ds">مركز التمريض المنزلي</span></span>
+          <span class="pill">نسخ</span>
+          <span class="kbd">9</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+
+        <button class="tile" data-act="hr" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.6" width="18" height="14.8" rx="2.6"/><circle cx="9" cy="10.6" r="2.2"/><path d="M5.6 16.4a3.6 3.6 0 0 1 6.8 0M15.4 9.6h3M15.4 13h3"/></svg></span>
+          <span class="txt"><span class="nm">رقم الـ HR</span><span class="ds keep">01101737531</span></span>
+          <span class="pill">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+
+        <button class="tile t-amber" data-act="deposit" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="6.2" width="18.4" height="11.6" rx="2.4"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg></span>
+          <span class="txt"><span class="nm">رقم الـ Deposit</span><span class="ds keep">01119022564</span></span>
+          <span class="pill">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- أرقام الفروع -->
+    <section class="panel p-phones">
+      <div class="p-head"><h2>أرقام الفروع</h2><span class="p-hint">اضغط على الرقم لنسخه</span></div>
+      <div class="ph-list">
+        <div class="ph">
+          <span class="ph-name">فرع التجمع الأول</span>
+          <span class="nums">
+            <button class="num land" data-num="23080825" type="button"><bdi>23080825</bdi></button>
+            <button class="num" data-num="01153511058" type="button"><bdi>01153511058</bdi></button>
+            <button class="num" data-num="01123431446" type="button"><bdi>01123431446</bdi></button>
+          </span>
         </div>
-    </div>
-
-    <!-- 1. قسم الفروع: Instapay + Location لكل فرع -->
-    <div class="section">
-        <span class="section-title">🏬 اضغط على Instapay لنسخ بيانات التحويل الخاصة بالفرع، أو Location لنسخ رابط موقعه:</span>
-        <div class="branch-list">
-            <div class="branch-row">
-                <span class="branch-name">💜 فرع البنفسج</span>
-                <div class="branch-actions">
-                    <button class="mini-btn instapay" onclick="copyBranchData('البنفسج')"><span class="shortcut-badge">Ctrl+1</span>Instapay</button>
-                    <button class="mini-btn location" onclick="copyBranchLocation('البنفسج')">Location</button>
-                </div>
-            </div>
-            <div class="branch-row">
-                <span class="branch-name">💜 فرع الخامس - الحي الثاني</span>
-                <div class="branch-actions">
-                    <button class="mini-btn instapay" onclick="copyBranchData('الخامس')"><span class="shortcut-badge">Ctrl+2</span>Instapay</button>
-                    <button class="mini-btn location" onclick="copyBranchLocation('الخامس')">Location</button>
-                </div>
-            </div>
-            <div class="branch-row">
-                <span class="branch-name">💜 فرع وايتس (فرع المحكمة)</span>
-                <div class="branch-actions">
-                    <button class="mini-btn instapay" onclick="copyBranchData('المحكمة')"><span class="shortcut-badge">Ctrl+3</span>Instapay</button>
-                    <button class="mini-btn location" onclick="copyBranchLocation('المحكمة')">Location</button>
-                </div>
-            </div>
-            <div class="branch-row">
-                <span class="branch-name">💜 فرع اللوتس</span>
-                <div class="branch-actions">
-                    <button class="mini-btn instapay" onclick="copyBranchData('اللوتس')"><span class="shortcut-badge">Ctrl+4</span>Instapay</button>
-                    <button class="mini-btn location" onclick="copyBranchLocation('اللوتس')">Location</button>
-                </div>
-            </div>
-            <div class="branch-row">
-                <span class="branch-name">💜 فرع الجزيرة</span>
-                <div class="branch-actions">
-                    <button class="mini-btn instapay" onclick="copyBranchData('الجزيرة')"><span class="shortcut-badge">Ctrl+5</span>Instapay</button>
-                    <button class="mini-btn location" onclick="copyBranchLocation('الجزيرة')">Location</button>
-                </div>
-            </div>
+        <div class="ph">
+          <span class="ph-name">فرع التجمع الخامس</span>
+          <span class="nums">
+            <button class="num land" data-num="25648235" type="button"><bdi>25648235</bdi></button>
+            <button class="num" data-num="01288939739" type="button"><bdi>01288939739</bdi></button>
+          </span>
         </div>
-    </div>
-
-    <!-- 2. قسم شيت التحويل (فتح رابط - مش نسخ) -->
-    <div class="section">
-        <span class="section-title">📊 اضغط على الكلمة بالأسفل لتحويلك لشيت التحويل من فرع الأول:</span>
-        <span class="copy-link open-link" onclick="openTransferSheet()">شيت التحويل</span>
-    </div>
-
-    <!-- 3. قسم كارت مركز التمريض -->
-    <div class="section">
-        <span class="section-title">🩺 اضغط على الكلمة بالأسفل لنسخ بيانات كارت مركز التمريض للخدمات المنزلية:</span>
-        <span class="copy-link" onclick="copyNursingCard()">كارت التمريض</span>
-    </div>
-
-    <!-- 4. قسم أرقام التواصل -->
-    <div class="section">
-        <span class="section-title">📞 اضغط على الكلمة بالأسفل لنسخ أرقام التواصل معنا لطلب الأوردرات:</span>
-        <span class="copy-link" onclick="copyOurNumbers()">أرقامنا</span>
-    </div>
-
-    <!-- 6. قسم رقم الـ HR -->
-    <div class="section">
-        <span class="section-title">🧑‍💼 اضغط على الكلمة بالأسفل لنسخ رقم الـ HR:</span>
-        <span class="copy-link" onclick="copyHR()">رقم الـ HR</span>
-    </div>
-
-    <!-- 7. قسم أرقام الفروع للتواصل معها -->
-    <div class="section">
-        <span class="section-title">☎️ أرقام الفروع للتواصل معها:</span>
-        <div class="branch-numbers">
-            <div class="branch-numbers-item">
-                <strong>فرع التجمع الأول:</strong> 23080825 — 01153511058 — 01123431446
-            </div>
-            <div class="branch-numbers-item">
-                <strong>فرع التجمع الخامس:</strong> 25648235 — 01288939739
-            </div>
-            <div class="branch-numbers-item">
-                <strong>فرع اللوتس:</strong> 01119022376
-            </div>
-            <div class="branch-numbers-item">
-                <strong>فرع وايتس:</strong> 01009324203
-            </div>
-            <div class="branch-numbers-item">
-                <strong>فرع الجزيرة:</strong> 01098795167
-            </div>
+        <div class="ph">
+          <span class="ph-name">فرع اللوتس</span>
+          <span class="nums">
+            <button class="num" data-num="01119022376" type="button"><bdi>01119022376</bdi></button>
+          </span>
         </div>
-    </div>
+        <div class="ph">
+          <span class="ph-name">فرع وايتس</span>
+          <span class="nums">
+            <button class="num" data-num="01009324203" type="button"><bdi>01009324203</bdi></button>
+          </span>
+        </div>
+        <div class="ph">
+          <span class="ph-name">فرع الجزيرة</span>
+          <span class="nums">
+            <button class="num" data-num="01098795167" type="button"><bdi>01098795167</bdi></button>
+          </span>
+        </div>
+      </div>
+    </section>
 
-    <!-- 8. قسم رقم الـ Deposit -->
-    <div class="section">
-        <span class="section-title">💰 اضغط على الرقم بالأسفل لنسخ رقم الـ Deposit:</span>
-        <span class="copy-link" onclick="copyDeposit()">01119022564</span>
-    </div>
+  </main>
 
-    <div class="shortcuts-hint">💡 يمكنك استخدام اختصارات لوحة المفاتيح Ctrl+1 إلى Ctrl+5 لنسخ بيانات الفروع بسرعة بدون فأرة</div>
-
-    <!-- صندوق النسخ اليدوي الاحتياطي (يظهر تلقائيًا فقط لو النسخ التلقائي اتمنع) -->
-    <div id="manualCopyBox" class="manual-copy-box">
-        <textarea id="manualCopyText" readonly onclick="this.select()"></textarea>
-        <div class="manual-copy-hint">تعذّر النسخ التلقائي على متصفحك — اضغط مطولاً على النص بالأعلى ثم اختر "تحديد الكل" و"نسخ"</div>
-    </div>
+  <footer class="foot">
+    <span>دكتورة نهى فارما · كل الأرقام والروابط زي ما هي</span>
+    <span class="keys">اختصار سريع <kbd>Alt</kbd> + <kbd>1</kbd>…<kbd>9</kbd></span>
+  </footer>
 </div>
 
-<!-- إشعار تم النسخ بنجاح -->
-<div id="toast" class="toast">📋 تم نسخ النص بنجاح إلى الحافظة!</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <h3 id="sheetTitle">تعذّر النسخ التلقائي على المتصفح</h3>
+    <p>اضغط مطولاً على النص اللي تحت، اختار «تحديد الكل» وبعدين «نسخ».</p>
+    <textarea id="manualCopyText" readonly></textarea>
+    <button type="button" onclick="closeSheet()">إغلاق</button>
+  </div>
+</div>
 <script>
-    // إظهار إشعار للمستخدم (نجاح أو خطأ)
-    function showToast(message, isError) {
-        const toast = document.getElementById("toast");
-        toast.textContent = message;
-        toast.className = isError ? "toast show error" : "toast show";
-        setTimeout(function () {
-            toast.className = toast.className.replace("show", "").trim();
-        }, 3000);
+/* البيانات كما هي بالحرف — مفيش أي رقم أو رابط اتغير */
+const COPY_DATA = {
+"locations": "مرحباً! 🌟 يمكنك العثور على مواقع فروعنا على الروابط التالية:\n\n📍 التجمع الأول:\nhttps://maps.app.goo.gl/KWY36QZVsFRCnjWq8?g_st=com.google.maps.preview.copy\n\n📍 التجمع الخامس - الحي الثاني:\nhttps://maps.app.goo.gl/XdhHTXcG9MDCcxBu6?g_st=com.google.maps.preview.copy\n\n📍 التجمع الخامس - المحكمة:\nhttps://maps.app.goo.gl/zX9z6xZ5mhg7umKRA?g_st=com.google.maps.preview.copy\n\n📍 اللوتس الجنوبية:\nhttps://maps.app.goo.gl/USSEmfuKZscunUrb6?g_st=com.google.maps.preview.copy\n\n📍 شارع الجزيرة:\nhttps://maps.app.goo.gl/JnURLgFCDNKVkLKA8?g_st=ipc",
+"nursing": "رقم مركز تمريض بيقدم خدمات تمريضية منزلية \nممرض يجي لحضرتك لحد البيت\nدي أرقامهم\nاسمه TOP CARE\nوأرقامهم\n01145056291\n01008205140",
+"numbers": "دي جميع أرقامنا المتاحة لطلب الأوردرات من خلالها\n15509\n01022777676\n01113555573\n01271430006",
+"hr": "01101737531",
+"deposit": "01119022564",
+"sheet": "https://docs.google.com/spreadsheets/d/14WCTG9RXWCyKs9iJstalo8Q9dA_WHuwmIyO6GOxt8x8/edit?usp=sharing",
+"branches": [
+{
+"key": "البنفسج",
+"label": "📍 التجمع الأول:",
+"url": "https://maps.app.goo.gl/KWY36QZVsFRCnjWq8?g_st=com.google.maps.preview.copy"
+},
+{
+"key": "الخامس",
+"label": "📍 التجمع الخامس - الحي الثاني:",
+"url": "https://maps.app.goo.gl/XdhHTXcG9MDCcxBu6?g_st=com.google.maps.preview.copy"
+},
+{
+"key": "المحكمة",
+"label": "📍 التجمع الخامس - المحكمة:",
+"url": "https://maps.app.goo.gl/zX9z6xZ5mhg7umKRA?g_st=com.google.maps.preview.copy"
+},
+{
+"key": "اللوتس",
+"label": "📍 اللوتس الجنوبية:",
+"url": "https://maps.app.goo.gl/USSEmfuKZscunUrb6?g_st=com.google.maps.preview.copy"
+},
+{
+"key": "الجزيرة",
+"label": "📍 شارع الجزيرة:",
+"url": "https://maps.app.goo.gl/JnURLgFCDNKVkLKA8?g_st=ipc"
+}
+]
+};
+
+var toastTimer = null;
+function showToast(message, isError) {
+    var toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.className = isError ? "toast show error" : "toast show";
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+        toast.className = toast.className.replace("show", "").trim();
+    }, 2600);
+}
+
+/* الطريقة الاحتياطية القديمة: تشتغل حتى بدون HTTPS وبدون Clipboard API */
+function legacyCopy(text) {
+    var textArea = document.createElement("textarea");
+    textArea.value = text;
+    textArea.style.position = "fixed";
+    textArea.style.top = "0";
+    textArea.style.left = "0";
+    textArea.style.width = "1px";
+    textArea.style.height = "1px";
+    textArea.style.padding = "0";
+    textArea.style.border = "none";
+    textArea.style.outline = "none";
+    textArea.style.boxShadow = "none";
+    textArea.style.background = "transparent";
+    textArea.style.fontSize = "16px"; /* يمنع تكبير الصفحة تلقائيًا على آيفون */
+    document.body.appendChild(textArea);
+    textArea.focus();
+    textArea.select();
+    textArea.setSelectionRange(0, textArea.value.length); /* ضروري لأجهزة آيفون */
+    var success = false;
+    try {
+        success = document.execCommand("copy");
+    } catch (err) {
+        success = false;
     }
+    document.body.removeChild(textArea);
+    return success;
+}
 
-    // طريقة النسخ الاحتياطية القديمة (تعمل حتى بدون HTTPS وبدون Clipboard API،
-    // وهي التي تشتغل فعليًا لو الصفحة اتفتحت كملف مباشرة من الهاتف)
-    function legacyCopy(text) {
-        const textArea = document.createElement("textarea");
-        textArea.value = text;
-        // تثبيت العنصر خارج الشاشة المرئية بدون إخفائه فعليًا (display:none يمنع select على بعض المتصفحات)
-        textArea.style.position = "fixed";
-        textArea.style.top = "0";
-        textArea.style.left = "0";
-        textArea.style.width = "1px";
-        textArea.style.height = "1px";
-        textArea.style.padding = "0";
-        textArea.style.border = "none";
-        textArea.style.outline = "none";
-        textArea.style.boxShadow = "none";
-        textArea.style.background = "transparent";
-        textArea.style.fontSize = "16px"; // يمنع تكبير الصفحة تلقائيًا على آيفون
-        document.body.appendChild(textArea);
+/* صندوق النسخ اليدوي كحل أخير لو كل الطرق فشلت */
+function showManualCopyFallback(text) {
+    var sheet = document.getElementById("sheet");
+    var area = document.getElementById("manualCopyText");
+    area.value = text;
+    sheet.hidden = false;
+    area.focus();
+    area.select();
+    area.setSelectionRange(0, area.value.length);
+}
+function closeSheet() {
+    var sheet = document.getElementById("sheet");
+    sheet.hidden = true;
+    document.getElementById("manualCopyText").value = "";
+}
 
-        textArea.focus();
-        textArea.select();
-        textArea.setSelectionRange(0, textArea.value.length); // ضروري لأجهزة آيفون
-
-        let success = false;
-        try {
-            success = document.execCommand("copy");
-        } catch (err) {
-            success = false;
-        }
-
-        document.body.removeChild(textArea);
-        return success;
+/* الدالة العامة للنسخ: الحديثة → القديمة → اليدوي */
+function executeCopy(textToCopy, el) {
+    function ok() {
+        showToast("📋 تم نسخ النص بنجاح إلى الحافظة!", false);
+        flash(el);
     }
-
-    // إظهار صندوق النسخ اليدوي كحل أخير لو كل الطرق فشلت
-    function showManualCopyFallback(text) {
-        const box = document.getElementById("manualCopyBox");
-        const area = document.getElementById("manualCopyText");
-        area.value = text;
-        box.className = "manual-copy-box show";
-        area.focus();
-        area.select();
-        box.scrollIntoView({ behavior: "smooth", block: "center" });
+    function failed() {
+        if (legacyCopy(textToCopy)) { ok(); } else { showManualCopyFallback(textToCopy); }
     }
-
-    // الدالة العامة لنسخ أي نص - تجرب الطريقة الحديثة أولاً ثم القديمة ثم الحل اليدوي
-    function executeCopy(textToCopy) {
-        // الطريقة الحديثة تعمل فقط في سياق آمن (https) وليس عند فتح ملف محلي (file://)
-        if (window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(textToCopy).then(function () {
-                showToast("📋 تم نسخ النص بنجاح إلى الحافظة!", false);
-            }).catch(function () {
-                // فشلت الطريقة الحديثة (مثلاً المستخدم رفض الإذن) -> جرّب القديمة
-                if (legacyCopy(textToCopy)) {
-                    showToast("📋 تم نسخ النص بنجاح إلى الحافظة!", false);
-                } else {
-                    showManualCopyFallback(textToCopy);
-                }
-            });
-        } else {
-            // لا يوجد Clipboard API (الحالة الشائعة عند فتح الملف مباشرة من الهاتف بدون سيرفر)
-            if (legacyCopy(textToCopy)) {
-                showToast("📋 تم نسخ النص بنجاح إلى الحافظة!", false);
-            } else {
-                showManualCopyFallback(textToCopy);
-            }
-        }
+    if (window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy).then(ok).catch(failed);
+    } else {
+        failed();
     }
+}
 
-    // 1. نسخ بيانات إنستاباي للفروع بمرونة السطور المطلوبة
-    function copyBranchData(branchName) {
-        let accountNumber = "";
-        let branchLabel = "";
+function flash(el) {
+    if (!el) return;
+    el.classList.add("ok");
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.classList.remove("ok"); }, 1200);
+}
 
-        if (branchName === 'البنفسج') {
-            accountNumber = "20318092615";
-            branchLabel = "فرع البنفسج";
-        } else if (branchName === 'الخامس') {
-            accountNumber = "20318092703";
-            branchLabel = "فرع التجمع الخامس";
-        } else if (branchName === 'اللوتس') {
-            accountNumber = "20318092642";
-            branchLabel = "فرع اللوتس";
-        } else if (branchName === 'الجزيرة') {
-            accountNumber = "20318092683";
-            branchLabel = "فرع الجزيرة";
-        } else if (branchName === 'المحكمة') {
-            accountNumber = "20318092629";
-            branchLabel = "فرع المحكمة";
-        }
+/* 1. كل الفروع مرة واحدة */
+function copyLocations(el) { executeCopy(COPY_DATA.locations, el); }
 
-        const message = `بيانات التحويل من خلال ال instapay
-البنك : QNB
-بنك قطر الوطني ش.م.م
-رقم الحساب: 
-برجاء اختيار رقم الحساب للفرع المرسل منه الأوردر
-***
-${branchLabel}
-${accountNumber}
-**
-اسم المستفيد: شركة النها فارما
-برجاء ارسال صورة التحويل عالواتساب بعد الارسال
--------------
-شرح طريقة التحويل
-https://www.youtube.com/watch?v=EAwgkoDcQ5E`;
-
-        executeCopy(message);
+/* 2. موقع فرع واحد */
+function copyBranchLocation(key, el) {
+    var b = null;
+    for (var i = 0; i < COPY_DATA.branches.length; i++) {
+        if (COPY_DATA.branches[i].key === key) { b = COPY_DATA.branches[i]; break; }
     }
+    if (!b) return;
+    executeCopy(b.label + "\n" + b.url, el);
+}
 
-    // 2. نسخ عناوين ومواقع الفروع
-    function copyLocations() {
-        const message = `مرحباً! 🌟 يمكنك العثور على مواقع فروعنا على الروابط التالية:
+/* 3. كارت مركز التمريض */
+function copyNursingCard(el) { executeCopy(COPY_DATA.nursing, el); }
 
-📍 التجمع الأول:
-https://maps.app.goo.gl/KWY36QZVsFRCnjWq8?g_st=com.google.maps.preview.copy
+/* 4. أرقام التواصل والطلبات */
+function copyOurNumbers(el) { executeCopy(COPY_DATA.numbers, el); }
 
-📍 التجمع الخامس - الحي الثاني:
-https://maps.app.goo.gl/XdhHTXcG9MDCcxBu6?g_st=com.google.maps.preview.copy
+/* 5. شيت التحويل — فتح مش نسخ */
+function openTransferSheet(el) {
+    window.open(COPY_DATA.sheet, "_blank", "noopener");
+    flash(el);
+}
 
-📍 التجمع الخامس - المحكمة:
-https://maps.app.goo.gl/zX9z6xZ5mhg7umKRA?g_st=com.google.maps.preview.copy
+/* 6. رقم الـ HR */
+function copyHR(el) { executeCopy(COPY_DATA.hr, el); }
 
-📍 اللوتس الجنوبية:
-https://maps.app.goo.gl/USSEmfuKZscunUrb6?g_st=com.google.maps.preview.copy
+/* 7. رقم الـ Deposit */
+function copyDeposit(el) { executeCopy(COPY_DATA.deposit, el); }
 
-📍 شارع الجزيرة:
-https://maps.app.goo.gl/JnURLgFCDNKVkLKA8?g_st=ipc`;
+/* 8. رقم فرع مفرد */
+function copyNumber(n, el) { executeCopy(n, el); }
 
-        executeCopy(message);
-    }
+/* ===== ربط الأزرار ===== */
+var ACTIONS = {
+    all: copyLocations,
+    sheet: openTransferSheet,
+    nursing: copyNursingCard,
+    numbers: copyOurNumbers,
+    hr: copyHR,
+    deposit: copyDeposit
+};
+var SHORTCUTS = {};
 
-    // 2ب. نسخ بيانات الإنستاباي لكل الفروع دفعة واحدة
-    function copyAllInstapay() {
-        const message = `بيانات التحويل من خلال ال instapay
-البنك : QNB
-بنك قطر الوطني ش.م.م
-رقم الحساب: 
-برجاء اختيار رقم الحساب للفرع المرسل منه الأوردر
-***
-فرع البنفسج
-20318092615
-فرع التجمع الخامس
-20318092703
-فرع اللوتس
-20318092642
-فرع الجزيرة
-20318092683
-فرع المحكمة
-20318092629
-**
-اسم المستفيد: شركة النها فارما
-برجاء ارسال صورة التحويل عالواتساب بعد الارسال
--------------
-شرح طريقة التحويل
-https://www.youtube.com/watch?v=EAwgkoDcQ5E`;
-
-        executeCopy(message);
-    }
-
-    // 2ج. نسخ رابط موقع فرع واحد بعينه
-    function copyBranchLocation(branchName) {
-        let label = "";
-        let url = "";
-
-        if (branchName === 'البنفسج') {
-            label = "📍 التجمع الأول:";
-            url = "https://maps.app.goo.gl/KWY36QZVsFRCnjWq8?g_st=com.google.maps.preview.copy";
-        } else if (branchName === 'الخامس') {
-            label = "📍 التجمع الخامس - الحي الثاني:";
-            url = "https://maps.app.goo.gl/XdhHTXcG9MDCcxBu6?g_st=com.google.maps.preview.copy";
-        } else if (branchName === 'المحكمة') {
-            label = "📍 التجمع الخامس - المحكمة:";
-            url = "https://maps.app.goo.gl/zX9z6xZ5mhg7umKRA?g_st=com.google.maps.preview.copy";
-        } else if (branchName === 'اللوتس') {
-            label = "📍 اللوتس الجنوبية:";
-            url = "https://maps.app.goo.gl/USSEmfuKZscunUrb6?g_st=com.google.maps.preview.copy";
-        } else if (branchName === 'الجزيرة') {
-            label = "📍 شارع الجزيرة:";
-            url = "https://maps.app.goo.gl/JnURLgFCDNKVkLKA8?g_st=ipc";
-        }
-
-        executeCopy(`${label}\n${url}`);
-    }
-    // 3. نسخ بيانات كارت مركز التمريض
-    function copyNursingCard() {
-        const message = `رقم مركز تمريض بيقدم خدمات تمريضية منزلية 
-ممرض يجي لحضرتك لحد البيت
-دي أرقامهم
-اسمه TOP CARE
-وأرقامهم
-01145056291
-01008205140`;
-
-        executeCopy(message);
-    }
-
-    // 4. نسخ أرقام التواصل والطلبات
-    function copyOurNumbers() {
-        const message = `دي جميع أرقامنا المتاحة لطلب الأوردرات من خلالها
-15509
-01022777676
-01113555573
-01271430006`;
-
-        executeCopy(message);
-    }
-
-    // 5. فتح شيت التحويل من فرع الأول في تبويب جديد بالمتصفح (وليس نسخ)
-    function openTransferSheet() {
-        window.open(
-            "https://docs.google.com/spreadsheets/d/14WCTG9RXWCyKs9iJstalo8Q9dA_WHuwmIyO6GOxt8x8/edit?usp=sharing",
-            "_blank",
-            "noopener"
-        );
-    }
-
-    // 6. نسخ رقم الـ HR
-    function copyHR() {
-        executeCopy("01101737531");
-    }
-
-    // 8. نسخ رقم الـ Deposit
-    function copyDeposit() {
-        executeCopy("01119022564");
-    }
-
-    // اختصارات لوحة المفاتيح: Ctrl + رقم (1 إلى 4) = نفس تأثير الضغط بالماوس لبيانات الفروع فقط
-    document.addEventListener('keydown', function (e) {
-        // بعض المتصفحات على ويندوز/لينكس تستخدم Ctrl، وعلى ماك يفضل Cmd (metaKey) كبديل شائع
-        if (!(e.ctrlKey || e.metaKey)) return;
-
-        // نتجاهل الاختصار لو المستخدم بيكتب جوه صندوق النسخ اليدوي (Ctrl+A مثلاً لتحديد النص)
-        if (document.activeElement && document.activeElement.id === 'manualCopyText') return;
-
-        const shortcuts = {
-            '1': function () { copyBranchData('البنفسج'); },
-            '2': function () { copyBranchData('الخامس'); },
-            '3': function () { copyBranchData('المحكمة'); },
-            '4': function () { copyBranchData('اللوتس'); },
-            '5': function () { copyBranchData('الجزيرة'); }
-        };
-
-        const action = shortcuts[e.key];
-        if (action) {
-            e.preventDefault(); // يمنع أي سلوك افتراضي للمتصفح مرتبط بالرقم
-            action();
-        }
+document.querySelectorAll("[data-act]").forEach(function (el) {
+    var act = el.getAttribute("data-act");
+    el.addEventListener("click", function () {
+        if (act === "branch") { copyBranchLocation(el.getAttribute("data-key"), el); }
+        else if (ACTIONS[act]) { ACTIONS[act](el); }
     });
-</script>
+    var k = el.getAttribute("data-k");
+    if (k) SHORTCUTS[k] = el;
+});
 
+document.querySelectorAll("[data-num]").forEach(function (el) {
+    el.addEventListener("click", function () {
+        copyNumber(el.getAttribute("data-num"), el);
+    });
+});
+
+/* اختصارات Alt + 1..9 */
+document.addEventListener("keydown", function (e) {
+    if (!e.altKey || e.ctrlKey || e.metaKey) return;
+    var k = e.key;
+    if (!/^[1-9]$/.test(k)) return;
+    var el = SHORTCUTS[k];
+    if (!el) return;
+    e.preventDefault();
+    el.click();
+});
+
+/* إغلاق صندوق النسخ اليدوي: زر إغلاق، ضغطة برّه، أو زرار الرجوع */
+document.getElementById("sheet").addEventListener("click", function (e) {
+    if (e.target === this) closeSheet();
+});
+document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !document.getElementById("sheet").hidden) closeSheet();
+});
+
+/* الساعة والتاريخ — لمسة كول سنتر */
+function pad(n) { return n < 10 ? "0" + n : "" + n; }
+function tick() {
+    var d = new Date();
+    document.getElementById("clock").textContent = pad(d.getHours()) + ":" + pad(d.getMinutes());
+    try {
+        document.getElementById("date").textContent = d.toLocaleDateString("ar-EG-u-nu-latn", {
+            weekday: "long", day: "numeric", month: "long"
+        });
+    } catch (err) {
+        document.getElementById("date").textContent = "";
+    }
+    var h = d.getHours();
+    var greet = h < 12 ? "صباح الخير" : (h < 17 ? "نهارك سعيد" : "مساء الخير");
+    document.getElementById("greet").textContent = greet;
+}
+tick();
+setInterval(tick, 20000);
+</script>
 </body>
 </html>
