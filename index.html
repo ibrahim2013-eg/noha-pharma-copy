@@ -1740,7 +1740,8 @@ function setRes(kind, title, sub, extra) {
 function showPoint(p) {
     var r = zoneCheck(p.lon, p.lat);
     drawMap(p, r.inside);
-    var co = '<div class="z-coords">' + p.lat.toFixed(6) + ', ' + p.lon.toFixed(6) + ' · ' + p.src +
+    var srcTxt = (p && p.src && String(p.src).trim()) ? String(p.src).trim() : 'إحداثيات';
+    var co = '<div class="z-coords">' + p.lat.toFixed(6) + ', ' + p.lon.toFixed(6) + ' · ' + srcTxt +
         ' · <a href="https://www.google.com/maps?q=' + p.lat + ',' + p.lon + '" target="_blank" rel="noopener">جوجل ماب</a></div>';
     if (r.inside.length === 1) {
         setRes('ok', '<span class="dot" style="background:' + branchColor(r.inside[0]) + '"></span>فرع ' + r.inside[0],
