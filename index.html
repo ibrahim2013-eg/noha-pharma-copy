@@ -728,8 +728,8 @@ body::before{
 .leaflet-container a{color:#3a6f7d}
 .leaflet-tooltip.zone-tip{
   background:rgba(255,253,247,.88);border:1px solid rgba(126,104,66,.2);
-  border-radius:7px;box-shadow:0 1px 2px rgba(96,76,42,.1);padding:1px 7px;white-space:nowrap;
-  font-weight:700;font-size:clamp(10.5px,.88vw,12.5px);letter-spacing:.2px;
+  border-radius:6px;box-shadow:0 1px 2px rgba(96,76,42,.12);padding:0 5px;white-space:nowrap;
+  font-weight:700;font-size:clamp(9.5px,.78vw,11.5px);letter-spacing:.1px;
 }
 .leaflet-tooltip.zone-tip::before,.leaflet-tooltip.zone-tip::after{display:none}
 .leaflet-control-attribution{
@@ -737,6 +737,29 @@ body::before{
   background:rgba(255,253,247,.82);color:#5f5a4c;border-radius:6px 0 0 0;
 }
 .leaflet-control-attribution a{color:#2f6b57;text-decoration:none}
+
+/* ===== دبوس نابض + تراكب أنعم للمناطق ===== */
+.z-pin{background:none;border:none}
+.z-pin i{
+  display:block;width:15px;height:15px;border-radius:50%;
+  background:#24302a;border:2.5px solid #fffdf8;
+  box-shadow:0 1px 4px rgba(20,30,26,.45);
+  position:relative;
+}
+.z-pin i::after{
+  content:"";position:absolute;inset:-2.5px;border-radius:50%;
+  border:2px solid #24302a;
+  animation:zring 1.9s ease-out infinite;
+}
+@keyframes zring{
+  0%{transform:scale(1);opacity:.6}
+  70%{transform:scale(3.4);opacity:0}
+  100%{transform:scale(3.4);opacity:0}
+}
+.leaflet-overlay-pane path{mix-blend-mode:multiply}
+
+/* خريطة أساس هادية: نفس بلاطات OSM لكن منزوعة التشبّع */
+.leaflet-tile-pane{filter:grayscale(.94) contrast(.78) brightness(1.1);opacity:.9}
 
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
@@ -1523,8 +1546,8 @@ function initLeaflet() {
             return r.map(function (p) { return [p[1], p[0]]; });
         });
         var poly = L.polygon(rings, {
-            color: z.color, weight: 2.8, opacity: .92,
-            fillColor: z.color, fillOpacity: .22, interactive: false
+            color: z.color, weight: 3, opacity: .95,
+            fillColor: z.color, fillOpacity: .18, interactive: false
         }).addTo(lmap);
         lpolys.push({ branch: z.branch, layer: poly });
     });
@@ -1551,15 +1574,18 @@ function leafletDraw(pt, inside) {
     lpolys.forEach(function (o) {
         var hit = inside && inside.indexOf(o.branch) >= 0;
         o.layer.setStyle({
-            fillOpacity: hit ? .4 : .2,
-            opacity: hit ? 1 : .92,
-            weight: hit ? 3.4 : 2.8
+            fillOpacity: hit ? .36 : .17,
+            opacity: hit ? 1 : .9,
+            weight: hit ? 4 : 2.6
         });
     });
     if (pt) {
         var ll = [pt.lat, pt.lon];
         if (!lmarker) {
-            lmarker = L.circleMarker(ll, { radius: 7, color: '#fffdf8', weight: 3, fillColor: '#24302a', fillOpacity: 1 }).addTo(lmap);
+            lmarker = L.marker(ll, {
+                icon: L.divIcon({ className: 'z-pin', html: '<i></i>', iconSize: [22, 22], iconAnchor: [11, 11] }),
+                interactive: false, keyboard: false, zIndexOffset: 500
+            }).addTo(lmap);
         } else {
             lmarker.setLatLng(ll);
             if (!lmap.hasLayer(lmarker)) lmarker.addTo(lmap);
