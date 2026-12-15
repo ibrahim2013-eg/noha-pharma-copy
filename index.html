@@ -422,7 +422,7 @@ body::before{
 .d-empty{font-size:clamp(11.5px,.86vw,13px);color:var(--muted);font-weight:600;text-align:center;padding:14px 6px}
 
 /* ===== لوحة فاحص المناطق ===== */
-:root{--zone-h:clamp(228px,32vh,352px)}
+:root{--zone-h:clamp(234px,34vh,364px)}
 .p-zone .p-head h2::before{background:#2a6b7b;box-shadow:0 0 0 3.5px rgba(42,107,123,.14)}
 .zone-body{
   display:flex;gap:clamp(9px,.85vw,16px);
@@ -490,21 +490,22 @@ body::before{
   animation:sp .7s linear infinite;
 }
 @keyframes sp{to{transform:rotate(360deg)}}
+.zone-mapwrap{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0;min-height:0}
 .z-legend{
-  display:flex;flex-direction:column;gap:7px;flex:none;
-  justify-content:center;padding-inline:2px;
-  font-size:clamp(10.5px,.8vw,12.5px);font-weight:600;color:var(--ink2);
+  display:flex;flex-direction:row;flex-wrap:wrap;gap:2px 12px;flex:none;
+  justify-content:center;padding:0 2px;
+  font-size:clamp(9.5px,.74vw,11.5px);font-weight:600;color:var(--ink2);
 }
-.z-legend span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.z-legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .z-legend i{width:9px;height:9px;border-radius:3px;flex:none}
 .z-map{
-  position:relative;flex:0 1 auto;height:100%;aspect-ratio:1.48;min-width:0;display:block;
+  position:relative;flex:1 1 auto;height:100%;min-width:0;display:block;
   border:1px solid var(--line);border-radius:12px;background:#f7fbf9;
   overflow:hidden;
 }
-.z-map svg{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);display:block}
+#zMap{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);display:block}
 .z-map text{font-family:inherit;font-weight:700;letter-spacing:.3px}
-.z-map .pulse{animation:zp 1.7s infinite}
+#zMap .pulse{animation:zp 1.7s infinite}
 @keyframes zp{0%{r:9;opacity:.45}100%{r:28;opacity:0}}
 
 /* ===== تخطيط الديسكتوب: أربع لوحات + شريط الفاحص ===== */
@@ -556,9 +557,11 @@ body::before{
   .p-zone{height:auto}
   .p-zone .zone-body{flex-direction:column;gap:7px}
   .p-zone .zone-side{width:100%}
-  .p-zone .z-legend{flex-direction:row;flex-wrap:wrap;gap:3px 11px;justify-content:flex-start;padding:0}
-  .p-zone .z-res{flex:none;min-height:58px}
-  .p-zone .z-map{flex:1 1 auto;height:auto;aspect-ratio:auto;min-height:168px}
+  .p-zone .z-legend{gap:3px 11px;justify-content:flex-start}
+  .p-zone .zone-side{flex:0 0 auto;min-height:0}
+  .p-zone .z-res{flex:0 0 auto;min-height:58px}
+  .p-zone .z-map{flex:1 1 auto;height:auto;min-height:170px;width:100%}
+  .p-zone .zone-mapwrap{flex:1 1 auto;min-height:0}
   .p-drivers{flex:1;min-height:0}
 }
 
@@ -603,7 +606,140 @@ body::before{
   .d-search input{padding:5px 28px 5px 9px}
 }
 
+/* ===================================================================
+   باليت أهدى: أسطح فاتحة دافية، حدود ناعمة، ألوان مكتومة
+   =================================================================== */
+:root{
+  --ink:#24302a;
+  --ink2:#3f4f47;
+  --muted:#6f6a5c;
+  --line:rgba(126,104,66,.14);
+  --line2:rgba(126,104,66,.2);
+  --brand:#2f6b57;
+  --brand2:#3d8069;
+  --brand-soft:#eaf2ec;
+  --teal:#3a6f7d;
+  --teal-soft:#e9eff1;
+  --amber:#8a6a2f;
+  --amber-soft:#f8f1e2;
+  --card:rgba(255,253,247,.9);
+  --sh:0 1px 2px rgba(96,76,42,.04),0 18px 34px -30px rgba(96,76,42,.55);
+  --sh-t:0 1px 1px rgba(96,76,42,.05),inset 0 1px 0 #fff;
+  --warm:#fdfaf1;
+}
+body{
+  background:
+    radial-gradient(1100px 680px at 88% -14%,#fdf1d8 0%,rgba(253,241,216,0) 62%),
+    radial-gradient(900px 640px at 2% 114%,#f3efe0 0%,rgba(243,239,224,0) 58%),
+    linear-gradient(168deg,#fcf8ee 0%,#f9f3e5 58%,#fbf7ec 100%);
+}
+body::before{
+  background-image:radial-gradient(rgba(150,124,74,.13) 1px,transparent 1px);
+  opacity:.42;
+}
+.panel{
+  background:var(--card);
+  border:1px solid rgba(126,104,66,.16);
+  box-shadow:0 1px 2px rgba(96,76,42,.04),0 16px 30px -30px rgba(96,76,42,.5);
+}
+.mark{
+  background:linear-gradient(150deg,#4e8f76,#35755f 58%,#2b6350);
+  box-shadow:0 8px 18px -14px rgba(47,107,87,.85),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.greet,.clock{background:rgba(255,253,247,.86);border-color:rgba(126,104,66,.16)}
+.tabs{background:rgba(255,253,247,.88);border-color:rgba(126,104,66,.16)}
+.tab{color:var(--ink2)}
+.tab.on{
+  background:var(--brand-soft);color:#1d5344;
+  box-shadow:inset 0 0 0 1px rgba(47,107,87,.3);
+}
+
+/* البلاطات: أسطح فاتحة بدل البلوكات الملوّنة */
+.tile{
+  background:#fffdf8;border-color:rgba(126,104,66,.15);
+  box-shadow:0 1px 1px rgba(96,76,42,.04);
+}
+.tile:hover{border-color:rgba(47,107,87,.34);box-shadow:0 10px 20px -18px rgba(96,76,42,.6)}
+.tile:active{background:#fbf7ee}
+.tile.primary{
+  background:linear-gradient(180deg,#f5faf6 0%,#eef5ef 100%);
+  border-color:rgba(47,107,87,.28);
+  box-shadow:0 1px 1px rgba(96,76,42,.05),inset 0 1px 0 #fff;
+  color:var(--ink);
+}
+.tile.primary .nm{color:var(--ink)}
+.tile.primary .ds{color:var(--muted)}
+.tile.primary .ico{background:rgba(47,107,87,.11);color:var(--brand)}
+.tile.primary .pill{background:var(--brand);color:#fff}
+.tile.primary .kbd{color:var(--muted);border-color:var(--line2)}
+.tile.primary:hover{border-color:rgba(47,107,87,.48)}
+.tile.primary:active{background:#e8f1ea}
+.tile.primary .check{background:rgba(255,253,247,.96);color:var(--brand)}
+.tile.ok{background:#f4f9f5;border-color:rgba(47,107,87,.45)}
+.tile.ok .ico{background:#e2efe6;color:#2b6552}
+.tile .check{background:rgba(255,253,247,.96);color:#2b6552}
+.pill{background:var(--brand-soft);color:#2a5c4a;font-weight:700}
+.pill.open{background:var(--teal-soft);color:#2f5f6b}
+.tile.t-teal .ico{color:var(--teal);background:var(--teal-soft)}
+.tile.t-amber .ico{color:var(--amber);background:var(--amber-soft)}
+
+/* أرقام الفروع: فواصل رقيقة بدل صناديق */
+.ph{
+  background:transparent;border:none;border-bottom:1px solid rgba(126,104,66,.12);
+  border-radius:0;box-shadow:none;
+}
+.ph:last-child{border-bottom:none}
+.num{
+  background:var(--warm);border-color:rgba(126,104,66,.16);
+}
+.num:hover{border-color:rgba(47,107,87,.34);color:var(--brand)}
+.num.ok{background:var(--brand-soft);border-color:rgba(47,107,87,.4);color:#22594a}
+.num.land{background:#fbf4e4;border-color:rgba(138,106,47,.2);color:#77591f}
+
+/* الدليفري */
+.d-search input,.z-in{background:var(--warm);border-color:rgba(126,104,66,.16)}
+.drv{background:#fffdf8;border-color:rgba(126,104,66,.14);box-shadow:none}
+.drv:hover{background:#fdfaf1;border-color:rgba(47,107,87,.28)}
+.drv-num{background:#edf4ef;color:#22594a;border-color:rgba(47,107,87,.22)}
+.drv-num:hover{background:#e3efe7;border-color:rgba(47,107,87,.4)}
+.drv-num:active{background:#d9eade}
+
+/* الفاحص */
+.z-btn{background:var(--brand-soft);color:#1d5344;border:1px solid rgba(47,107,87,.32)}
+.z-btn:hover{background:#dfece4;color:#17483b}
+.z-btn.ghost{background:var(--warm);color:var(--ink2);border-color:rgba(126,104,66,.18)}
+.z-btn.ghost:hover{background:#fdfaf1;border-color:rgba(47,107,87,.3);color:var(--brand)}
+.z-res{background:#fffdf8;border-color:rgba(126,104,66,.14)}
+.z-res.ok{background:#f4f9f5;border-color:rgba(47,107,87,.36)}
+.z-res.bad{background:#fcf5f3;border-color:rgba(150,84,74,.24)}
+.z-res.bad .top{color:#8a4033}
+.z-res.warn{background:#fcf7ea;border-color:rgba(160,124,50,.3)}
+.z-res.warn .top{color:#7a5a20}
+.z-map{background:#fbf8ef;border-color:rgba(126,104,66,.14)}
+.toast{background:#2b2a22}
+.toast.error{background:#8a3f36}
+.sheet-card{background:#fffdf8}
+.sheet-card textarea{background:var(--warm);border-color:rgba(126,104,66,.18)}
+.sheet-card button{background:var(--brand)}
+
+/* ===== خريطة Leaflet داخل كارت الفاحص ===== */
+#leafletMap{position:absolute;inset:0;border-radius:11px;overflow:hidden;z-index:1;background:#fbf8ef}
+.leaflet-container{background:#fbf8ef;font-family:inherit;outline:none}
+.leaflet-container a{color:#3a6f7d}
+.leaflet-tooltip.zone-tip{
+  background:rgba(255,253,247,.88);border:1px solid rgba(126,104,66,.2);
+  border-radius:7px;box-shadow:0 1px 2px rgba(96,76,42,.1);padding:1px 7px;white-space:nowrap;
+  font-weight:700;font-size:clamp(10.5px,.88vw,12.5px);letter-spacing:.2px;
+}
+.leaflet-tooltip.zone-tip::before,.leaflet-tooltip.zone-tip::after{display:none}
+.leaflet-control-attribution{
+  font-size:9px;line-height:1.3;padding:1px 5px;
+  background:rgba(255,253,247,.82);color:#5f5a4c;border-radius:6px 0 0 0;
+}
+.leaflet-control-attribution a{color:#2f6b57;text-decoration:none}
+
 </style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
 <div class="app view-copy">
@@ -801,10 +937,12 @@ body::before{
             <div class="sub">اللينك الطويل والقصير الاتنين شغالين.</div>
           </div>
         </div>
-        <div class="z-map">
-          <svg id="zMap" role="img" aria-label="خريطة حدود مناطق الفروع" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="zone-mapwrap">
+          <div class="z-map">
+            <svg id="zMap" role="img" aria-label="خريطة حدود مناطق الفروع" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+          <div class="z-legend" id="zLegend"></div>
         </div>
-        <div class="z-legend" id="zLegend"></div>
       </div>
     </section>
 
@@ -1042,6 +1180,9 @@ function tick() {
 tick();
 setInterval(tick, 20000);
 
+</script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
 /* ====== فاحص المناطق + الدليفري ====== */
 /* ===================================================================
    فاحص مناطق التوصيل — نفس حدود الفروع الأربعة زي ما هي
@@ -1321,7 +1462,7 @@ var LABELS = (function () {
     return out;
 })();
 var lastPt = null, lastInside = null;
-function drawMap(pt, inside) {
+function svgDraw(pt, inside) {
     var a = minLon, b = maxLon, c = minLat, d = maxLat, show = false;
     if (pt && pt.lon > minLon - .3 && pt.lon < maxLon + .3 && pt.lat > minLat - .3 && pt.lat < maxLat + .3) {
         show = true;
@@ -1348,7 +1489,7 @@ function drawMap(pt, inside) {
     var fs = w / 30, halo = Math.max(.6, w / 130);
     LABELS.forEach(function (L) {
         out += '<text x="' + X(L.lon).toFixed(1) + '" y="' + Y(L.lat).toFixed(1) + '" font-size="' + fs.toFixed(2) +
-               '" fill="' + L.color + '" text-anchor="middle" dominant-baseline="central" paint-order="stroke" stroke="#f7fbf9" stroke-width="' +
+               '" fill="' + L.color + '" text-anchor="middle" dominant-baseline="central" paint-order="stroke" stroke="#fbf8ef" stroke-width="' +
                halo.toFixed(2) + '" stroke-linejoin="round">' + L.name + '</text>';
     });
     if (show) {
@@ -1358,14 +1499,96 @@ function drawMap(pt, inside) {
                '" fill="#0f2e26" stroke="#fff" stroke-width="' + (u * .3).toFixed(1) + '"/>';
     }
     zMap.innerHTML = out;
-    lastPt = pt; lastInside = inside;
 }
+
+/* ---------- خريطة حقيقية: Leaflet + OpenStreetMap ---------- */
+var ZBOX = zMap.parentNode;
+var lmap = null, lpolys = [], lmarker = null, lfitKey = '';
+
+function initLeaflet() {
+    if (lmap || typeof L === 'undefined') return false;
+    if (!ZBOX || ZBOX.clientWidth < 40 || ZBOX.clientHeight < 40) return false;
+    var div = document.createElement('div');
+    div.id = 'leafletMap';
+    ZBOX.appendChild(div);
+    try {
+        lmap = L.map(div, { zoomControl: false, attributionControl: true, scrollWheelZoom: true, doubleClickZoom: true, minZoom: 9 });
+    } catch (e) { lmap = null; if (div.parentNode) div.parentNode.removeChild(div); return false; }
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+    }).addTo(lmap);
+    ZONES.forEach(function (z) {
+        var rings = [z.outer].concat(z.holes).map(function (r) {
+            return r.map(function (p) { return [p[1], p[0]]; });
+        });
+        var poly = L.polygon(rings, {
+            color: z.color, weight: 2.8, opacity: .92,
+            fillColor: z.color, fillOpacity: .22, interactive: false
+        }).addTo(lmap);
+        lpolys.push({ branch: z.branch, layer: poly });
+    });
+    LABELS.forEach(function (b) {
+        L.tooltip({ permanent: true, direction: 'center', className: 'zone-tip', interactive: false, opacity: 1 })
+            .setLatLng([b.lat, b.lon])
+            .setContent('<span style="color:' + b.color + '">' + b.name + '</span>')
+            .addTo(lmap);
+    });
+    zMap.style.display = 'none';
+    return true;
+}
+
+var ZB = null;
+function zoneBounds() {
+    if (ZB) return ZB;
+    ZB = L.latLngBounds([]);
+    ZONES.forEach(function (z) { z.outer.forEach(function (p) { ZB.extend([p[1], p[0]]); }); });
+    return ZB;
+}
+
+function leafletDraw(pt, inside) {
+    try { lmap.invalidateSize(false); } catch (e) { }
+    lpolys.forEach(function (o) {
+        var hit = inside && inside.indexOf(o.branch) >= 0;
+        o.layer.setStyle({
+            fillOpacity: hit ? .4 : .2,
+            opacity: hit ? 1 : .92,
+            weight: hit ? 3.4 : 2.8
+        });
+    });
+    if (pt) {
+        var ll = [pt.lat, pt.lon];
+        if (!lmarker) {
+            lmarker = L.circleMarker(ll, { radius: 7, color: '#fffdf8', weight: 3, fillColor: '#24302a', fillOpacity: 1 }).addTo(lmap);
+        } else {
+            lmarker.setLatLng(ll);
+            if (!lmap.hasLayer(lmarker)) lmarker.addTo(lmap);
+        }
+    } else if (lmarker) {
+        lmap.removeLayer(lmarker); lmarker = null;
+    }
+    var key = pt ? pt.lat.toFixed(5) + ',' + pt.lon.toFixed(5) : 'none';
+    if (key !== lfitKey) {
+        lfitKey = key;
+        var b = L.latLngBounds(zoneBounds().getSouthWest(), zoneBounds().getNorthEast());
+        if (pt) b.extend([pt.lat, pt.lon]);
+        lmap.fitBounds(b, { padding: [14, 14], maxZoom: 16 });
+    }
+}
+
+function drawMap(pt, inside) {
+    lastPt = pt; lastInside = inside;
+    if (lmap || initLeaflet()) { leafletDraw(pt, inside); }
+    else { svgDraw(pt, inside); }
+}
+function refitMap() { lfitKey = ''; redraw(); }
+
 function redraw() { drawMap(lastPt, lastInside); }
 (function () {
     var t = null;
     window.addEventListener('resize', function () {
         clearTimeout(t);
-        t = setTimeout(redraw, 140);
+        t = setTimeout(function () { if (lmap) { try { lmap.invalidateSize(false); } catch (e) { } } redraw(); }, 140);
     });
     if (typeof ResizeObserver !== 'undefined') {
         try { new ResizeObserver(function () { redraw(); }).observe(zMap.parentNode); } catch (e) { }
@@ -1379,6 +1602,7 @@ var zLegend = document.getElementById('zLegend');
 zLegend.innerHTML = BRANCHES.map(function (b) {
     return '<span><i style="background:' + b.color + '"></i>' + b.name + '</span>';
 }).join('');
+initLeaflet();
 drawMap(null, null);
 
 function setRes(kind, title, sub, extra) {
@@ -1509,7 +1733,7 @@ document.querySelectorAll('.tab').forEach(function (b) {
         appEl.classList.add('view-' + v);
         var g = document.querySelector('.grid');
         if (g) g.scrollTop = 0;
-        if (v === 'zone') setTimeout(function () { drawMap(null, null); }, 30);
+        if (v === 'zone') setTimeout(refitMap, 40);
     });
 });
 document.addEventListener('keydown', function (e) {
