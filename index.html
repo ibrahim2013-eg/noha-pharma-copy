@@ -1921,6 +1921,10 @@ document.addEventListener('keydown', function (e) {
     ty = Math.min(my, Math.max(-my, ty));
   }
   function reset() { sc = 1; tx = 0; ty = 0; apply(); }
+  var pushed = false;
+  function closeNow() { mv.hidden = true; document.documentElement.style.overflow = ''; reset(); pushed = false; }
+  function close() { if (pushed) { try { history.back(); return; } catch (e) { } } closeNow(); }
+  window.addEventListener('popstate', function () { if (!mv.hidden) { closeNow(); } else { pushed = false; } });
   var dl = document.getElementById('mvDl'), hint = mv.querySelector('.mv-hint'), hint0 = hint.textContent;
   function ensureImage(cb) {
     if (window.MOUNJARO_IMG) { cb(); return; }
@@ -1932,6 +1936,7 @@ document.addEventListener('keydown', function (e) {
   }
   function open() {
     mv.hidden = false; document.documentElement.style.overflow = 'hidden'; reset();
+    if (!pushed) { try { history.pushState({ mv: 1 }, ''); pushed = true; } catch (e) { } }
     hint.textContent = 'بيفتح الصورة…';
     ensureImage(function () {
       if (!img.getAttribute('src')) {
@@ -1941,7 +1946,6 @@ document.addEventListener('keydown', function (e) {
       } else { hint.textContent = hint0; }
     });
   }
-  function close() { mv.hidden = true; document.documentElement.style.overflow = ''; reset(); }
   var btns = document.querySelectorAll('[data-act="dose"]');
   for (var i = 0; i < btns.length; i++) { btns[i].addEventListener('click', open); }
   document.getElementById('mvClose').addEventListener('click', close);
