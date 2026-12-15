@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbf8ef">
+<title>رسم منطقة توصيل</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root{
+    --cream:#fbf8ef; --warm:#f3ecdc; --ink:#2b2a26; --muted:#6c6555;
+    --brand:#1f6f57; --brand-dark:#185745; --ochre:#a9741f; --line:rgba(126,104,66,.22);
+    --new:#2f5fa8;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;height:100%}
+  body{
+    background:var(--cream);color:var(--ink);
+    font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",system-ui,-apple-system,sans-serif;
+    display:flex;flex-direction:column;min-height:100dvh;
+  }
+  header{padding:14px 16px 10px;text-align:center}
+  header h1{margin:0;font-size:26px;font-weight:800;color:var(--brand-dark);letter-spacing:.2px}
+  header p{margin:6px 0 0;font-size:17px;line-height:1.5;color:var(--muted);font-weight:600}
+  main{flex:1;display:flex;flex-direction:column;padding:0 12px 12px;gap:10px;min-height:0}
+  #map{
+    position:relative;flex:1 1 auto;min-height:44dvh;border-radius:16px;overflow:hidden;
+    background:#e9e3d3;border:1px solid var(--line);box-shadow:0 2px 10px rgba(96,76,42,.08);
+  }
+  .leaflet-tile-pane{filter:grayscale(.94) contrast(.78) brightness(1.1);opacity:.9}
+  .leaflet-container{background:#fbf8ef;font-family:inherit}
+  .leaflet-control-attribution{font-size:9px;line-height:1.3;padding:1px 5px;background:rgba(255,253,247,.82);color:#5f5a4c}
+  .leaflet-control-attribution a{color:#2f6b57;text-decoration:none}
+  .leaflet-overlay-pane path{mix-blend-mode:multiply}
+  .pt{
+    background:none;border:none;
+  }
+  .pt b{
+    display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;
+    background:#fff;color:#20364f;border:3px solid var(--new);font-size:15px;font-weight:800;
+    box-shadow:0 2px 6px rgba(0,0,0,.25);
+  }
+  .faint-name{background:none;border:none}
+  .faint-name span{
+    font-size:12px;font-weight:800;color:#7a7364;opacity:.75;white-space:nowrap;
+    text-shadow:0 0 6px rgba(255,253,247,.9);
+  }
+  .namebar{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);
+    border-radius:14px;padding:8px 12px;box-shadow:0 1px 4px rgba(96,76,42,.06)}
+  .namebar label{font-size:16px;font-weight:800;color:var(--muted);white-space:nowrap}
+  .namebar input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:20px;
+    font-weight:800;color:var(--ink);padding:6px 2px;outline:none}
+  .bar{display:flex;gap:10px}
+  button{font-family:inherit;border:0;cursor:pointer}
+  .b1{flex:2;min-height:62px;border-radius:16px;background:var(--brand);color:#fff;font-size:22px;font-weight:800;
+    box-shadow:0 3px 0 var(--brand-dark)}
+  .b1:disabled{background:#cfc8b6;color:#8b8676;box-shadow:0 3px 0 #bdb6a4}
+  .b1:active{transform:translateY(2px);box-shadow:0 1px 0 var(--brand-dark)}
+  .b2{flex:1;min-height:62px;border-radius:16px;background:#fff;color:var(--ink);font-size:19px;font-weight:800;
+    border:1px solid var(--line);box-shadow:0 2px 0 rgba(126,104,66,.18)}
+  .b2:active{transform:translateY(2px);box-shadow:none}
+  .count{margin:0;text-align:center;font-size:15px;font-weight:700;color:var(--muted)}
+  /* شاشة النتيجة */
+  #sheet{
+    position:fixed;inset:0;z-index:9999;background:var(--cream);display:flex;flex-direction:column;
+    padding:18px 16px calc(18px + env(safe-area-inset-bottom));gap:12px;overflow:auto;
+  }
+  #sheet[hidden]{display:none}
+  #sheet h2{margin:6px 0 0;font-size:26px;font-weight:800;color:var(--brand-dark);text-align:center}
+  #sheet .lead{margin:0;font-size:19px;font-weight:700;color:var(--ink);text-align:center;line-height:1.5}
+  #sheet .linkbox{
+    display:flex;gap:8px;align-items:stretch;background:#fff;border:1px solid var(--line);
+    border-radius:14px;padding:8px;
+  }
+  #sheet .linkbox input{
+    flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:14px;color:#3c3a33;
+    direction:ltr;text-align:left;padding:8px 4px;outline:none;
+  }
+  #sheet .copybtn{
+    border-radius:10px;background:var(--brand);color:#fff;font-size:17px;font-weight:800;padding:0 16px;min-height:52px;
+  }
+  #sheet .wa{
+    display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:14px;
+    background:#25d366;color:#0b3d20;font-size:19px;font-weight:800;text-decoration:none;
+  }
+  #sheet .again{
+    min-height:52px;border-radius:14px;background:#fff;border:1px solid var(--line);
+    color:var(--ink);font-size:17px;font-weight:800;
+  }
+  #sheet details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+  #sheet summary{font-size:16px;font-weight:800;color:var(--muted);cursor:pointer}
+  #sheet textarea{
+    width:100%;margin-top:8px;min-height:90px;border:1px solid var(--line);border-radius:10px;
+    padding:8px;font-family:ui-monospace,Menlo,monospace;font-size:12px;direction:ltr;text-align:left;
+    background:var(--warm);color:#3c3a33;resize:vertical;
+  }
+  .toast{
+    position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;
+    background:#243b31;color:#fff;font-size:16px;font-weight:700;padding:12px 20px;border-radius:999px;
+    transition:opacity .2s,transform .2s;pointer-events:none;z-index:10000;
+  }
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>مناطق التوصيل</h1>
+  <p id="sub">دوس على الخريطة عند كل ركن من أركان المنطقة</p>
+</header>
+
+<main>
+  <div id="map"></div>
+  <div class="namebar">
+    <label for="zname">المنطقة</label>
+    <input id="zname" value="التجمع الثالث" list="zoneNames" autocomplete="off">
+    <datalist id="zoneNames">
+      <option value="التجمع الثالث"></option>
+      <option value="التجمع الأول"></option>
+      <option value="التجمع الخامس"></option>
+      <option value="الجزيرة"></option>
+      <option value="اللوتس"></option>
+    </datalist>
+  </div>
+  <div class="bar">
+    <button class="b2" id="undo" type="button">↩ تراجع</button>
+    <button class="b2" id="clear" type="button">مسح</button>
+    <button class="b1" id="done" type="button" disabled>خلصت ✓</button>
+  </div>
+  <p class="count" id="count">مفيش نقاط لسه</p>
+</main>
+
+<div id="sheet" hidden>
+  <h2 id="sheetTitle">المنطقة جاهزة ✓</h2>
+  <p class="lead">ابعت اللينك ده لصاحب الشغل</p>
+  <div class="linkbox">
+    <input id="linkOut" readonly dir="ltr">
+    <button class="copybtn" id="copyBtn" type="button">انسخ</button>
+  </div>
+  <a class="wa" id="waBtn" href="#" target="_blank" rel="noopener">ابعته على واتساب</a>
+  <button class="again" id="againBtn" type="button">ارسم منطقة تانية</button>
+  <details>
+    <summary>لو اللينك ما اشتغلش، ابعت النص ده</summary>
+    <textarea id="jsonOut" readonly></textarea>
+  </details>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* نفس حدود الفروع الأربعة اللي في صفحة الفاحص — باهتة تحت الرسم */
+  var ZONES = [{"branch": "التجمع الأول", "color": "#1f6f57", "outer": [[31.432424, 30.064014], [31.442837, 30.060209], [31.442533, 30.05495], [31.442042, 30.046196], [31.440371, 30.041067], [31.438927, 30.037385], [31.439459, 30.031598], [31.442194, 30.027521], [31.443333, 30.027521], [31.44827, 30.030612], [31.450777, 30.030612], [31.456853, 30.030743], [31.462094, 30.030743], [31.467259, 30.029954], [31.470298, 30.028705], [31.473791, 30.028771], [31.475311, 30.028771], [31.47511, 30.054986], [31.480124, 30.054854], [31.48939, 30.053145], [31.49653, 30.053145], [31.506101, 30.05275], [31.51054, 30.063061], [31.514034, 30.07279], [31.509376, 30.074468], [31.499781, 30.0756], [31.493971, 30.076947], [31.491882, 30.077276], [31.488766, 30.077013], [31.483601, 30.075962], [31.480297, 30.07514], [31.478208, 30.073727], [31.475428, 30.070999], [31.47444, 30.070243], [31.473453, 30.070276], [31.469845, 30.069684], [31.464186, 30.069421], [31.458224, 30.071755], [31.453409, 30.073891], [31.451662, 30.074713], [31.448738, 30.075403], [31.441142, 30.074581], [31.439889, 30.074351], [31.438939, 30.073792], [31.438787, 30.072642], [31.437722, 30.069075], [31.436924, 30.067728], [31.432424, 30.064014]], "holes": []}, {"branch": "التجمع الأول", "color": "#1f6f57", "outer": [[31.514646, 30.072616], [31.506101, 30.05275], [31.505, 30.052955], [31.50105, 30.052692], [31.494821, 30.052692], [31.486998, 30.053415], [31.476136, 30.054796], [31.475453, 30.054335], [31.475311, 30.028771], [31.476744, 30.025535], [31.491547, 30.02528], [31.48958, 30.028692], [31.495201, 30.028758], [31.495809, 30.029547], [31.495885, 30.035602], [31.495733, 30.046189], [31.497708, 30.050725], [31.501126, 30.052501], [31.505683, 30.05204], [31.51176, 30.050397], [31.521178, 30.070119], [31.518976, 30.071368], [31.514646, 30.072616]], "holes": []}, {"branch": "التجمع الخامس", "color": "#2a6b7b", "outer": [[31.452064, 30.021801], [31.455045, 30.024448], [31.456906, 30.025336], [31.456488, 30.026749], [31.455755, 30.028319], [31.454597, 30.02878], [31.454293, 30.029482], [31.454122, 30.030321], [31.453552, 30.030436], [31.449315, 30.030361], [31.447834, 30.030213], [31.444473, 30.02796], [31.442194, 30.027521], [31.439975, 30.030022], [31.439216, 30.035019], [31.440051, 30.040214], [31.442406, 30.048301], [31.441875, 30.053101], [31.441799, 30.051311], [31.433747, 30.052626], [31.428962, 30.052692], [31.429159, 30.04629], [31.425058, 30.046422], [31.423994, 30.043134], [31.411701, 30.043078], [31.405131, 30.04321], [31.404561, 30.037522], [31.401227, 30.016395], [31.396258, 30.000788], [31.392144, 29.996852], [31.378168, 29.991261], [31.37042, 29.988629], [31.36799, 29.986195], [31.367105, 29.98368], [31.372954, 29.982496], [31.377435, 29.980391], [31.38222, 29.976048], [31.384423, 29.974995], [31.391411, 29.973153], [31.40326, 29.972824], [31.416705, 29.972232], [31.427816, 29.972232], [31.435032, 29.972429], [31.444602, 29.97414], [31.445817, 29.977825], [31.446349, 29.989075], [31.446349, 30.000127], [31.446335, 30.005593], [31.454424, 30.005823], [31.455602, 30.006744], [31.45545, 30.009737], [31.458416, 30.012674], [31.465784, 30.018922], [31.466468, 30.023065], [31.466826, 30.025131], [31.458121, 30.025434], [31.454589, 30.023987], [31.452064, 30.021801]], "holes": [[[31.450754, 30.020666], [31.44612, 30.016523], [31.452064, 30.021801], [31.450754, 30.020666]]]}, {"branch": "الجزيرة", "color": "#7b5170", "outer": [[31.503045, 30.001903], [31.502981, 30.003997], [31.503133, 30.007615], [31.502867, 30.011397], [31.502069, 30.013403], [31.500705, 30.015206], [31.499489, 30.016423], [31.496641, 30.019448], [31.495729, 30.02221], [31.495891, 30.024713], [31.495801, 30.025445], [31.491547, 30.02528], [31.487217, 30.025182], [31.48585, 30.024524], [31.484635, 30.025247], [31.480495, 30.025215], [31.480343, 30.022946], [31.479232, 30.022749], [31.479175, 30.018737], [31.475121, 30.018602], [31.475159, 30.014393], [31.474081, 30.010588], [31.474993, 30.014206], [31.474765, 30.02532], [31.466826, 30.025131], [31.465784, 30.018922], [31.45545, 30.009737], [31.455356, 30.005839], [31.457407, 30.004852], [31.461347, 30.001711], [31.462715, 30.002961], [31.463702, 30.002961], [31.468563, 30.00283], [31.468791, 29.998423], [31.468563, 29.987042], [31.468487, 29.980989], [31.468563, 29.97862], [31.469399, 29.976976], [31.47107, 29.976252], [31.47502, 29.97566], [31.480106, 29.975851], [31.480562, 29.998614], [31.48603, 30.001113], [31.492866, 30.001245], [31.498031, 30.001771], [31.503045, 30.001903]], "holes": []}, {"branch": "اللوتس", "color": "#a9741f", "outer": [[31.541739, 29.97606], [31.542875, 29.972004], [31.540723, 29.988274], [31.553939, 30.008683], [31.557433, 30.019996], [31.557737, 30.026572], [31.545888, 30.02723], [31.541015, 30.027183], [31.54257, 30.028265], [31.541962, 30.030764], [31.541555, 30.031907], [31.543378, 30.035523], [31.543041, 30.037763], [31.540003, 30.043845], [31.538332, 30.046705], [31.536927, 30.047396], [31.534838, 30.048908], [31.53192, 30.051394], [31.536022, 30.060204], [31.537845, 30.063359], [31.538604, 30.070722], [31.538452, 30.078478], [31.53849, 30.081941], [31.535908, 30.084964], [31.524666, 30.085622], [31.521178, 30.070119], [31.51176, 30.050397], [31.507586, 30.050536], [31.50105, 30.052692], [31.498927, 30.050799], [31.496952, 30.047906], [31.4968, 30.042777], [31.495201, 30.028758], [31.493002, 30.028048], [31.492547, 30.026864], [31.495891, 30.024713], [31.496641, 30.019448], [31.502069, 30.013403], [31.503045, 30.001903], [31.502163, 29.978584], [31.503682, 29.972662], [31.530874, 29.972531], [31.541739, 29.97606]], "holes": [[[31.535766, 30.027132], [31.540633, 30.026917], [31.541015, 30.027183], [31.535766, 30.027132]], [[31.53543, 30.027147], [31.535071, 30.027125], [31.535766, 30.027132], [31.53543, 30.027147]], [[31.530316, 30.027079], [31.532937, 30.026997], [31.535071, 30.027125], [31.530316, 30.027079]], [[31.541812, 29.976084], [31.53771, 29.990426], [31.541739, 29.97606], [31.541812, 29.976084]]]}];
+  var NEW_COLOR = '#2f5fa8';
+  var MAX_PTS = 60;
+
+  var map = L.map('map', { zoomControl: false, attributionControl: true, minZoom: 8, maxZoom: 18, tap: true });
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+  }).addTo(map);
+
+  var allBounds = L.latLngBounds([]);
+  var seen = {};
+  ZONES.forEach(function (z) {
+    var ring = z.outer.map(function (p) { return [p[1], p[0]]; });
+    ring.forEach(function (ll) { allBounds.extend(ll); });
+    L.polygon([ring], {
+      color: z.color, weight: 1.6, opacity: .45,
+      fillColor: z.color, fillOpacity: .08, interactive: false
+    }).addTo(map);
+    if (!seen[z.branch]) {
+      seen[z.branch] = 1;
+      var c = centroid(z.outer);
+      if (c) {
+        L.marker([c[1], c[0]], {
+          icon: L.divIcon({ className: 'faint-name', html: '<span>' + esc(z.branch.replace(/^\s*فرع\s+/, '')) + '</span>', iconSize: [0, 0] }),
+          interactive: false, keyboard: false
+        }).addTo(map);
+      }
+    }
+  });
+  map.fitBounds(allBounds, { padding: [16, 16], maxZoom: 12 });
+
+  L.control.zoom({ position: 'topleft' }).addTo(map);
+
+  var pts = [];
+  var line = L.polyline([], { color: NEW_COLOR, weight: 3, opacity: .9, interactive: false }).addTo(map);
+  var poly = L.polygon([], { color: NEW_COLOR, weight: 4, opacity: .95, fillColor: NEW_COLOR, fillOpacity: .22, interactive: false }).addTo(map);
+  var dots = [];
+
+  var sub = document.getElementById('sub');
+  var countEl = document.getElementById('count');
+  var doneBtn = document.getElementById('done');
+  var undoBtn = document.getElementById('undo');
+  var clearBtn = document.getElementById('clear');
+  var nameEl = document.getElementById('zname');
+  var sheet = document.getElementById('sheet');
+  var linkOut = document.getElementById('linkOut');
+  var jsonOut = document.getElementById('jsonOut');
+  var waBtn = document.getElementById('waBtn');
+  var toast = document.getElementById('toast');
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function centroid(r) {
+    var a = 0, cx = 0, cy = 0, i, f;
+    for (i = 0; i < r.length; i++) {
+      var p = r[i], q = r[(i + 1) % r.length];
+      f = p[0] * q[1] - q[0] * p[1];
+      a += f; cx += (p[0] + q[0]) * f; cy += (p[1] + q[1]) * f;
+    }
+    if (!a) return null;
+    a = a / 2;
+    return [cx / (6 * a), cy / (6 * a)];
+  }
+
+  function draw() {
+    var ll = pts.map(function (p) { return [p.lat, p.lng]; });
+    line.setLatLngs(ll);
+    poly.setLatLngs(ll.length >= 3 ? [ll] : []);
+    dots.forEach(function (d) { map.removeLayer(d); });
+    dots = pts.map(function (p, i) {
+      return L.marker([p.lat, p.lng], {
+        icon: L.divIcon({ className: 'pt', html: '<b>' + (i + 1) + '</b>', iconSize: [30, 30], iconAnchor: [15, 15] }),
+        interactive: false, keyboard: false, zIndexOffset: 400
+      }).addTo(map);
+    });
+    var n = pts.length;
+    doneBtn.disabled = n < 3;
+    if (n === 0) { countEl.textContent = 'مفيش نقاط لسه'; sub.textContent = 'دوس على الخريطة عند كل ركن من أركان المنطقة'; }
+    else if (n < 3) { countEl.textContent = n + ' نقطة — محتاج ٣ على الأقل'; sub.textContent = 'كمّل باقي الأركان'; }
+    else { countEl.textContent = n + ' نقطة'; sub.textContent = 'لو خلصت دوس «خلصت»'; }
+  }
+
+  map.on('click', function (e) {
+    if (pts.length >= MAX_PTS) { say('الحد الأقصى ' + MAX_PTS + ' نقطة'); return; }
+    pts.push({ lat: e.latlng.lat, lng: e.latlng.lng });
+    draw();
+  });
+
+  undoBtn.addEventListener('click', function () {
+    if (!pts.length) { say('مفيش حاجة تتراجع'); return; }
+    pts.pop(); draw();
+  });
+  clearBtn.addEventListener('click', function () {
+    if (!pts.length) { say('الخريطة فاضية'); return; }
+    pts = []; draw(); map.fitBounds(allBounds, { padding: [16, 16], maxZoom: 12 });
+  });
+
+  function b64url(str) {
+    return btoa(unescape(encodeURIComponent(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function unb64url(t) {
+    t = String(t).replace(/-/g, '+').replace(/_/g, '/');
+    while (t.length % 4) { t += '='; }
+    return decodeURIComponent(escape(atob(t)));
+  }
+  function round5(v) { return Math.round(v * 1e5) / 1e5; }
+
+  function payload() {
+    var name = (nameEl.value || '').trim() || 'منطقة جديدة';
+    var r = pts.map(function (p) { return [round5(p.lng), round5(p.lat)]; });
+    return { n: name, c: NEW_COLOR, r: r };
+  }
+  function linkFor(obj) {
+    return location.origin + location.pathname + '#z=' + b64url(JSON.stringify(obj));
+  }
+
+  doneBtn.addEventListener('click', function () {
+    if (pts.length < 3) return;
+    var obj = payload();
+    showResult(obj, linkFor(obj));
+  });
+
+  function showResult(obj, link) {
+    linkOut.value = link;
+    jsonOut.value = JSON.stringify(obj);
+    waBtn.href = 'https://wa.me/?text=' + encodeURIComponent(link);
+    sheet.hidden = false;
+    document.getElementById('sheetTitle').textContent = (obj.n || 'المنطقة') + ' جاهزة ✓';
+    try { window.scrollTo(0, 0); } catch (e) { }
+  }
+
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    var v = linkOut.value;
+    var done = function () { say('اتنسخ ✓'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(v).then(done, function () { fallbackCopy(); });
+    } else { fallbackCopy(); }
+    function fallbackCopy() {
+      linkOut.removeAttribute('readonly');
+      linkOut.select();
+      linkOut.setSelectionRange(0, v.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      linkOut.setAttribute('readonly', 'readonly');
+      if (ok) { done(); } else { say('انسخ اللينك من فوق بالزرار اليمين'); }
+    }
+  });
+
+  document.getElementById('againBtn').addEventListener('click', function () {
+    sheet.hidden = true;
+    pts = [];
+    if (history.replaceState) { history.replaceState(null, '', location.pathname); }
+    draw();
+    map.fitBounds(allBounds, { padding: [16, 16], maxZoom: 12 });
+  });
+
+  var tT = null;
+  function say(msg) {
+    toast.textContent = msg;
+    toast.classList.add('on');
+    clearTimeout(tT);
+    tT = setTimeout(function () { toast.classList.remove('on'); }, 1800);
+  }
+
+  /* لو اتفتح بلينك فيه رسمة، اعرضها جاهزة */
+  (function fromHash() {
+    var h = location.hash || '';
+    var m = /[#&]z=([^&]+)/.exec(h);
+    if (!m) { draw(); return; }
+    try {
+      var obj = JSON.parse(unb64url(m[1]));
+      if (!obj || !obj.r || obj.r.length < 3) { draw(); return; }
+      pts = obj.r.map(function (p) { return { lat: p[1], lng: p[0] }; });
+      if (obj.n) { nameEl.value = obj.n; }
+      draw();
+      var b = L.latLngBounds(pts.map(function (p) { return [p.lat, p.lng]; }));
+      map.fitBounds(b, { padding: [30, 30] });
+      showResult({ n: obj.n, c: obj.c || NEW_COLOR, r: obj.r }, linkFor({ n: obj.n, c: obj.c || NEW_COLOR, r: obj.r }));
+    } catch (e) { draw(); }
+  })();
+
+  window.addEventListener('resize', function () { setTimeout(function () { map.invalidateSize(false); }, 150); });
+})();
+</script>
+</body>
+</html>
