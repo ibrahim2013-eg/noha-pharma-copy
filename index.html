@@ -1186,6 +1186,25 @@ body::before{
 .pv-src{display:none !important}
 .pv-nocopy .num{cursor:default;pointer-events:none}
 .brand-title{display:block;text-align:center;width:100%;font-size:clamp(21px,5.4vw,30px);font-weight:800;color:var(--brand);letter-spacing:.4px;line-height:1.2;margin-top:8px}
+
+/* ===== مواقع الفروع: بادج رقم على كل كارت + تاب Location أكبر ===== */
+.p-loc .tile .br-badge{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;
+  min-width:clamp(28px,2.4vw,34px);height:clamp(28px,2.4vw,34px);
+  border-radius:11px;background:var(--brand);color:#fff;
+  font-size:clamp(14px,1.15vw,17px);font-weight:900;line-height:1;
+  box-shadow:0 8px 16px -10px rgba(16,48,40,.85);font-variant-numeric:tabular-nums;
+}
+.p-loc .tile.t-admin .br-badge{background:var(--teal)}
+.p-loc .tile .kbd{display:none}
+.p-loc .tile .pill{
+  font-size:clamp(12px,1vw,14px);font-weight:800;letter-spacing:.4px;
+  padding:7px 14px;border-radius:999px;
+  background:var(--brand);color:#fff;border:0;
+  box-shadow:0 8px 18px -10px rgba(16,48,40,.8);
+}
+.p-loc .tile.primary .pill{background:rgba(255,255,255,.24);color:#fff;box-shadow:none}
+.p-loc .tile.wait .pill{background:rgba(126,104,66,.07);color:var(--muted);box-shadow:none;border:1px dashed rgba(126,104,66,.28)}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 </head>
@@ -1350,6 +1369,7 @@ body::before{
       <div class="p-head"><h2>مواقع الفروع</h2><span class="p-hint">اضغط لنسخ رابط الموقع</span></div>
       <div class="tiles">
         <button class="tile t-admin" data-act="branch" data-key="الإدارة" type="button">
+          <span class="br-badge" aria-hidden="true">٠</span>
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
           <span class="txt"><span class="nm">الإدارة</span><span class="ds2">شارع شريف سامي المتفرع من حسن المأمون، عمارة ٨، دور ٣</span></span>
           <span class="pill">Location</span>
@@ -1364,7 +1384,8 @@ body::before{
           <span class="check">✓ تم النسخ</span>
         </button>
 
-        <button class="tile" data-act="branch" data-key="البنفسج" data-k="2" type="button">
+        <button class="tile" data-act="branch" data-key="البنفسج" type="button">
+          <span class="br-badge" aria-hidden="true">١</span>
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
           <span class="txt"><span class="nm">فرع البنفسج</span><span class="ds">التجمع الأول</span></span>
           <span class="pill">Location</span>
@@ -1372,7 +1393,8 @@ body::before{
           <span class="check">✓ تم النسخ</span>
         </button>
 
-        <button class="tile" data-act="branch" data-key="الخامس" data-k="3" type="button">
+        <button class="tile" data-act="branch" data-key="الخامس" type="button">
+          <span class="br-badge" aria-hidden="true">٢</span>
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
           <span class="txt"><span class="nm">فرع التجمع الخامس</span><span class="ds2">الحي الثاني، المنطقة الخامسة، عند المحلاوي</span></span>
           <span class="pill">Location</span>
@@ -1380,7 +1402,8 @@ body::before{
           <span class="check">✓ تم النسخ</span>
         </button>
 
-        <button class="tile" data-act="branch" data-key="اللوتس" data-k="4" type="button">
+        <button class="tile" data-act="branch" data-key="اللوتس" type="button">
+          <span class="br-badge" aria-hidden="true">٣</span>
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
           <span class="txt"><span class="nm">فرع اللوتس</span><span class="ds2">اللوتس الجنوبية · مول سنترو</span></span>
           <span class="pill">Location</span>
@@ -1388,7 +1411,8 @@ body::before{
           <span class="check">✓ تم النسخ</span>
         </button>
 
-        <button class="tile" data-act="branch" data-key="المحكمة" data-k="5" type="button">
+        <button class="tile" data-act="branch" data-key="المحكمة" type="button">
+          <span class="br-badge" aria-hidden="true">٤</span>
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
           <span class="txt"><span class="nm">فرع وايتس (فرع المحكمة)</span><span class="ds">التجمع الخامس · المحكمة</span></span>
           <span class="pill">Location</span>
@@ -1396,7 +1420,8 @@ body::before{
           <span class="check">✓ تم النسخ</span>
         </button>
 
-        <button class="tile" data-act="branch" data-key="الجزيرة" data-k="6" type="button">
+        <button class="tile" data-act="branch" data-key="الجزيرة" type="button">
+          <span class="br-badge" aria-hidden="true">٥</span>
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
           <span class="txt"><span class="nm">فرع الجزيرة</span><span class="ds">شارع الجزيرة</span></span>
           <span class="pill">Location</span>
@@ -1404,7 +1429,8 @@ body::before{
           <span class="check">✓ تم النسخ</span>
         </button>
 
-        <button class="tile" data-act="branch" data-key="الثالث" data-k="7" type="button">
+        <button class="tile" data-act="branch" data-key="الثالث" type="button">
+          <span class="br-badge" aria-hidden="true">٦</span>
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
           <span class="txt"><span class="nm">فرع التجمع الثالث</span><span class="ds2">التجمع الثالث</span></span>
           <span class="pill">Location</span>
@@ -1475,7 +1501,7 @@ body::before{
         <button class="tile wide" data-act="pvdrivers" type="button">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8.4" y="8.4" width="12.4" height="12.4" rx="2.6"/><path d="M15.6 5.2A2.6 2.6 0 0 0 13 3.2H5.8A2.6 2.6 0 0 0 3.2 5.8V13a2.6 2.6 0 0 0 2 2.5"/></svg></span>
           <span class="txt"><span class="nm">كل أرقام الدليفري مرة واحدة</span><span class="ds">معاينة كل الأسماء والأرقام، وبعدين نسخ</span></span>
-          <span class="pill">نسخ</span>
+          
         </button>
       </div>
       <div class="d-search">
