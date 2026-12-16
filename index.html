@@ -758,6 +758,9 @@ body::before{
 .tile.t-teal .ico{color:var(--teal);background:var(--teal-soft)}
 .tile.t-amber .ico{color:var(--amber);background:var(--amber-soft)}
 .tile.t-sax .ico{color:#2f7fd1;background:#e7f0fa}
+.tile.t-weg .ico{color:#2e8b57;background:#e8f5ec}
+.tile .info{display:flex;flex-direction:column;gap:3px;margin-top:5px;font-size:clamp(12px,.9vw,14px);font-weight:700;color:var(--ink2);line-height:1.55}
+.tile .info b{font-weight:800;color:var(--ink)}
 
 /* أرقام الفروع: فواصل رقيقة بدل صناديق */
 .ph{
@@ -1138,9 +1141,16 @@ body::before{
           <span class="pill open">فتح</span>
         </button>
 
+
         <button class="tile t-sax wide" data-act="saxenda" type="button">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 3.4h4.8v3.1l1.9 2.7a3.5 3.5 0 0 1 .6 1.9v8.5a1.8 1.8 0 0 1-1.8 1.8H8.9a1.8 1.8 0 0 1-1.8-1.8v-8.5a3.5 3.5 0 0 1 .6-1.9l1.9-2.7V3.4Z"/><path d="M9.7 12.6h4.6"/></svg></span>
           <span class="txt"><span class="nm">حساب جرعة الساكسيندا</span><span class="ds">افتح جدول الدرجات</span></span>
+          <span class="pill open">فتح</span>
+        </button>
+
+        <button class="tile t-weg wide" data-act="wegovy" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 3.4h4.8v3.1l1.9 2.7a3.5 3.5 0 0 1 .6 1.9v8.5a1.8 1.8 0 0 1-1.8 1.8H8.9a1.8 1.8 0 0 1-1.8-1.8v-8.5a3.5 3.5 0 0 1 .6-1.9l1.9-2.7V3.4Z"/><path d="M9.7 12.6h4.6"/></svg></span>
+          <span class="txt"><span class="nm">حساب جرعة الويجوفي</span><span class="ds">افتح جدول الدرجات</span></span>
           <span class="pill open">فتح</span>
         </button>
 
@@ -1194,6 +1204,33 @@ body::before{
         <button class="tile wide" data-act="vacsera" type="button">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
           <span class="txt"><span class="nm">عناوين مراكز المصل واللقاح</span><span class="ds">فاكسيرا — القاهرة والجيزة والإسكندرية وكفر الشيخ</span></span>
+          <span class="pill">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+
+        <button class="tile wide" data-act="nicorette" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.2" y="3.4" width="15.6" height="17.2" rx="3"/><path d="M8.4 8.2h7.2M8.4 12h7.2M8.4 15.8h4.4"/></svg></span>
+          <span class="txt">
+            <span class="nm">نيكوريت إنفيزيباتش</span>
+            <span class="info">
+              <span><b>ستيب 1:</b> 25 مجم · <b>ستيب 2:</b> 15 مجم · <b>ستيب 3:</b> 10 مجم</span>
+              <span><b>أقل من 10 سيجارة:</b> ستيب 2 لمدة 8 أسابيع، بعدها ستيب 3 لمدة 4 أسابيع</span>
+              <span><b>أكثر من 10:</b> ستيب 1 لمدة 8 أسابيع، بعدها ستيب 2 أسبوعين، بعدها ستيب 3 أسبوعين</span>
+            </span>
+          </span>
+          <span class="pill">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+
+        <button class="tile wide" data-act="castsize" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 8.6 12 3.4l8.6 5.2v6.8L12 20.6 3.4 15.4V8.6Z"/><path d="M8.6 5.4v5.2M15.4 5.4v5.2"/></svg></span>
+          <span class="txt">
+            <span class="nm">مقاس صندل الجبس</span>
+            <span class="info">
+              <span><b>أوروبي:</b> 34-36 = S · 36-38 = M · 38-40 = L · 40-42 = XL · 42-44 = XXL · أكبر من 45 = XXXL</span>
+              <span><b>أمريكي:</b> 4-6 = S · 6-8 = M · 8-10 = L · 10-12 = XL · 12-14 = XXL · أكبر من 14 = XXXL</span>
+            </span>
+          </span>
           <span class="pill">نسخ</span>
           <span class="check">✓ تم النسخ</span>
         </button>
@@ -1670,6 +1707,8 @@ const COPY_DATA = {
 "hr": "برجاء التواصل مع رقم الـ HR للمتابعة\n01101737531",
 "deposit": "01119022564",
 "ems": "16682",
+"nicorette": 'نيكوريت إنفيزيباتش (لصقات)\nستيب 1: 25 مجم\nستيب 2: 15 مجم\nستيب 3: 10 مجم\n\nأقل من 10 سيجارة في اليوم:\nستيب 2 لمدة 8 أسابيع، بعدها ستيب 3 لمدة 4 أسابيع\n\nأكثر من 10 سيجارة في اليوم:\nستيب 1 لمدة 8 أسابيع، بعدها ستيب 2 لمدة أسبوعين، بعدها ستيب 3 لمدة أسبوعين',
+"castsize": 'مقاس صندل الجبس (كاست شوت) حسب مقاس الجزمة\nأوروبي: 34-36 = S · 36-38 = M · 38-40 = L · 40-42 = XL · 42-44 = XXL · أكبر من 45 = XXXL\nأمريكي: 4-6 = S · 6-8 = M · 8-10 = L · 10-12 = XL · 12-14 = XXL · أكبر من 14 = XXXL',
 "vacsera": 'عناوين المراكز التابعة لـ"فاكسيرا" على مستوى الجمهورية\n\nمحافظة القاهرة\nالمركز الرئيسي: 51 شارع وزارة الزراعة، العجوزة، وللتواصل عبر الهاتف على الرقم 0237611111\nفرع الرحاب: 01155666282\nنادي الطيران: 01146668440\nنادي القطامية الرياضي: 01145556599\nنادي الزهور: 011212355777\nنادي المعادي: 01154007720\n\nمحافظة الجيزة\n6 أكتوبر بمستشفى الوادي: 01111102662\nداندي مول: 01121234555\n\nمحافظة الإسكندرية\nالوطنية مول - لوران: 01117604407\n\nمحافظة كفر الشيخ\nمستشفى كفر الشيخ العام: 01117604406',
 "sheet": "https://docs.google.com/spreadsheets/d/14WCTG9RXWCyKs9iJstalo8Q9dA_WHuwmIyO6GOxt8x8/edit?usp=sharing",
 "branches": [
@@ -1820,6 +1859,12 @@ function copyDeposit(el) { executeCopy(COPY_DATA.deposit, el); }
 /* 10. صيدلية الإسعاف */
 function copyEms(el) { executeCopy(COPY_DATA.ems, el); }
 
+/* 11. نيكوريت إنفيزيباتش */
+function copyNicorette(el) { executeCopy(COPY_DATA.nicorette, el); }
+
+/* 12. مقاس كاست شوت */
+function copyCastSize(el) { executeCopy(COPY_DATA.castsize, el); }
+
 /* 9. عناوين مراكز المصل واللقاح */
 function copyVacsera(el) { executeCopy(COPY_DATA.vacsera, el); }
 
@@ -1835,7 +1880,9 @@ var ACTIONS = {
     hr: copyHR,
     deposit: copyDeposit,
     vacsera: copyVacsera,
-    ems: copyEms
+    ems: copyEms,
+    nicorette: copyNicorette,
+    castsize: copyCastSize
 };
 var SHORTCUTS = {};
 
@@ -2772,6 +2819,7 @@ document.addEventListener('keydown', function (e) {
   var dl = document.getElementById('mvDl'), hint = mv.querySelector('.mv-hint'), hint0 = hint.textContent;
   var MV_MOUNJARO = { g: 'MOUNJARO_IMG', f: 'mounjaro-chart.js', t: 'حساب جرعة المونجارو', d: 'حساب-جرعة-المونجارو.jpg' };
   var MV_SAXENDA = { g: 'SAXENDA_IMG', f: 'saxenda-chart.js', t: 'حساب جرعة الساكسيندا', d: 'حساب-جرعة-الساكسيندا.jpg' };
+  var MV_WEGOVY = { g: 'WEGOVY_IMG', f: 'wegovy-chart.js', t: 'حساب جرعة الويجوفي', d: 'حساب-جرعة-الويجوفي.jpg' };
   var mvTitle = mv.querySelector('.mv-t');
   function ensureImage(spec, cb) {
     if (window[spec.g]) { cb(); return; }
@@ -2798,10 +2846,13 @@ document.addEventListener('keydown', function (e) {
       } else { hint.textContent = hint0; }
     });
   }
-  var btns = document.querySelectorAll('[data-act="dose"]');
-  for (var i = 0; i < btns.length; i++) { btns[i].addEventListener('click', function () { open(); }); }
-  var sbtns = document.querySelectorAll('[data-act="saxenda"]');
-  for (var j = 0; j < sbtns.length; j++) { sbtns[j].addEventListener('click', function () { open(MV_SAXENDA); }); }
+  var CHART_ACTS = { dose: MV_MOUNJARO, saxenda: MV_SAXENDA, wegovy: MV_WEGOVY };
+  Object.keys(CHART_ACTS).forEach(function (act) {
+    var els = document.querySelectorAll('[data-act="' + act + '"]');
+    for (var i = 0; i < els.length; i++) {
+      els[i].addEventListener('click', (function (spec) { return function () { open(spec); }; })(CHART_ACTS[act]));
+    }
+  });
   document.getElementById('mvClose').addEventListener('click', close);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !mv.hidden) close(); });
 
@@ -2941,7 +2992,7 @@ document.addEventListener('keydown', function (e) {
     return el;
   }
 
-  var MAP = { numbers: 'numbers', ems: 'ems', nursing: 'nursing', hr: 'hr', deposit: 'deposit', vacsera: 'vacsera' };
+  var MAP = { numbers: 'numbers', ems: 'ems', nursing: 'nursing', hr: 'hr', deposit: 'deposit', vacsera: 'vacsera', nicorette: 'nicorette', castsize: 'castsize' };
   var cards = document.querySelectorAll('.p-tools [data-act]');
   for (var i = 0; i < cards.length; i++) {
     var act = cards[i].getAttribute('data-act');
