@@ -977,6 +977,31 @@ body::before{
   .tabs{flex-wrap:wrap}
   .tab[data-view="halabat"]{flex:1 1 100%}
 }
+
+/* ===== تاب برامج مهمة للكول سنتر ===== */
+.p-progs .p-head h2::before{background:var(--teal);box-shadow:0 0 0 3.5px rgba(42,107,123,.16)}
+.pg-list{display:flex;flex-direction:column;gap:12px}
+.pg{background:var(--card);border:1px solid var(--line);border-radius:var(--r-t);box-shadow:var(--sh-t);padding:14px;display:flex;flex-direction:column;gap:11px}
+.pg-name{margin:0;font-size:19px;line-height:1.5;font-weight:800;color:var(--ink)}
+.pg-ver{font-size:12.5px;font-weight:700;color:var(--teal);background:var(--teal-soft);border-radius:999px;padding:3px 10px;margin-inline-start:6px;white-space:nowrap;vertical-align:middle}
+.pg-desc{margin:0;font-size:17px;line-height:1.7;font-weight:600;color:var(--ink2)}
+.pg-dl{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:14px;text-decoration:none;font:inherit;font-size:19px;font-weight:800;color:#fff;background:linear-gradient(150deg,var(--brand2),var(--brand));box-shadow:0 10px 22px -12px rgba(31,111,87,.9),inset 0 1px 0 rgba(255,255,255,.28);touch-action:manipulation}
+.pg-dl svg{width:24px;height:24px;flex:none}
+.pg-how{margin:0;padding:11px 13px;border-radius:12px;background:var(--brand-soft);font-size:16.5px;line-height:1.8;font-weight:700;color:#165c47}
+.pg-how b{display:inline-block;direction:ltr;unicode-bidi:isolate;background:#fff;border-radius:7px;padding:0 7px;font-weight:800}
+.pg-note{margin:0;padding:11px 13px;border-radius:12px;background:var(--amber-soft);font-size:15.5px;line-height:1.75;font-weight:600;color:var(--amber)}
+@media (min-width:1121px){
+  .p-progs{grid-column:1 / -1;grid-row:4}
+  .pg-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));align-items:start}
+}
+@media (max-width:1120px){
+  .view-copy .p-progs,.view-zone .p-progs,.view-drivers .p-progs,.view-halabat .p-progs{display:none}
+  .view-progs .p-loc,.view-progs .p-tools,.view-progs .p-phones,.view-progs .p-drivers,.view-progs .p-zone,.view-progs .p-halabat{display:none}
+  .view-progs .p-progs{flex:0 0 auto;min-height:0}
+}
+@media (max-width:760px){
+  .tab[data-view="progs"]{flex:1 1 100%}
+}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 </head>
@@ -1013,6 +1038,7 @@ body::before{
   </a>
 
   <nav class="tabs" id="tabs" aria-label="أقسام الصفحة">
+  <button class="tab" data-view="progs" type="button">برامج مهمة للكول سنتر</button>
   <button class="tab on" data-view="copy" type="button">نسخ سريع لإرسالها للعملاء</button>
   <button class="tab" data-view="zone" type="button">فاحص التوصيل</button>
   <button class="tab" data-view="drivers" type="button">أرقام الدليفري وأرقام الفروع</button>
@@ -1255,6 +1281,24 @@ body::before{
         <span class="txt"><span class="nm">انسخ التعليمات الأربعة مرة واحدة</span><span class="ds">تجي مع بعضها جاهزة للصق</span></span>
         <span class="check">✓ تم النسخ</span>
       </button>
+    </section>
+
+
+    <!-- برامج مهمة للكول سنتر (أضف برنامج جديد = انسخ كارت .pg تاني جوه #pgList) -->
+    <section class="panel p-progs">
+      <div class="p-head"><h2>برامج مهمة للكول سنتر</h2><span class="p-hint">برامج مجانية بتسهل الشغل</span></div>
+      <div class="pg-list" id="pgList">
+        <article class="pg">
+          <h3 class="pg-name">برنامج لتعديل خطأ نسيان اختيار اللغة<span class="pg-ver">LangOver 5.8.2.0</span></h3>
+          <p class="pg-desc">بيصلح الكتابة اللي بتطلع بلغة غلط لما تنسى تغير الكيبورد.</p>
+          <a class="pg-dl" href="LangOver5-Installer.exe" download="LangOver5-Installer.exe">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg>
+            <span>تحميل البرنامج</span>
+          </a>
+          <p class="pg-how">طريقة الاستخدام: حدد النص واضغط <b>F10</b> يتحول للغة التانية، و<b>Shift+F10</b> بيغير حالة الحروف.</p>
+          <p class="pg-note">البرنامج مجاني من موقع langover.com. ممكن ويندوز يظهر تحذير SmartScreen لأن الناشر مش شركة كبيرة، دا عادي.</p>
+        </article>
+      </div>
     </section>
 
   </main>
@@ -2341,7 +2385,7 @@ document.querySelectorAll('.tab').forEach(function (b) {
     b.addEventListener('click', function () {
         var v = b.getAttribute('data-view');
         document.querySelectorAll('.tab').forEach(function (x) { x.classList.toggle('on', x === b); });
-        appEl.classList.remove('view-copy', 'view-zone', 'view-drivers', 'view-halabat');
+        appEl.classList.remove('view-copy', 'view-zone', 'view-drivers', 'view-halabat', 'view-progs');
         appEl.classList.add('view-' + v);
         var g = document.querySelector('.grid');
         if (g) g.scrollTop = 0;
