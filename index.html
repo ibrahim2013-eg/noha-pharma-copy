@@ -928,6 +928,55 @@ body::before{
 .brand-wide .brand-logo{display:block;min-width:0;margin-inline-start:5px}
 .brand-wide .brand-logo img{display:block;width:clamp(158px,44vw,215px);height:auto}
 .brand-wide .brand-sub{font-size:clamp(10px,.8vw,12.5px)}
+
+/* ===== تاب تعليمات الصرف من موقع هلبات ===== */
+.p-halabat .p-head h2::before{background:var(--amber);box-shadow:0 0 0 3.5px rgba(138,97,39,.16)}
+.hb-list{display:flex;flex-direction:column;gap:clamp(7px,.62vw,10px);flex:1;min-height:0}
+.hb-item{align-items:center;gap:clamp(9px,.8vw,13px)}
+.hb-num{
+  flex:none;display:grid;place-items:center;
+  width:clamp(27px,2.1vw,33px);height:clamp(27px,2.1vw,33px);border-radius:50%;
+  background:var(--amber-soft);color:var(--amber);
+  font-size:clamp(13.5px,1.05vw,15.5px);font-weight:800;font-variant-numeric:tabular-nums;
+}
+.hb-item .hb-txt,.hb-item .txt{flex:1;min-width:0}
+.hb-item .nm{font-size:clamp(15.5px,1.22vw,18.5px);line-height:1.62;font-weight:700}
+.hb-cp{
+  flex:none;display:inline-flex;align-items:center;white-space:nowrap;
+  font-size:clamp(11px,.82vw,13px);font-weight:800;color:#165c47;
+  background:var(--brand-soft);border-radius:999px;padding:6px 12px;
+}
+.hb-all{flex:0 0 auto;min-height:0;margin-top:clamp(7px,.62vw,10px);padding:clamp(10px,.8vw,14px) clamp(12px,1vw,16px)}
+.hb-all .nm{font-size:clamp(14.5px,1.05vw,17px)}
+
+@media (min-width:1121px){
+  .app{height:auto;min-height:100vh;min-height:100dvh;overflow:visible}
+  .grid{grid-template-rows:minmax(0,1fr) var(--zone-h) auto}
+  .p-halabat{grid-column:1 / -1;grid-row:3}
+  .hb-item{flex:0 0 auto;min-height:0}
+}
+
+@media (max-width:1120px){
+  .view-copy .p-halabat,.view-zone .p-halabat,.view-drivers .p-halabat{display:none}
+  .view-halabat .p-loc,.view-halabat .p-tools,.view-halabat .p-phones,.view-halabat .p-drivers,.view-halabat .p-zone{display:none}
+  .view-halabat .p-halabat{flex:0 0 auto;min-height:0}
+}
+
+@media (max-width:760px){
+  .p-halabat{padding:8px;gap:6px}
+  .p-halabat .p-head{padding:0 2px}
+  .p-halabat .p-head h2{font-size:13px}
+  .p-halabat .p-hint{font-size:10.5px}
+  .hb-list{gap:7px}
+  .hb-item{padding:11px;gap:9px;border-radius:11px}
+  .hb-num{width:26px;height:26px;font-size:13.5px}
+  .hb-item .nm{font-size:17px;line-height:1.62}
+  .hb-cp{font-size:11.5px;padding:6px 10px}
+  .hb-all{padding:12px}
+  .hb-all .nm{font-size:15.5px}
+  .tabs{flex-wrap:wrap}
+  .tab[data-view="halabat"]{flex:1 1 100%}
+}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 </head>
@@ -967,6 +1016,7 @@ body::before{
   <button class="tab on" data-view="copy" type="button">نسخ سريع لإرسالها للعملاء</button>
   <button class="tab" data-view="zone" type="button">فاحص التوصيل</button>
   <button class="tab" data-view="drivers" type="button">أرقام الدليفري وأرقام الفروع</button>
+  <button class="tab" data-view="halabat" type="button">تعليمات الصرف من موقع هلبات</button>
 </nav>
 
 
@@ -1169,6 +1219,42 @@ body::before{
           <div class="z-legend" id="zLegend"></div>
         </div>
       </div>
+    </section>
+
+    <!-- تعليمات الصرف من موقع هلبات -->
+    <section class="panel p-halabat">
+      <div class="p-head"><h2>تعليمات الصرف من موقع هلبات</h2><span class="p-hint">اضغط على التعليمة لنسخها</span></div>
+      <div class="hb-list" id="hbList">
+        <button class="tile hb-item" data-hb type="button">
+          <span class="hb-num" aria-hidden="true">١</span>
+          <span class="txt"><span class="nm">روشتة لم يمر عليها 90 يوم من دكتور قلب</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item" data-hb type="button">
+          <span class="hb-num" aria-hidden="true">٢</span>
+          <span class="txt"><span class="nm">التواصل مع موقع هلبات عالخط الساخن 15153 لاستلام كود مكون من 14 رقم</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item" data-hb type="button">
+          <span class="hb-num" aria-hidden="true">٣</span>
+          <span class="txt"><span class="nm">نفس الرقم اللي هيتم التواصل من خلاله مع موقع هلبات يتم تبليغنا بيه</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item" data-hb type="button">
+          <span class="hb-num" aria-hidden="true">٤</span>
+          <span class="txt"><span class="nm">مع صورة البطاقة</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+      </div>
+      <button class="tile primary hb-all" id="hbAll" type="button">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8.4" y="8.4" width="12.4" height="12.4" rx="2.6"/><path d="M15.6 5.2A2.6 2.6 0 0 0 13 3.2H5.8A2.6 2.6 0 0 0 3.2 5.8V13a2.6 2.6 0 0 0 2 2.5"/></svg></span>
+        <span class="txt"><span class="nm">انسخ التعليمات الأربعة مرة واحدة</span><span class="ds">تجي مع بعضها جاهزة للصق</span></span>
+        <span class="check">✓ تم النسخ</span>
+      </button>
     </section>
 
   </main>
@@ -2255,7 +2341,7 @@ document.querySelectorAll('.tab').forEach(function (b) {
     b.addEventListener('click', function () {
         var v = b.getAttribute('data-view');
         document.querySelectorAll('.tab').forEach(function (x) { x.classList.toggle('on', x === b); });
-        appEl.classList.remove('view-copy', 'view-zone', 'view-drivers');
+        appEl.classList.remove('view-copy', 'view-zone', 'view-drivers', 'view-halabat');
         appEl.classList.add('view-' + v);
         var g = document.querySelector('.grid');
         if (g) g.scrollTop = 0;
@@ -2364,6 +2450,31 @@ document.addEventListener('keydown', function (e) {
     clamp(); apply();
   }, { passive: false });
   window.addEventListener('resize', function () { if (!mv.hidden) { clamp(); apply(); } });
+})();
+</script>
+
+<script>
+(function () {
+  var list = document.getElementById('hbList');
+  if (!list) return;
+  var items = list.querySelectorAll('[data-hb]');
+  function textOf(el) {
+    var nm = el.querySelector('.nm');
+    return nm ? nm.textContent.replace(/\s+/g, ' ').trim() : '';
+  }
+  for (var i = 0; i < items.length; i++) {
+    (function (b) {
+      b.addEventListener('click', function () { executeCopy(textOf(b), b); });
+    })(items[i]);
+  }
+  var all = document.getElementById('hbAll');
+  if (all) {
+    all.addEventListener('click', function () {
+      var out = [];
+      for (var j = 0; j < items.length; j++) { out.push(textOf(items[j])); }
+      executeCopy(out.join('\n'), all);
+    });
+  }
 })();
 </script>
 </body>
