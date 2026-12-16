@@ -3108,5 +3108,60 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 
+<script>
+/* زرار الرجوع في الموبايل يقفل الشاشة المفتوحة بس (معاينة نسخ / صورة / نص) */
+(function () {
+  var IDS = ['pv', 'pk', 'sheet'];
+  var info = {};
+  var suppress = false;
+
+  function openId() {
+    for (var i = IDS.length - 1; i >= 0; i--) {
+      var el = document.getElementById(IDS[i]);
+      if (el && !el.hidden) return el.id;
+    }
+    return null;
+  }
+
+  function push(id) {
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    info[id] = { pushed: true, y: y };
+    try { history.pushState({ nohaOv: id }, ''); } catch (e) { info[id].pushed = false; }
+  }
+
+  window.addEventListener('popstate', function () {
+    var id = openId();
+    if (!id) return;
+    var el = document.getElementById(id);
+    var st = info[id];
+    suppress = true;
+    el.hidden = true;
+    if (st && typeof st.y === 'number') { try { window.scrollTo(0, st.y); } catch (e) {} }
+    if (st) st.pushed = false;
+    setTimeout(function () { suppress = false; }, 0);
+  });
+
+  for (var i = 0; i < IDS.length; i++) {
+    (function (id) {
+      var el = document.getElementById(id);
+      if (!el || !window.MutationObserver) return;
+      new MutationObserver(function () {
+        var st = info[id];
+        if (!el.hidden) {
+          if (!st || !st.pushed) push(id);
+        } else if (st && st.pushed) {
+          st.pushed = false;
+          if (!suppress) {
+            suppress = true;
+            try { history.back(); } catch (e) {}
+            setTimeout(function () { suppress = false; }, 0);
+          }
+        }
+      }).observe(el, { attributes: true, attributeFilter: ['hidden'] });
+    })(IDS[i]);
+  }
+})();
+</script>
+
 </body>
                         </html>
