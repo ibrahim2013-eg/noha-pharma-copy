@@ -1207,8 +1207,8 @@ body::before{
 .p-loc .tile.wait .pill{background:rgba(126,104,66,.07);color:var(--muted);box-shadow:none;border:1px dashed rgba(126,104,66,.28)}
 
 /* ===== أرقام الفروع: عمود واحد على الموبايل وأعمدة على الشاشة الكبيرة، والأرقام تحت الاسم ===== */
-.panel.p-phones .ph-list{display:grid;grid-template-columns:1fr;gap:10px}
-@media (min-width:900px){ .panel.p-phones .ph-list{grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px} }
+.panel.p-phones .ph-list{display:grid;grid-template-columns:1fr;gap:10px;align-content:start;grid-auto-rows:max-content;overflow:auto}
+@media (min-width:900px){ .panel.p-phones .ph-list{grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:10px} }
 .p-phones .ph{flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;text-align:right;gap:8px;padding:13px 14px;border-radius:14px;min-height:0;flex:0 0 auto}
 .p-phones .ph-name{justify-content:flex-start;white-space:normal;font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.35}
 .p-phones .ph-badge{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;min-width:27px;height:27px;padding:0 7px;border-radius:9px;background:var(--brand);color:#fff;font-size:15px;font-weight:900;line-height:1;box-shadow:0 8px 16px -10px rgba(16,48,40,.85)}
