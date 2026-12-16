@@ -738,6 +738,82 @@ body::before{
 }
 .leaflet-control-attribution a{color:#2f6b57;text-decoration:none}
 
+/* ===== أرقام الدليفري: إضافة رقم + اتصال/واتساب ===== */
+.d-addwrap{flex:none;display:flex;flex-direction:column;gap:6px}
+.d-addbtn{
+  display:flex;align-items:center;justify-content:center;gap:6px;width:100%;
+  min-height:38px;border-radius:10px;border:1px dashed rgba(44,139,108,.45);
+  background:var(--brand-soft);color:#165c47;font-size:clamp(12.5px,.95vw,14px);font-weight:800;
+  cursor:pointer;font-family:inherit;
+}
+.d-addbtn span{font-size:17px;line-height:1;font-weight:800}
+.d-addbtn.on{background:#fff;border-style:solid}
+.d-add{
+  display:flex;flex-direction:column;gap:6px;padding:9px;
+  border:1px solid var(--line);border-radius:11px;background:#fff;box-shadow:var(--sh-t);
+}
+.d-add[hidden]{display:none}
+.d-add input{
+  width:100%;font:inherit;font-size:14px;font-weight:700;color:var(--ink);
+  border:1px solid var(--line);border-radius:9px;background:var(--warm);padding:9px 10px;outline:none;
+}
+.d-add input:focus{border-color:rgba(31,111,87,.55);background:#fff}
+.d-addrow{display:flex;gap:6px}
+.d-addrow button{
+  flex:1;min-height:40px;border-radius:9px;border:0;font:inherit;font-size:14px;font-weight:800;
+  cursor:pointer;font-family:inherit;
+}
+#dSave{background:var(--brand);color:#fff}
+#dCancel{background:#fff;color:var(--muted);border:1px solid var(--line)}
+.d-err{font-size:12px;font-weight:700;color:#8f2f2f}
+.d-err[hidden]{display:none}
+.drv.extra{background:#fffdf6;border-color:rgba(169,116,31,.3)}
+.drv-top{display:flex;align-items:center;gap:6px}
+.drv-top .drv-nm{flex:1;min-width:0}
+.drv-tag{
+  flex:none;font-size:10px;font-weight:800;color:#8a6127;background:rgba(169,116,31,.14);
+  border-radius:6px;padding:1px 6px;line-height:1.5;
+}
+.drv-del{
+  flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:#fff;
+  color:var(--muted);font-size:13px;line-height:1;cursor:pointer;font-family:inherit;
+}
+.drv-nums{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}
+.nblock{display:flex;flex-direction:column;gap:3px}
+.nval{
+  font-size:clamp(12.5px,.95vw,14px);font-weight:800;font-variant-numeric:tabular-nums;
+  letter-spacing:.3px;color:#165c47;direction:ltr;text-align:center;
+}
+.nb-row{display:flex;gap:5px}
+.nb{
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  min-height:30px;padding:0 9px;border-radius:8px;text-decoration:none;
+  font-size:12px;font-weight:800;line-height:1;border:1px solid transparent;
+}
+.nb svg{width:13px;height:13px;flex:none}
+.nb.call{background:#eef6f2;color:#165c47;border-color:rgba(44,139,108,.35)}
+.nb.wa{background:#e8f9ee;color:#0b6b33;border-color:rgba(37,211,102,.5)}
+.nb.cp{background:#fdf6e8;color:#8a6127;border-color:rgba(169,116,31,.45);font-family:inherit;cursor:pointer}
+.nb:active{transform:translateY(1px)}
+.drv.hr{background:#f7fbf9;border-color:rgba(31,111,87,.4)}
+.drv.hr .drv-nm{color:#14513c;font-weight:800}
+.nb-row{flex-wrap:wrap}
+
+/* ===== كل فرع في الرد: جوه ولا بره وقد إيه ===== */
+.b-list{display:flex;flex-direction:column;gap:2px;margin:3px 0 2px}
+.b-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:2px 6px;border-radius:7px;background:rgba(126,104,66,.05);
+  font-size:clamp(10.5px,.82vw,12.5px);font-weight:600;color:var(--muted);line-height:1.45;
+}
+.b-row.out{background:rgba(176,54,40,.10);color:#8c2b1e;font-weight:700}
+.b-row.out .b-nm{color:#8c2b1e}
+.b-row.in{background:rgba(44,139,108,.13);color:#1c5b45;font-weight:800}
+.b-nm{display:flex;align-items:center;gap:5px;font-weight:800;color:var(--ink)}
+.b-row.in .b-nm{color:#14513c}
+.b-nm i{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
+.b-st{white-space:nowrap;font-variant-numeric:tabular-nums}
+
 /* ===== عارض صورة كبير (حساب جرعة المونجارو) ===== */
 .tile.t-violet{background:linear-gradient(180deg,#fffdf8,#f6eef2)}
 .tile.t-violet .ico{color:#7b5170}
@@ -968,6 +1044,18 @@ body::before{
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.6" cy="10.6" r="6.4"/><path d="m15.4 15.4 4.2 4.2"/></svg>
         <input id="dSearch" type="search" inputmode="search" autocomplete="off" placeholder="دوّر بالاسم أو الرقم">
       </div>
+      <div class="d-addwrap">
+        <button class="d-addbtn" id="dAddBtn" type="button"><span aria-hidden="true">+</span> ضيف رقم جديد</button>
+        <div class="d-add" id="dAdd" hidden>
+          <input id="dName" type="text" placeholder="الاسم" autocomplete="off">
+          <input id="dNum" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="off" dir="ltr">
+          <div class="d-addrow">
+            <button id="dSave" type="button">حفظ</button>
+            <button id="dCancel" type="button">إلغاء</button>
+          </div>
+          <div class="d-err" id="dErr" hidden></div>
+        </div>
+      </div>
       <div class="d-list" id="dList"></div>
     </section>
 
@@ -1032,7 +1120,7 @@ const COPY_DATA = {
 "locations": "مرحباً! 🌟 يمكنك العثور على مواقع فروعنا على الروابط التالية:\n\n📍 التجمع الأول:\nhttps://maps.app.goo.gl/KWY36QZVsFRCnjWq8?g_st=com.google.maps.preview.copy\n\n📍 التجمع الخامس - الحي الثاني:\nhttps://maps.app.goo.gl/XdhHTXcG9MDCcxBu6?g_st=com.google.maps.preview.copy\n\n📍 التجمع الخامس - المحكمة:\nhttps://maps.app.goo.gl/zX9z6xZ5mhg7umKRA?g_st=com.google.maps.preview.copy\n\n📍 اللوتس الجنوبية:\nhttps://maps.app.goo.gl/USSEmfuKZscunUrb6?g_st=com.google.maps.preview.copy\n\n📍 شارع الجزيرة:\nhttps://maps.app.goo.gl/JnURLgFCDNKVkLKA8?g_st=ipc",
 "nursing": "رقم مركز تمريض بيقدم خدمات تمريضية منزلية \nممرض يجي لحضرتك لحد البيت\nدي أرقامهم\nاسمه TOP CARE\nوأرقامهم\n01145056291\n01008205140",
 "numbers": "دي جميع أرقامنا المتاحة لطلب الأوردرات من خلالها\n15509\n01022777676\n01113555573\n01271430006",
-"hr": "01101737531",
+"hr": "برجاء التواصل مع رقم الـ HR للمتابعة\n01101737531",
 "deposit": "01119022564",
 "sheet": "https://docs.google.com/spreadsheets/d/14WCTG9RXWCyKs9iJstalo8Q9dA_WHuwmIyO6GOxt8x8/edit?usp=sharing",
 "branches": [
@@ -1310,6 +1398,57 @@ function zoneCheck(lon, lat) {
         if (!best || d < best.d) best = { d: d, branch: z.branch };
     });
     return { inside: [], nearest: best };
+}
+var BRANCH_LOC = {
+    'التجمع الأول': [[31.4728125, 30.0448125]],
+    'التجمع الخامس': [[31.4336875, 30.0125625], [31.4246793, 30.0071816]],
+    'اللوتس': [[31.5156608, 30.0221171]],
+    'الجزيرة': [[31.4793056, 30.0052778]]
+};
+function kmDist(lat1, lon1, lat2, lon2) {
+    var R = 6371, p = Math.PI / 180;
+    var dLat = (lat2 - lat1) * p, dLon = (lon2 - lon1) * p;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(lat1 * p) * Math.cos(lat2 * p) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+function branchReport(lon, lat) {
+    return BRANCHES.map(function (b) {
+        var zs = ZONES.filter(function (z) { return z.branch === b.name; });
+        var inside = false, best = Infinity;
+        zs.forEach(function (z) {
+            if (inZone(lon, lat, z)) inside = true;
+            var d = ringDist(lon, lat, z.outer);
+            z.holes.forEach(function (h) { d = Math.min(d, ringDist(lon, lat, h)); });
+            if (d < best) best = d;
+        });
+        var locs = BRANCH_LOC[b.name] || [];
+        var dLoc = Infinity;
+        locs.forEach(function (p2) {
+            var dd = kmDist(lat, lon, p2[1], p2[0]);
+            if (dd < dLoc) dLoc = dd;
+        });
+        return { name: b.name, color: b.color, inside: inside, d: best, dLoc: dLoc };
+    });
+}
+function kmTxt(d) {
+    if (!isFinite(d)) return '';
+    return d >= 1000 ? (d / 1000).toFixed(1) + ' كم' : Math.round(d) + ' م';
+}
+function branchRows(lon, lat) {
+    var rows = branchReport(lon, lat);
+    function rank(r) { return isFinite(r.dLoc) ? r.dLoc : r.d; }
+    rows.sort(function (a, b) {
+        return (b.inside ? 1 : 0) - (a.inside ? 1 : 0) || rank(a) - rank(b);
+    });
+    return '<div class="b-list">' + rows.map(function (r) {
+        var st = r.inside ? 'جوه النطاق ✓' : 'بره';
+        if (isFinite(r.dLoc)) st += ' · ' + (r.dLoc * 1000 < 50 ? 'الفرع هنا' : 'الفرع ' + kmTxt(r.dLoc * 1000));
+        return '<div class="b-row ' + (r.inside ? 'in' : 'out') + '">' +
+            '<span class="b-nm"><i style="background:' + r.color + '"></i>' + r.name + '</span>' +
+            '<span class="b-st">' + st + '</span>' +
+            '</div>';
+    }).join('') + '</div>';
 }
 
 /* ---------- الكود الجغرافي (Plus Code) ---------- */
@@ -1772,7 +1911,8 @@ function showPoint(p) {
     var r = zoneCheck(p.lon, p.lat);
     drawMap(p, r.inside);
     var srcTxt = (p && p.src && String(p.src).trim()) ? String(p.src).trim() : 'إحداثيات';
-    var co = '<div class="z-coords">' + p.lat.toFixed(6) + ', ' + p.lon.toFixed(6) + ' · ' + srcTxt +
+    var rows = branchRows(p.lon, p.lat);
+    var co = rows + '<div class="z-coords">' + p.lat.toFixed(6) + ', ' + p.lon.toFixed(6) + ' · ' + srcTxt +
         ' · <a href="https://www.google.com/maps?q=' + p.lat + ',' + p.lon + '" target="_blank" rel="noopener">جوجل ماب</a></div>';
     if (r.inside.length === 1) {
         setRes('ok', '<span class="dot" style="background:' + branchColor(r.inside[0]) + '"></span>فرع ' + r.inside[0],
@@ -1785,9 +1925,14 @@ function showPoint(p) {
         setRes('warn', 'الموقع في نطاق أكتر من فرع',
             names + '<br>الموقع على منطقة متداخلة — قرر حسب الأقرب أو سياسة الشركة.', co);
     } else {
-        var km = r.nearest.d >= 1000 ? (r.nearest.d / 1000).toFixed(1) + ' كم' : Math.round(r.nearest.d) + ' متر';
+        var nb = null;
+        branchReport(p.lon, p.lat).forEach(function (x) {
+            if (isFinite(x.dLoc) && (!nb || x.dLoc < nb.dLoc)) nb = x;
+        });
+        var km = nb ? kmTxt(nb.dLoc * 1000) :
+            (r.nearest.d >= 1000 ? (r.nearest.d / 1000).toFixed(1) + ' كم' : Math.round(r.nearest.d) + ' متر');
         setRes('bad', 'برّه نطاق التوصيل',
-            'أقرب حد هو حد فرع <b>' + r.nearest.branch + '</b> على بعد حوالي ' + km + '.', co);
+            'أقرب فرع هو <b>' + (nb ? nb.name : r.nearest.branch) + '</b> على بعد حوالي ' + km + '.', co);
     }
 }
 var zSeq = 0;
@@ -1853,34 +1998,110 @@ function escHtml(s) {
 function normAr(s) {
     return String(s).replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
 }
+var DRV_KEY = 'noha_drivers_extra';
+var DRV_EXTRA = [];
+try { DRV_EXTRA = JSON.parse(localStorage.getItem(DRV_KEY) || '[]') || []; } catch (e) { DRV_EXTRA = []; }
+if (!Array.isArray(DRV_EXTRA)) DRV_EXTRA = [];
+var COPY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.6" y="8.6" width="11.4" height="11.4" rx="2.2"/><path d="M5.4 15.4H4.6A1.6 1.6 0 0 1 3 13.8V4.6A1.6 1.6 0 0 1 4.6 3h9.2a1.6 1.6 0 0 1 1.6 1.6v.8"/></svg>';
+var WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.09-1.33a9.86 9.86 0 0 0 4.95 1.33h.01c5.45 0 9.89-4.44 9.89-9.9 0-2.64-1.03-5.13-2.9-7A9.82 9.82 0 0 0 12.04 2.2Zm0 18.06h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.02.79.8-2.95-.19-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.53 3.69-8.22 8.23-8.22 2.2 0 4.26.86 5.81 2.42a8.16 8.16 0 0 1 2.41 5.81c0 4.54-3.69 8.15-8.29 8.15Zm4.51-6.1c-.25-.13-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.09-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.09s.9 2.43 1.02 2.6c.13.17 1.76 2.69 4.27 3.77.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.46-.6 1.67-1.17.21-.58.21-1.07.14-1.17-.06-.11-.23-.17-.48-.3Z"/></svg>';
+var HR_NUM = '01101737531';
+var HR_MSG = 'برجاء التواصل مع رقم الـ HR للمتابعة';
+function waNum(n) {
+    var d = String(n).replace(/[^0-9]/g, '');
+    if (d.indexOf('00') === 0) d = d.slice(2);
+    if (d.indexOf('20') === 0 && d.length >= 12) return d;
+    if (d.charAt(0) === '0') return '20' + d.slice(1);
+    return d;
+}
+function drvAll() {
+    return DRIVERS.concat(DRV_EXTRA.map(function (d) { return { name: d.name, nums: d.nums, extra: true, id: d.id }; }));
+}
+function drvSave() {
+    try {
+        localStorage.setItem(DRV_KEY, JSON.stringify(DRV_EXTRA.map(function (d) { return { id: d.id, name: d.name, nums: d.nums }; })));
+    } catch (e) { showToast('المتصفح مش بيحفظ، افتح الصفحة في تاب عادي وجرب', true); }
+}
+function numBlock(n, name, hr) {
+    return '<span class="nblock"><bdi class="nval">' + n + '</bdi>' +
+        '<span class="nb-row">' +
+        '<a class="nb call" href="tel:' + n + '" aria-label="اتصل بـ ' + escHtml(name) + '">' + PHONE_ICON + '<b>اتصال</b></a>' +
+        '<a class="nb wa" href="https://wa.me/' + waNum(n) + '" target="_blank" rel="noopener" aria-label="واتساب مع ' + escHtml(name) + '">' + WA_ICON + '<b>واتساب</b></a>' +
+        (hr ? '<button class="nb cp" type="button" data-copyhr="' + n + '" aria-label="انسخ رسالة الـ HR">' + COPY_ICON + '<b>نسخ الرسالة</b></button>' : '') +
+        '</span></span>';
+}
 function renderDrivers() {
     var q = (dSearch.value || '').trim();
     var qa = normAr(q).toLowerCase(), qd = q.replace(/\D/g, '');
-    var list = DRIVERS.filter(function (d) {
+    var all = drvAll();
+    var list = all.filter(function (d) {
         if (!q) return true;
         if (normAr(d.name).toLowerCase().indexOf(qa) >= 0) return true;
         if (qd.length >= 2 && d.nums.some(function (n) { return n.indexOf(qd) >= 0; })) return true;
         return false;
     });
+    var hint = document.querySelector('.p-drivers .p-hint');
+    if (hint) hint.textContent = all.length + ' رقم · اضغط للاتصال أو واتساب';
     if (!list.length) {
         dList.innerHTML = '<div class="d-empty">مفيش حد بالاسم أو الرقم ده</div>';
         return;
     }
     dList.innerHTML = list.map(function (d) {
-        var nums = d.nums.map(function (n) {
-            return '<a class="drv-num" href="tel:' + n + '" aria-label="اتصل بـ ' + escHtml(d.name) + '">' +
-                PHONE_ICON + '<bdi>' + n + '</bdi></a>';
-        }).join('');
-        return '<div class="drv"><span class="drv-nm">' + escHtml(d.name) + '</span>' +
-            '<span class="drv-nums">' + nums + '</span></div>';
+        var nums = d.nums.map(function (n) { return numBlock(n, d.name, d.hr); }).join('');
+        return '<div class="drv' + (d.extra ? ' extra' : '') + (d.hr ? ' hr' : '') + '">' +
+            '<span class="drv-top"><span class="drv-nm">' + escHtml(d.name) + '</span>' +
+            (d.extra ? '<span class="drv-tag">مضاف</span><button class="drv-del" type="button" data-del="' + d.id + '" aria-label="امسح الرقم">✕</button>' : '') +
+            '</span><span class="drv-nums">' + nums + '</span></div>';
     }).join('');
 }
 dSearch.addEventListener('input', renderDrivers);
 renderDrivers();
-(function () {
-    var hint = document.querySelector('.p-drivers .p-hint');
-    if (hint) hint.textContent = DRIVERS.length + ' رقم · اضغط للاتصال';
-})();
+
+var dAddBtn = document.getElementById('dAddBtn');
+var dAdd = document.getElementById('dAdd');
+var dName = document.getElementById('dName');
+var dNum = document.getElementById('dNum');
+var dErr = document.getElementById('dErr');
+function dErrShow(msg) { dErr.textContent = msg; dErr.hidden = !msg; }
+dAddBtn.addEventListener('click', function () {
+    var opening = dAdd.hidden;
+    dAdd.hidden = !opening;
+    dAddBtn.classList.toggle('on', opening);
+    dErrShow('');
+    if (opening) setTimeout(function () { dName.focus(); }, 60);
+});
+document.getElementById('dCancel').addEventListener('click', function () {
+    dAdd.hidden = true; dAddBtn.classList.remove('on'); dErrShow('');
+    dName.value = ''; dNum.value = '';
+});
+document.getElementById('dSave').addEventListener('click', function () {
+    var nm = (dName.value || '').trim();
+    var raw = (dNum.value || '').replace(/[^0-9+]/g, '').replace(/^\+/, '');
+    if (raw.indexOf('00') === 0) raw = raw.slice(2);
+    if (raw.indexOf('20') === 0 && raw.length >= 12) raw = '0' + raw.slice(2);
+    if (!nm) { dErrShow('اكتب الاسم الأول'); dName.focus(); return; }
+    if (!/^0[0-9]{9,10}$/.test(raw)) { dErrShow('الرقم لازم يبدأ بـ 0 ويكون 10 أو 11 رقم'); dNum.focus(); return; }
+    var dup = drvAll().some(function (d) { return d.nums.indexOf(raw) >= 0; });
+    DRV_EXTRA.push({ id: 'x' + Date.now(), name: nm, nums: [raw] });
+    drvSave();
+    renderDrivers();
+    dName.value = ''; dNum.value = ''; dErrShow('');
+    dAdd.hidden = true; dAddBtn.classList.remove('on');
+    showToast(dup ? 'الرقم موجود قبل كده، بس اتضاف باسم ' + nm : 'اتحفظ ✓');
+});
+dList.addEventListener('click', function (e) {
+    var cp = e.target && e.target.closest ? e.target.closest('[data-copyhr]') : null;
+    if (cp) {
+        executeCopy(HR_MSG + '\n' + cp.getAttribute('data-copyhr'), cp);
+        return;
+    }
+    var b = e.target && e.target.closest ? e.target.closest('[data-del]') : null;
+    if (!b) return;
+    var id = b.getAttribute('data-del');
+    DRV_EXTRA = DRV_EXTRA.filter(function (d) { return d.id !== id; });
+    drvSave();
+    renderDrivers();
+    showToast('اتشال');
+});
 
 /* ---------- تبويبات الموبايل ---------- */
 var appEl = document.querySelector('.app');
