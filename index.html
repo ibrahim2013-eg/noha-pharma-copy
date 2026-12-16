@@ -1157,6 +1157,21 @@ body::before{
   .z-in,.z-btn{border-radius:14px}
   .z-res{border-radius:14px}
 }
+
+/* ===== نسخ سريع: بلوك واحد متصل وزرار واحد ===== */
+.oneblock{display:flex;flex-direction:column;gap:12px}
+.bigtxt{
+  white-space:pre-wrap;word-break:break-word;
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:14px 15px;font-size:14px;line-height:1.95;font-weight:600;color:var(--ink);
+  box-shadow:var(--sh-t);
+}
+.bigimgs img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);margin-top:12px;background:#fff}
+.bigcopy{min-height:60px}
+@media (max-width:1120px){
+  .view-copy .p-loc{display:none}
+  .bigtxt{font-size:14.5px;line-height:2}
+}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 </head>
@@ -1209,141 +1224,15 @@ body::before{
     <!-- نسخ سريع -->
     <section class="panel p-tools">
       <div class="p-head"><h2>نسخ سريع</h2><span class="p-hint">نسخ بضغطة</span></div>
-      <div class="tiles">
-        <button class="tile wide" data-act="vacsera" type="button">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-          <span class="txt"><span class="nm">عناوين مراكز المصل واللقاح</span><span class="ds">فاكسيرا — القاهرة والجيزة والإسكندرية وكفر الشيخ</span></span>
-          <span class="pill">نسخ</span>
+
+      <div class="oneblock">
+        <button class="tile primary wide bigcopy" id="copyAllBtn" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8.4" y="8.4" width="12.4" height="12.4" rx="2.6"/><path d="M15.6 8.4V5.6a2 2 0 0 0-2-2H5.6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2.8"/></svg></span>
+          <span class="txt"><span class="nm">انسخ الكل</span><span class="ds">كل البيانات مرة واحدة في رسالة واحدة</span></span>
           <span class="check">✓ تم النسخ</span>
         </button>
-
-        <button class="tile t-teal wide" data-act="numbers" data-k="7" type="button">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 3.5h2.3l1.5 3.6-1.9 1.4a11.5 11.5 0 0 0 5.2 5.2l1.4-1.9 3.6 1.5v2.3a2.4 2.4 0 0 1-2.6 2.4A15.6 15.6 0 0 1 4 6.1 2.4 2.4 0 0 1 6.4 3.5Z"/></svg></span>
-          <span class="txt"><span class="nm">أرقامنا</span>
-            <span class="mini"><bdi>15509</bdi><bdi>01022777676</bdi><bdi>01113555573</bdi><bdi>01271430006</bdi></span>
-          </span>
-          <span class="pill">نسخ</span>
-          <span class="kbd">7</span>
-          <span class="check">✓ تم النسخ</span>
-        </button>
-
-        <button class="tile" data-act="ems" type="button">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 3.5h2.3l1.5 3.6-1.9 1.4a11.5 11.5 0 0 0 5.2 5.2l1.4-1.9 3.6 1.5v2.3a2.4 2.4 0 0 1-2.6 2.4A15.6 15.6 0 0 1 4 6.1 2.4 2.4 0 0 1 6.4 3.5Z"/></svg></span>
-          <span class="txt"><span class="nm">صيدلية الإسعاف</span><span class="ds keep">16682</span></span>
-          <span class="pill">نسخ</span>
-          <span class="check">✓ تم النسخ</span>
-        </button>
-
-        <button class="tile t-teal" data-act="sheet" data-k="8" type="button">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="4" width="17.6" height="16" rx="2.4"/><path d="M3.2 9.6h17.6M3.2 14.8h17.6M9.6 9.6V20"/></svg></span>
-          <span class="txt"><span class="nm">شيت التحويل</span><span class="ds">يفتح من فرع الأول</span></span>
-          <span class="pill open">فتح</span>
-          <span class="kbd">8</span>
-          <span class="check">✓ تم الفتح</span>
-        </button>
-
-        <button class="tile" data-act="nursing" data-k="9" type="button">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 3.4v4.2a3.2 3.2 0 0 0 6.4 0V3.4"/><path d="M7.8 3.4v13.2"/><path d="M7.8 16.6a3.6 3.6 0 0 0 3.6 3.6h1.4a4.2 4.2 0 0 0 4.2-4.2v-1.6"/><circle cx="17" cy="10.6" r="3.2"/></svg></span>
-          <span class="txt"><span class="nm">كارت التمريض</span><span class="ds">مركز التمريض المنزلي</span></span>
-          <span class="pill">نسخ</span>
-          <span class="kbd">9</span>
-          <span class="check">✓ تم النسخ</span>
-        </button>
-
-        <button class="tile" data-act="hr" type="button">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.6" width="18" height="14.8" rx="2.6"/><circle cx="9" cy="10.6" r="2.2"/><path d="M5.6 16.4a3.6 3.6 0 0 1 6.8 0M15.4 9.6h3M15.4 13h3"/></svg></span>
-          <span class="txt"><span class="nm">رقم الـ HR</span><span class="ds keep">01101737531</span></span>
-          <span class="pill">نسخ</span>
-          <span class="check">✓ تم النسخ</span>
-        </button>
-
-        <button class="tile t-amber" data-act="deposit" type="button">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="6.2" width="18.4" height="11.6" rx="2.4"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg></span>
-          <span class="txt"><span class="nm">رقم الـ Deposit</span><span class="ds keep">01119022564</span></span>
-          <span class="pill">نسخ</span>
-          <span class="check">✓ تم النسخ</span>
-        </button>
-
-        <button class="tile t-violet wide" data-act="dose" type="button">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.6" y="2.6" width="14.8" height="18.8" rx="3"/><path d="M8.2 7.4h7.6M8.2 11.4h7.6M8.2 15.4h4.6"/></svg></span>
-          <span class="txt"><span class="nm">حساب جرعة المونجارو</span><span class="ds">افتح جدول الدرجات</span></span>
-          <span class="pill open">فتح</span>
-        </button>
-
-        <button class="tile t-sax wide" data-act="saxenda" type="button">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 3.4h4.8v3.1l1.9 2.7a3.5 3.5 0 0 1 .6 1.9v8.5a1.8 1.8 0 0 1-1.8 1.8H8.9a1.8 1.8 0 0 1-1.8-1.8v-8.5a3.5 3.5 0 0 1 .6-1.9l1.9-2.7V3.4Z"/><path d="M9.7 12.6h4.6"/></svg></span>
-          <span class="txt"><span class="nm">حساب جرعة الساكسيندا</span><span class="ds">افتح جدول الدرجات</span></span>
-          <span class="pill open">فتح</span>
-        </button>
-
-        <button class="tile t-weg wide" data-act="wegovy" type="button">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 3.4h4.8v3.1l1.9 2.7a3.5 3.5 0 0 1 .6 1.9v8.5a1.8 1.8 0 0 1-1.8 1.8H8.9a1.8 1.8 0 0 1-1.8-1.8v-8.5a3.5 3.5 0 0 1 .6-1.9l1.9-2.7V3.4Z"/><path d="M9.7 12.6h4.6"/></svg></span>
-          <span class="txt"><span class="nm">حساب جرعة الويجوفي</span><span class="ds">افتح جدول الدرجات</span></span>
-          <span class="pill open">فتح</span>
-        </button>
-
-        <button class="tile wide" data-act="nicorettechart" type="button">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="4.4" width="17.2" height="15.2" rx="2.4"/><path d="M3.4 9.4h17.2M3.4 14.6h17.2M9.6 4.4v15.2"/></svg></span>
-          <span class="txt"><span class="nm">جرعات <bdi>Nicorette</bdi></span><span class="ds">افتح صورة اللصقات والجرعات</span></span>
-          <span class="pill open">فتح</span>
-        </button>
-
-        <button class="tile wide" data-act="castchart" type="button">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="4.4" width="17.2" height="15.2" rx="2.4"/><path d="M3.4 9.4h17.2M3.4 14.6h17.2M9.6 4.4v15.2"/></svg></span>
-          <span class="txt"><span class="nm">مقاس صندل الجبس</span><span class="ds">افتح جدول المقاسات</span></span>
-          <span class="pill open">فتح</span>
-        </button>
-
-        <button class="tile wide" data-act="nasalchart" type="button">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="4.4" width="17.2" height="15.2" rx="2.4"/><path d="M3.4 9.4h17.2M3.4 14.6h17.2M9.6 4.4v15.2"/></svg></span>
-          <span class="txt"><span class="nm">اختيار نوع بخاخ مياه البحر المناسب</span><span class="ds">افتح جدول الأنواع والأعمار</span></span>
-          <span class="pill open">فتح</span>
-        </button>
-      </div>
-
-      <div class="p-head sub"><h2>تعليمات الصرف من موقع هلبات</h2><span class="p-hint">اضغط على التعليمة لنسخها</span></div>
-
-      <div class="hb-list" id="hbList2">
-        <button class="tile hb-item" data-hb type="button">
-          <span class="hb-num" aria-hidden="true">١</span>
-          <span class="txt"><span class="nm">روشتة لم يمر عليها 90 يوم من دكتور قلب</span></span>
-          <span class="hb-cp" aria-hidden="true">نسخ</span>
-          <span class="check">✓ تم النسخ</span>
-        </button>
-        <button class="tile hb-item" data-hb type="button">
-          <span class="hb-num" aria-hidden="true">٢</span>
-          <span class="txt"><span class="nm">التواصل مع موقع هلبات عالخط الساخن 15153 لاستلام كود مكون من 14 رقم</span></span>
-          <span class="hb-cp" aria-hidden="true">نسخ</span>
-          <span class="check">✓ تم النسخ</span>
-        </button>
-        <button class="tile hb-item" data-hb type="button">
-          <span class="hb-num" aria-hidden="true">٣</span>
-          <span class="txt"><span class="nm">نفس الرقم اللي هيتم التواصل من خلاله مع موقع هلبات يتم تبليغنا بيه</span></span>
-          <span class="hb-cp" aria-hidden="true">نسخ</span>
-          <span class="check">✓ تم النسخ</span>
-        </button>
-        <button class="tile hb-item" data-hb type="button">
-          <span class="hb-num" aria-hidden="true">٤</span>
-          <span class="txt"><span class="nm">مع صورة البطاقة</span></span>
-          <span class="hb-cp" aria-hidden="true">نسخ</span>
-          <span class="check">✓ تم النسخ</span>
-        </button>
-      </div>
-
-      <button class="tile primary hb-all" id="hbAll2" type="button">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8.4" y="8.4" width="12.4" height="12.4" rx="2.6"/><path d="M15.6 5.2A2.6 2.6 0 0 0 13 3.2H5.8A2.6 2.6 0 0 0 3.2 5.8V13a2.6 2.6 0 0 0 2 2.5"/></svg></span>
-        <span class="txt"><span class="nm">انسخ التعليمات الأربعة مرة واحدة</span><span class="ds">تجي مع بعضها جاهزة للصق</span></span>
-        <span class="check">✓ تم النسخ</span>
-      </button>
-
-      <div class="p-head sub"><h2>تعليمات صرف حقنة RH</h2><span class="p-hint">الصورة الأصلية زي ما هي</span></div>
-
-      <div class="tiles">
-        <button class="tile wide" data-act="rhchart" type="button">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="4.4" width="17.2" height="15.2" rx="2.4"/><path d="M3.4 9.4h17.2M3.4 14h17.2"/><circle cx="7.2" cy="6.9" r=".9"/></svg></span>
-          <span class="txt"><span class="nm">تعليمات صرف حقنة RH (الصورة الأصلية)</span><span class="ds">افتح الصورة واقراها زي ما هي</span></span>
-          <span class="pill open">فتح</span>
-        </button>
+        <div class="bigtxt" id="bigTxt"></div>
+        <div class="bigimgs" id="bigImgs"></div>
       </div>
     </section>
 
@@ -3348,6 +3237,77 @@ document.addEventListener('keydown', function (e) {
     var tb = btn.querySelector('.txt');
     if (!tb) continue;
     tb.appendChild(chip((function (sel) { return function () { return allText(sel); }; })(allBtns[m][1])));
+  }
+})();
+</script>
+
+<script>
+/* ---------- نسخ سريع: بلوك واحد متصل + زرار واحد ---------- */
+(function () {
+  var btn = document.getElementById('copyAllBtn');
+  var box = document.getElementById('bigTxt');
+  var imgs = document.getElementById('bigImgs');
+  if (!btn || !box) return;
+  function lineText(el) {
+    var nm = el.querySelector('.nm');
+    return nm ? nm.textContent.replace(/\s+/g, ' ').trim() : '';
+  }
+  var parts = [];
+  parts.push(COPY_DATA.locations);
+  parts.push(COPY_DATA.numbers);
+  parts.push('صيدلية الإسعاف: ' + COPY_DATA.ems);
+  parts.push(COPY_DATA.nursing);
+  parts.push(COPY_DATA.hr);
+  parts.push('رقم الـ Deposit: ' + COPY_DATA.deposit);
+  parts.push(COPY_DATA.sheet);
+  parts.push(COPY_DATA.vacsera);
+  var rab = [], i;
+  var cai = document.querySelectorAll('#rabCai [data-rab]');
+  var giz = document.querySelectorAll('#rabGiz [data-rab]');
+  if (cai.length || giz.length) {
+    rab.push('مراكز تطعيم السعار');
+    if (cai.length) { rab.push('القاهرة:'); for (i = 0; i < cai.length; i++) rab.push(lineText(cai[i])); }
+    if (giz.length) { rab.push('الجيزة:'); for (i = 0; i < giz.length; i++) rab.push(lineText(giz[i])); }
+    parts.push(rab.join('\n'));
+  }
+  var hb = document.querySelectorAll('#hbList [data-hb]'), h = [];
+  for (i = 0; i < hb.length; i++) h.push(lineText(hb[i]));
+  if (h.length) parts.push(h.join('\n'));
+  var ALL = parts.filter(function (x) { return x && x.length; }).join('\n\n');
+  box.textContent = ALL;
+  btn.addEventListener('click', function () { executeCopy(ALL, btn); });
+
+  if (imgs && 'IntersectionObserver' in window) {
+    var specs = [
+      { f: 'rh-chart.js', g: 'RH_IMG' },
+      { f: 'nasal-chart.js', g: 'NASAL_IMG' },
+      { f: 'mounjaro-chart.js', g: 'MOUNJARO_IMG' },
+      { f: 'saxenda-chart.js', g: 'SAXENDA_IMG' },
+      { f: 'wegovy-chart.js', g: 'WEGOVY_IMG' },
+      { f: 'nicorette-chart.js', g: 'NICORETTE_IMG' },
+      { f: 'cast-chart.js', g: 'CAST_IMG' }
+    ];
+    var started = false;
+    function loadAll() {
+      if (started) return; started = true;
+      specs.forEach(function (sp) {
+        var sc = document.createElement('script');
+        sc.src = sp.f;
+        sc.onload = function () {
+          if (!window[sp.g]) return;
+          var im = document.createElement('img');
+          im.src = window[sp.g];
+          im.alt = '';
+          im.loading = 'lazy';
+          imgs.appendChild(im);
+        };
+        document.head.appendChild(sc);
+      });
+    }
+    var io = new IntersectionObserver(function (es) {
+      for (var k = 0; k < es.length; k++) { if (es[k].isIntersecting) { loadAll(); io.disconnect(); break; } }
+    }, { rootMargin: '500px' });
+    io.observe(imgs);
   }
 })();
 </script>
