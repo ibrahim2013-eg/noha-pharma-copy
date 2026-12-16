@@ -924,7 +924,7 @@ body::before{
 .b-st{white-space:nowrap;font-variant-numeric:tabular-nums}
 
 /* ===== عارض صورة كبير (حساب جرعة المونجارو) ===== */
-.tile.t-violet{background:linear-gradient(180deg,#fffdf8,#f6eef2)}
+.tile.t-violet{background:#fff}
 .tile.t-violet .ico{color:#7b5170}
 .mv{position:fixed;inset:0;z-index:9999;background:#0d0f10;display:flex;flex-direction:column}
 .mv[hidden]{display:none}
@@ -1136,6 +1136,26 @@ body::before{
   .tab[data-view="zone"].on{background:linear-gradient(150deg,#6047c0 0%,#3b2c86 56%,#241a5e 100%);color:#fff;border-color:#241a5e}
   .tab[data-view="zone"]::before{content:"⚡";font-size:15px;font-weight:800;opacity:.95}
   .tab[data-view="zone"].on::before{content:"✓"}
+}
+
+/* ===== تنسيق باقي التابات: مسافات وكروت أوسع (موبايل) ===== */
+@media (max-width:1120px){
+  .rab-h h3{font-size:15.5px}
+  .rab-h{margin-bottom:9px}
+  .rab-sec{margin-top:22px}
+  .rab-note{margin-top:20px;border-radius:16px;padding:13px 14px;line-height:1.95}
+  .rab-intro{border-radius:16px;padding:13px 14px}
+  .ph{padding:7px 10px;border-radius:14px}
+  .ph-name{font-size:13.5px}
+  .num{font-size:13px}
+  .drv{padding:8px 11px;border-radius:14px}
+  .drv-nm{font-size:14px}
+  .drv-num{font-size:14px;padding:4px 10px}
+  .pg{padding:15px 14px;border-radius:18px}
+  .pg-list{gap:12px}
+  .hb-all{border-radius:16px;min-height:56px}
+  .z-in,.z-btn{border-radius:14px}
+  .z-res{border-radius:14px}
 }
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
