@@ -1104,6 +1104,39 @@ body::before{
 @media (max-width:760px){
   .tab{padding:10px 6px}
 }
+
+/* ===== تحسين الشكل: كروت وجريد ومسافات أوسع (موبايل) ===== */
+@media (max-width:1120px){
+  .grid{gap:16px}
+  .panel{gap:14px;padding:14px 13px;border-radius:20px}
+  .panel>.p-head{padding:2px 2px 6px;align-items:center;gap:6px}
+  .panel>.p-head h2{font-size:16px;font-weight:800;line-height:1.35}
+  .panel>.p-head .p-hint{display:block;font-size:11px;font-weight:700;color:var(--muted);opacity:.85}
+  .p-tools>.p-head.sub{margin:18px 2px 0;padding:16px 2px 6px;border-top:1px dashed rgba(126,104,66,.3)}
+  .p-tools>.p-head.sub h2{font-size:15.5px}
+  .tiles{gap:10px}
+  .tile{border-radius:16px}
+  .hb-list,.ph-list,.d-list{gap:9px}
+  .hb-item{border-radius:14px;min-height:54px}
+  .hb-list .tile.hb-item .nm{font-size:14.5px;line-height:1.6}
+  .p-loc .tiles{gap:8px}
+  .p-loc .tile{min-height:48px}
+  .rab-sec{margin-top:20px}
+}
+
+/* ===== فاحص التوصيل: قسم رئيسي بنفسجي زي كروت القسم البنفسجي ===== */
+@media (max-width:1120px){
+  .tab[data-view="zone"]{
+    grid-column:1 / -1;
+    min-height:58px;font-size:15px;font-weight:800;
+    background:linear-gradient(150deg,#6047c0 0%,#3b2c86 56%,#241a5e 100%);
+    color:#fff;border-color:#241a5e;
+    box-shadow:0 16px 34px -20px rgba(59,44,134,.95),inset 0 1px 0 rgba(255,255,255,.2);
+  }
+  .tab[data-view="zone"].on{background:linear-gradient(150deg,#6047c0 0%,#3b2c86 56%,#241a5e 100%);color:#fff;border-color:#241a5e}
+  .tab[data-view="zone"]::before{content:"⚡";font-size:15px;font-weight:800;opacity:.95}
+  .tab[data-view="zone"].on::before{content:"✓"}
+}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 </head>
@@ -1141,9 +1174,9 @@ body::before{
 
   <nav class="tabs" id="tabs" aria-label="أقسام الصفحة">
   <button class="tab on" data-view="copy" type="button">نسخ سريع لإرسالها للعملاء</button>
+  <button class="tab" data-view="zone" type="button">فاحص التوصيل</button>
   <button class="tab" data-view="drivers" type="button">أرقام الدليفري وأرقام الفروع</button>
   <button class="tab" data-view="rabies" type="button">مراكز تطعيم السعار</button>
-  <button class="tab" data-view="zone" type="button">فاحص التوصيل</button>
   <button class="tab" data-view="halabat" type="button">تعليمات الصرف من موقع هلبات</button>
   <button class="tab" data-view="rh" type="button">تعليمات صرف حقنة RH</button>
   <button class="tab" data-view="nasal" type="button">اختيار نوع بخاخ مياه البحر المناسب</button>
@@ -1241,7 +1274,99 @@ body::before{
           <span class="pill open">فتح</span>
         </button>
 
+        <button class="tile wide" data-act="nasalchart" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="4.4" width="17.2" height="15.2" rx="2.4"/><path d="M3.4 9.4h17.2M3.4 14.6h17.2M9.6 4.4v15.2"/></svg></span>
+          <span class="txt"><span class="nm">اختيار نوع بخاخ مياه البحر المناسب</span><span class="ds">افتح جدول الأنواع والأعمار</span></span>
+          <span class="pill open">فتح</span>
+        </button>
       </div>
+
+      <div class="p-head sub"><h2>تعليمات الصرف من موقع هلبات</h2><span class="p-hint">اضغط على التعليمة لنسخها</span></div>
+
+      <div class="hb-list" id="hbList2">
+        <button class="tile hb-item" data-hb type="button">
+          <span class="hb-num" aria-hidden="true">١</span>
+          <span class="txt"><span class="nm">روشتة لم يمر عليها 90 يوم من دكتور قلب</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item" data-hb type="button">
+          <span class="hb-num" aria-hidden="true">٢</span>
+          <span class="txt"><span class="nm">التواصل مع موقع هلبات عالخط الساخن 15153 لاستلام كود مكون من 14 رقم</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item" data-hb type="button">
+          <span class="hb-num" aria-hidden="true">٣</span>
+          <span class="txt"><span class="nm">نفس الرقم اللي هيتم التواصل من خلاله مع موقع هلبات يتم تبليغنا بيه</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item" data-hb type="button">
+          <span class="hb-num" aria-hidden="true">٤</span>
+          <span class="txt"><span class="nm">مع صورة البطاقة</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+      </div>
+
+      <button class="tile primary hb-all" id="hbAll2" type="button">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8.4" y="8.4" width="12.4" height="12.4" rx="2.6"/><path d="M15.6 5.2A2.6 2.6 0 0 0 13 3.2H5.8A2.6 2.6 0 0 0 3.2 5.8V13a2.6 2.6 0 0 0 2 2.5"/></svg></span>
+        <span class="txt"><span class="nm">انسخ التعليمات الأربعة مرة واحدة</span><span class="ds">تجي مع بعضها جاهزة للصق</span></span>
+        <span class="check">✓ تم النسخ</span>
+      </button>
+
+      <div class="p-head sub"><h2>تعليمات صرف حقنة RH</h2><span class="p-hint">اضغط على التعليمة لنسخها</span></div>
+
+      <div class="hb-list" id="rhList2">
+        <button class="tile hb-item" data-rh type="button">
+          <span class="hb-num" aria-hidden="true">١</span>
+          <span class="txt"><span class="nm">صورة بطاقة الزوج والزوجة</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item" data-rh type="button">
+          <span class="hb-num" aria-hidden="true">٢</span>
+          <span class="txt"><span class="nm">صورة قسيمة الزواج</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item" data-rh type="button">
+          <span class="hb-num" aria-hidden="true">٣</span>
+          <span class="txt"><span class="nm">تحليل RH مختوم (زوج وزوجة)</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item" data-rh type="button">
+          <span class="hb-num" aria-hidden="true">٤</span>
+          <span class="txt"><span class="nm">تصرف بعد الولادة بإخطار من المستشفى مختوم</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item" data-rh type="button">
+          <span class="hb-num" aria-hidden="true">٥</span>
+          <span class="txt"><span class="nm">في حالة الاجهاض تقرير الاجهاض مختوم</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item" data-rh type="button">
+          <span class="hb-num" aria-hidden="true">٦</span>
+          <span class="txt"><span class="nm">في حالة الاحتياج لها قبل الولادة في أي شهر: تقرير السونار + صورة من السونار + تقرير الطبيب مختوم</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rh-fee" data-rh type="button">
+          <span class="txt"><span class="nm">الرسوم: 720 جنيه</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+      </div>
+
+      <button class="tile primary hb-all" id="rhAll2" type="button">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8.4" y="8.4" width="12.4" height="12.4" rx="2.6"/><path d="M15.6 5.2A2.6 2.6 0 0 0 13 3.2H5.8A2.6 2.6 0 0 0 3.2 5.8V13a2.6 2.6 0 0 0 2 2.5"/></svg></span>
+        <span class="txt"><span class="nm">انسخ التعليمات والرسوم مرة واحدة</span><span class="ds">تجي مع بعضها جاهزة للصق</span></span>
+        <span class="check">✓ تم النسخ</span>
+      </button>
     </section>
 
     <!-- مواقع الفروع -->
@@ -3150,9 +3275,8 @@ document.addEventListener('keydown', function (e) {
 
 <script>
 (function () {
-  var list = document.getElementById('hbList');
-  if (!list) return;
-  var items = list.querySelectorAll('[data-hb]');
+  var items = document.querySelectorAll('[data-hb]');
+  if (!items.length) return;
   function textOf(el) {
     var nm = el.querySelector('.nm');
     return nm ? nm.textContent.replace(/\s+/g, ' ').trim() : '';
@@ -3162,21 +3286,23 @@ document.addEventListener('keydown', function (e) {
       b.addEventListener('click', function () { executeCopy(textOf(b), b); });
     })(items[i]);
   }
-  var all = document.getElementById('hbAll');
-  if (all) {
-    all.addEventListener('click', function () {
-      var out = [];
-      for (var j = 0; j < items.length; j++) { out.push(textOf(items[j])); }
-      executeCopy(out.join('\n'), all);
-    });
+  var alls = [document.getElementById('hbAll'), document.getElementById('hbAll2')];
+  for (var a = 0; a < alls.length; a++) {
+    (function (all) {
+      if (!all) return;
+      all.addEventListener('click', function () {
+        var out = [];
+        for (var j = 0; j < items.length; j++) { out.push(textOf(items[j])); }
+        executeCopy(out.join('\n'), all);
+      });
+    })(alls[a]);
   }
 })();
 
 /* ---------- تاب تعليمات صرف حقنة RH ---------- */
 (function () {
-  var list = document.getElementById('rhList');
-  if (!list) return;
-  var items = list.querySelectorAll('[data-rh]');
+  var items = document.querySelectorAll('[data-rh]');
+  if (!items.length) return;
   function textOf(el) {
     var nm = el.querySelector('.nm');
     return nm ? nm.textContent.replace(/\s+/g, ' ').trim() : '';
@@ -3186,13 +3312,16 @@ document.addEventListener('keydown', function (e) {
       b.addEventListener('click', function () { executeCopy(textOf(b), b); });
     })(items[i]);
   }
-  var all = document.getElementById('rhAll');
-  if (all) {
-    all.addEventListener('click', function () {
-      var out = [];
-      for (var j = 0; j < items.length; j++) { out.push(textOf(items[j])); }
-      executeCopy(out.join('\n'), all);
-    });
+  var alls = [document.getElementById('rhAll'), document.getElementById('rhAll2')];
+  for (var a = 0; a < alls.length; a++) {
+    (function (all) {
+      if (!all) return;
+      all.addEventListener('click', function () {
+        var out = [];
+        for (var j = 0; j < items.length; j++) { out.push(textOf(items[j])); }
+        executeCopy(out.join('\n'), all);
+      });
+    })(alls[a]);
   }
 })();
 
@@ -3248,7 +3377,7 @@ document.addEventListener('keydown', function (e) {
     var nm = card.querySelector('.nm');
     return nm ? nm.textContent.replace(/\s+/g, ' ').trim() : '';
   }
-  var lines = document.querySelectorAll('#hbList [data-hb], #rhList [data-rh]');
+  var lines = document.querySelectorAll('#hbList [data-hb], #rhList [data-rh], #hbList2 [data-hb], #rhList2 [data-rh]');
   for (var j = 0; j < lines.length; j++) {
     var t = lines[j].querySelector('.txt');
     if (!t) continue;
@@ -3273,7 +3402,7 @@ document.addEventListener('keydown', function (e) {
     if (!rtb) continue;
     rtb.appendChild(chip((function (sel) { return function () { return rabAllText(sel); }; })(rabAlls[q][1])));
   }
-  var allBtns = [['hbAll', '#hbList [data-hb]'], ['rhAll', '#rhList [data-rh]']];
+  var allBtns = [['hbAll', '#hbList [data-hb]'], ['rhAll', '#rhList [data-rh]'], ['hbAll2', '#hbList2 [data-hb]'], ['rhAll2', '#rhList2 [data-rh]']];
   for (var m = 0; m < allBtns.length; m++) {
     var btn = document.getElementById(allBtns[m][0]);
     if (!btn) continue;
