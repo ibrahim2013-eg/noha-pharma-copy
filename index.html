@@ -1444,6 +1444,7 @@ function branchRows(lon, lat) {
     return '<div class="b-list">' + rows.map(function (r) {
         var st = r.inside ? 'جوه النطاق ✓' : 'بره';
         var at = r.pLoc ? ' data-lat="' + r.pLoc[1] + '" data-lon="' + r.pLoc[0] + '"' : '';
+        if (isFinite(r.dLoc)) at += ' data-sl="' + r.dLoc + '"';
         if (r.dLoc * 1000 < 50) at += ' data-here="1"';
         return '<div class="b-row ' + (r.inside ? 'in' : 'out') + '"' + at + '>' +
             '<span class="b-nm"><i style="background:' + r.color + '"></i>' + r.name + '</span>' +
@@ -1485,11 +1486,20 @@ function fillRoad(lon, lat) {
             if (!d) return;
             if (el.getAttribute('data-here') === '1') { d.textContent = 'الفرع هنا'; return; }
             var bl = parseFloat(el.getAttribute('data-lat')), bo = parseFloat(el.getAttribute('data-lon'));
+            var sl = parseFloat(el.getAttribute('data-sl'));
             if (!isFinite(bl) || !isFinite(bo)) { d.textContent = 'المسافة مش متاحة'; return; }
             return roadKm(lat, lon, bl, bo).then(function (km) {
-                if (km === null) { d.textContent = 'المسافة مش متاحة'; return; }
+                if (km === null) {
+                    if (isFinite(sl)) {
+                        d.textContent = 'الفرع ~' + kmTxt(sl * 1000);
+                        got.push({ el: el, km: sl, est: true });
+                    } else {
+                        d.textContent = 'المسافة مش متاحة';
+                    }
+                    return;
+                }
                 d.textContent = 'الفرع ' + kmTxt(km * 1000);
-                got.push({ el: el, km: km });
+                got.push({ el: el, km: km, est: false });
             });
         });
     });
@@ -1501,7 +1511,7 @@ function fillRoad(lon, lat) {
         if (!best) { hdr.textContent = 'المسافة مش متاحة'; return; }
         var nm = best.el.querySelector('.b-nm');
         var name = nm ? nm.textContent.replace(/^\s+|\s+$/g, '') : '';
-        hdr.innerHTML = 'أقرب فرع هو <b>' + name + '</b> على بعد حوالي ' + kmTxt(best.km * 1000) + '.';
+        hdr.innerHTML = 'أقرب فرع هو <b>' + name + '</b> على بعد ' + (best.est ? '~' : 'حوالي ') + kmTxt(best.km * 1000) + '.';
     });
 }
 
@@ -2270,4 +2280,4 @@ document.addEventListener('keydown', function (e) {
 })();
 </script>
 </body>
-          </html>
+            </html>
