@@ -917,6 +917,12 @@ body::before{
 /* خريطة أساس هادية: نفس بلاطات OSM لكن منزوعة التشبّع */
 .leaflet-tile-pane{filter:grayscale(.94) contrast(.78) brightness(1.1);opacity:.9}
 
+/* ===== لوجو نهى بدل المربع الأخضر ===== */
+.mark.logo-mark{display:block;background:none;box-shadow:none;border-radius:0;height:clamp(46px,3.6vw,58px);width:auto;flex:none}
+.mark.logo-mark img{height:100%;width:auto;display:block}
+@media (max-width:760px){
+  .mark.logo-mark{height:38px;margin-inline-start:2px}
+}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 </head>
@@ -925,10 +931,8 @@ body::before{
 
   <header class="topbar">
     <div class="brand">
-      <span class="mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-          <path d="M12 5.5v13M5.5 12h13"/>
-        </svg>
+      <span class="mark logo-mark" aria-hidden="true">
+        <img src="data:image/png;base64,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" alt="" width="93" height="120">
       </span>
       <span class="brand-txt">
         <span class="brand-name" dir="ltr">Noha call center</span>
@@ -2363,4 +2367,4 @@ document.addEventListener('keydown', function (e) {
 })();
 </script>
 </body>
-</html>
+  </html>
