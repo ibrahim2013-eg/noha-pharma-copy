@@ -1210,11 +1210,11 @@ body::before{
 .panel.p-phones .ph-list{display:grid;grid-template-columns:1fr;gap:10px}
 @media (min-width:900px){ .panel.p-phones .ph-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} }
 @media (min-width:1280px){ .panel.p-phones .ph-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px} }
-.p-phones .ph{align-items:stretch;justify-content:flex-start;text-align:right;gap:8px;padding:13px 14px;border-radius:14px;min-height:0}
+.p-phones .ph{flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;text-align:right;gap:8px;padding:13px 14px;border-radius:14px;min-height:0;flex:0 0 auto}
 .p-phones .ph-name{justify-content:flex-start;white-space:normal;font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.35}
 .p-phones .ph-badge{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;min-width:27px;height:27px;padding:0 7px;border-radius:9px;background:var(--brand);color:#fff;font-size:15px;font-weight:900;line-height:1;box-shadow:0 8px 16px -10px rgba(16,48,40,.85)}
 .p-phones .nums{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:7px;flex-wrap:nowrap}
-.p-phones .ng{justify-content:flex-start;gap:6px}
+.p-phones .ng{display:flex;width:100%;justify-content:flex-start;gap:6px}
 .p-phones .num{font-size:15px;padding:6px 10px;border-radius:9px}
 .p-phones .nb2{width:30px;height:30px;border-radius:9px}
 </style>
