@@ -3265,10 +3265,11 @@ document.addEventListener('keydown', function (e) {
   var cai = document.querySelectorAll('#rabCai [data-rab]');
   var giz = document.querySelectorAll('#rabGiz [data-rab]');
   if (cai.length || giz.length) {
-    rab.push('مراكز تطعيم السعار');
-    if (cai.length) { rab.push('القاهرة:'); for (i = 0; i < cai.length; i++) rab.push(lineText(cai[i])); }
-    if (giz.length) { rab.push('الجيزة:'); for (i = 0; i < giz.length; i++) rab.push(lineText(giz[i])); }
-    parts.push(rab.join('\n'));
+    rab.push(COPY_DATA.hot105);
+    rab.push(COPY_DATA.hot123);
+    if (cai.length) rab.push('مراكز تطعيم السعار - القاهرة\n' + rabAllText('#rabCai [data-rab]'));
+    if (giz.length) rab.push('مراكز تطعيم السعار - الجيزة\n' + rabAllText('#rabGiz [data-rab]'));
+    parts.push(rab.join('\n\n'));
   }
   var hb = document.querySelectorAll('#hbList [data-hb]'), h = [];
   for (i = 0; i < hb.length; i++) h.push(lineText(hb[i]));
