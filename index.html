@@ -1055,6 +1055,22 @@ body::before{
 
 /* ===== تاب برامج مهمة للكول سنتر ===== */
 .p-progs .p-head h2::before{background:var(--teal);box-shadow:0 0 0 3.5px rgba(42,107,123,.16)}
+
+/* ===== تاب مراكز تطعيم السعار ===== */
+.p-rabies .p-head h2::before{background:#a33228;box-shadow:0 0 0 3.5px rgba(163,50,40,.15)}
+.rab-intro{background:var(--amber-soft);border:1px solid rgba(138,97,39,.25);border-radius:var(--r-t);padding:12px 14px}
+.rab-intro p{margin:0;font-size:clamp(14px,.98vw,16.5px);line-height:1.85;font-weight:700;color:var(--amber)}
+.rab-intro b{font-weight:800}
+.p-rabies .tiles{margin-top:10px}
+.rab-sec{margin-top:16px}
+.rab-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.rab-h h3{margin:0;font-size:clamp(16.5px,1.15vw,20px);font-weight:800;color:var(--ink)}
+.rab-all{font:inherit;font-size:clamp(12.5px,.9vw,14px);font-weight:800;padding:7px 13px;border-radius:999px;border:1px dashed rgba(42,107,123,.45);background:var(--teal-soft);color:var(--teal);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;touch-action:manipulation}
+.rab-all .check{display:none}
+.rab-all.done .check{display:inline}
+.rab-all .peek{font-size:11.5px;padding:2px 8px}
+.rab-sub{display:block;margin-top:3px;font-size:clamp(12.5px,.86vw,13.5px);font-weight:600;color:var(--muted);line-height:1.7}
+.rab-note{margin-top:16px;padding:11px 13px;border-radius:12px;background:var(--brand-soft);font-size:clamp(12.5px,.88vw,14px);line-height:1.85;font-weight:700;color:#165c47}
 .pg-list{display:flex;flex-direction:column;gap:12px}
 .pg{background:var(--card);border:1px solid var(--line);border-radius:var(--r-t);box-shadow:var(--sh-t);padding:14px;display:flex;flex-direction:column;gap:11px}
 .pg-name{margin:0;font-size:19px;line-height:1.5;font-weight:800;color:var(--ink)}
@@ -1068,15 +1084,19 @@ body::before{
 @media (min-width:1121px){
   .p-nasal{grid-column:1 / -1;grid-row:5}
   .p-rh{grid-column:1 / -1;grid-row:6}
+  .p-rabies{grid-column:1 / -1;grid-row:7}
   .p-progs{grid-column:1 / -1;grid-row:4}
   .pg-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));align-items:start}
 }
 @media (max-width:1120px){
-  .p-nasal,.p-rh{display:none}
+  .p-nasal,.p-rh,.p-rabies{display:none}
   .view-nasal .p-nasal,.view-rh .p-rh{display:block;flex:0 0 auto;min-height:0}
-  .view-nasal .p-loc,.view-nasal .p-tools,.view-nasal .p-phones,.view-nasal .p-drivers,.view-nasal .p-zone,.view-nasal .p-halabat,.view-nasal .p-progs{display:none}
-  .view-rh .p-loc,.view-rh .p-tools,.view-rh .p-phones,.view-rh .p-drivers,.view-rh .p-zone,.view-rh .p-halabat,.view-rh .p-progs{display:none}
+  .view-rabies .p-rabies{display:block;flex:0 0 auto;min-height:0}
+  .view-rabies .p-loc,.view-rabies .p-tools,.view-rabies .p-phones,.view-rabies .p-drivers,.view-rabies .p-zone,.view-rabies .p-halabat,.view-rabies .p-progs,.view-rabies .p-nasal,.view-rabies .p-rh{display:none}
+  .view-nasal .p-loc,.view-nasal .p-tools,.view-nasal .p-phones,.view-nasal .p-drivers,.view-nasal .p-zone,.view-nasal .p-halabat,.view-nasal .p-progs,.view-nasal .p-rabies{display:none}
+  .view-rh .p-loc,.view-rh .p-tools,.view-rh .p-phones,.view-rh .p-drivers,.view-rh .p-zone,.view-rh .p-halabat,.view-rh .p-progs,.view-rh .p-rabies{display:none}
   .view-copy .p-progs,.view-zone .p-progs,.view-drivers .p-progs,.view-halabat .p-progs{display:none}
+  .view-copy .p-rabies,.view-zone .p-rabies,.view-drivers .p-rabies,.view-halabat .p-rabies,.view-progs .p-rabies{display:none}
   .view-progs .p-loc,.view-progs .p-tools,.view-progs .p-phones,.view-progs .p-drivers,.view-progs .p-zone,.view-progs .p-halabat{display:none}
   .view-progs .p-progs{flex:0 0 auto;min-height:0}
 }
@@ -1125,6 +1145,7 @@ body::before{
   <button class="tab" data-view="halabat" type="button">تعليمات الصرف من موقع هلبات</button>
   <button class="tab" data-view="nasal" type="button">البخاخ البحري المناسب</button>
   <button class="tab" data-view="rh" type="button">تعليمات صرف حقنة RH</button>
+  <button class="tab" data-view="rabies" type="button">مراكز تطعيم السعار</button>
   <button class="tab" data-view="progs" type="button">برامج مهمة للكول سنتر</button>
 </nav>
 
@@ -1641,6 +1662,331 @@ body::before{
     </section>
 
     <!-- برامج مهمة للكول سنتر (أضف برنامج جديد = انسخ كارت .pg تاني جوه #pgList) -->
+    <!-- مراكز تطعيم السعار -->
+    <section class="panel p-rabies">
+      <div class="p-head"><h2>مراكز تطعيم السعار</h2><span class="p-hint">القاهرة والجيزة</span></div>
+
+      <div class="rab-intro">
+        <p>لو حد اتعقر أو اتخدش: اغسل الجرح بالماء والصابون <b>١٥ دقيقة</b>، وبعدين روح أقرب مركز فورًا. الكشف واللقاح <b>مجانًا</b> في المراكز الحكومية.</p>
+      </div>
+
+      <div class="tiles">
+        <button class="tile wide" data-act="hot105" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.8 3.6h3l1.5 4-2 1.4a12 12 0 0 0 5.7 5.7l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.4 16.4 0 0 1 4.8 5.8a2 2 0 0 1 2-2.2Z"/></svg></span>
+          <span class="txt"><span class="nm">الخط الساخن 105</span><span class="ds">وزارة الصحة: يقولك أقرب مركز تطعيم سعار</span></span>
+          <span class="pill">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile wide" data-act="hot123" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.8 3.6h3l1.5 4-2 1.4a12 12 0 0 0 5.7 5.7l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.4 16.4 0 0 1 4.8 5.8a2 2 0 0 1 2-2.2Z"/></svg></span>
+          <span class="txt"><span class="nm">الإسعاف 123</span><span class="ds">لو الحالة محتاجة إسعاف فورًا</span></span>
+          <span class="pill">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+      </div>
+
+      <div class="rab-sec">
+        <div class="rab-h"><h3>القاهرة</h3><button class="rab-all" data-act="rabcai" type="button"><span class="txt">انسخ كل مراكز القاهرة</span></button></div>
+        <div class="hb-list" id="rabCai">
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مركز طبي الخبيري</span><span class="rab-sub">المعادي · ٣٠ ش الفرقة من ش ١٠٦ - حدائق المعادي</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى شبرا العام</span><span class="rab-sub">شبرا · ٦٧ ش المستشفى من ش شيكولاني</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مركز طبي الهجانة</span><span class="rab-sub">مدينة نصر شرق · ش مصطفى النحاس - الحي الثامن</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مركز طبي الجبرتي</span><span class="rab-sub">منشأة ناصر · منطقة الزرايب - منشأة ناصر</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مركز طبي الأسمرات ١</span><span class="rab-sub">المقطم · ٨ عمارات القرنفل، شارع الجيش - الأسمرات</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى حلوان العام</span><span class="rab-sub">حلوان · ١٥ ش ٣٦ متقاطع ش فهمي، بجوار الحدائق اليابانية</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مركز طبي الست الخضراء</span><span class="rab-sub">حلوان · ٢١ ش راغب متقاطع أحمد برهان</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى منشية البكري العام</span><span class="rab-sub">مصر الجديدة · ١٣ ش جسر السويس - منشية البكري</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى روض الفرج العام</span><span class="rab-sub">روض الفرج · ش المستجد، أرض سوق روض الفرج القديم</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى المنيرة العام</span><span class="rab-sub">السيدة زينب · ١ ش نوبار - السيدة زينب</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى القاهرة الجديدة</span><span class="rab-sub">القاهرة الجديدة · التجمع الثالث - المحلية الرابعة</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مركز طبي التجمع الأول</span><span class="rab-sub">القاهرة الجديدة · ش بدري خيري خلف جهاز التجمع الأول - المجاورة العاشرة</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مركز طبي السلام أول</span><span class="rab-sub">السلام أول · خلف قسم شرطة أول السلام</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى حميات العباسية</span><span class="rab-sub">غرب مدينة نصر · ش امتداد رمسيس، بجوار نقابة التجاريين</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى دار السلام العام</span><span class="rab-sub">مصر القديمة · كورنيش النيل - الملك الصالح</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مركز طبي الحي الأول</span><span class="rab-sub">بدر · الشارع الثالث، بجوار معهد بدر للتكنولوجيا</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى الزاوية العام</span><span class="rab-sub">الزاوية · ش أحمد فاروق من ش أحمد خليل - الزاوية الحمراء</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى بولاق العام</span><span class="rab-sub">بولاق · ٢٢ ش منشية بهيج العدوية - بولاق</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى الشروق المركزي</span><span class="rab-sub">الشروق · ش سعد (شلول سابقًا) بجوار بنك التعمير والإسكان - الحي الثاني</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مركز طبي طرة</span><span class="rab-sub">طرة · ١ ش رخا متفرع من كورنيش النيل، بجوار مسجد عبدالمنعم رياض</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مركز طبي البساتين شرق</span><span class="rab-sub">البساتين · ش الأزهار، مساكن أطلس البساتين الشرقية</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى الخليفة العام</span><span class="rab-sub">الخليفة · ١٢ ش الخليفة - الحلمية الجديدة</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى الخازندارة العام</span><span class="rab-sub">الساحل · ٢ ش شيبان بجوار جامع الخازندارة، من ش شبرا الرئيسي</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى عين شمس العام</span><span class="rab-sub">عين شمس · شارع جمال عبدالناصر متفرع من ٦ أكتوبر - عين شمس الشرقية</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى التبين العام</span><span class="rab-sub">التبين · ١٥ ش دك متقاطع ش فيضي بحلوان، بجوار الحدائق اليابانية</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        </div>
+      </div>
+
+      <div class="rab-sec">
+        <div class="rab-h"><h3>الجيزة</h3><button class="rab-all" data-act="rabgiz" type="button"><span class="txt">انسخ كل مراكز الجيزة</span></button></div>
+        <div class="hb-list" id="rabGiz">
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى أم المصريين</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى بولاق الدكرور</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى إمبابة العام</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى التحرير العام</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى الصف المركزي</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى أطفيح المركزي</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى العياط المركزي</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى أم الأطباء بالدقي</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى أبو النمرس المركزي</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى أوسيم</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">وحدة وردان</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى ٦ أكتوبر (تأمين صحي)</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى ٦ أكتوبر المركزي</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى مبارك المركزي</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى الواحات البحرية</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى الشيخ زايد المركزي</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى البدرشين العام</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى الحوامدية العام</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى الوراق</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى العجوزة</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى الشيخ زايد التخصصي</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى الهرم</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">وحدة ناهيا</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مركز بني سلامة المتميز</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">إدارة ٦ أكتوبر - دهشور</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">وحدة أبنى بيتك - المنطقة الثانية</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">وحدة القبابات الصحية - أطفيح</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">رعاية طفل الصف</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">وحدة جزرة - جنوب العياط</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">وحدة الزيدية - أوسيم</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">وحدة المنصورية - غرب منشأة القناطر</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rab" data-rab type="button">
+          <span class="txt"><span class="nm">مستشفى شبرامنت - أبو النمرس</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        </div>
+      </div>
+
+      <div class="rab-note">
+        المصدر: جداول وزارة الصحة والسكان لمراكز الوقاية ما بعد التعرض للعقر أو الخدش، وإعلان محافظة الجيزة (يناير ٢٠٢٦) بـ٣٢ موقعًا. القوائم الرسمية مش بتنشر تليفونات للمراكز، فلو محتاج رقم أو عنوان يتأكد اتصل <b>105</b>. في أي محافظة تانية: <b>105</b> يدلك على أقرب مركز.
+      </div>
+    </section>
+
     <section class="panel p-progs">
       <div class="p-head"><h2>برامج مهمة للكول سنتر</h2><span class="p-hint">برامج مجانية بتسهل الشغل</span></div>
       <div class="pg-list" id="pgList">
@@ -1708,6 +2054,8 @@ const COPY_DATA = {
 "deposit": "01119022564",
 "ems": "16682",
 "nicorette": 'نيكوريت إنفيزيباتش (لصقات)\nستيب 1: 25 مجم\nستيب 2: 15 مجم\nستيب 3: 10 مجم\n\nأقل من 10 سيجارة في اليوم:\nستيب 2 لمدة 8 أسابيع، بعدها ستيب 3 لمدة 4 أسابيع\n\nأكثر من 10 سيجارة في اليوم:\nستيب 1 لمدة 8 أسابيع، بعدها ستيب 2 لمدة أسبوعين، بعدها ستيب 3 لمدة أسبوعين',
+"hot105": 'الخط الساخن لوزارة الصحة: 105 - للاستفسار عن أقرب مركز تطعيم سعار',
+"hot123": 'الإسعاف: 123',
 "castsize": 'مقاس صندل الجبس (كاست شوت) حسب مقاس الجزمة\nأوروبي: 34-36 = S · 36-38 = M · 38-40 = L · 40-42 = XL · 42-44 = XXL · أكبر من 45 = XXXL\nأمريكي: 4-6 = S · 6-8 = M · 8-10 = L · 10-12 = XL · 12-14 = XXL · أكبر من 14 = XXXL',
 "vacsera": 'عناوين المراكز التابعة لـ"فاكسيرا" على مستوى الجمهورية\n\nمحافظة القاهرة\nالمركز الرئيسي: 51 شارع وزارة الزراعة، العجوزة، وللتواصل عبر الهاتف على الرقم 0237611111\nفرع الرحاب: 01155666282\nنادي الطيران: 01146668440\nنادي القطامية الرياضي: 01145556599\nنادي الزهور: 011212355777\nنادي المعادي: 01154007720\n\nمحافظة الجيزة\n6 أكتوبر بمستشفى الوادي: 01111102662\nداندي مول: 01121234555\n\nمحافظة الإسكندرية\nالوطنية مول - لوران: 01117604407\n\nمحافظة كفر الشيخ\nمستشفى كفر الشيخ العام: 01117604406',
 "sheet": "https://docs.google.com/spreadsheets/d/14WCTG9RXWCyKs9iJstalo8Q9dA_WHuwmIyO6GOxt8x8/edit?usp=sharing",
@@ -1865,6 +2213,23 @@ function copyNicorette(el) { executeCopy(COPY_DATA.nicorette, el); }
 /* 12. مقاس كاست شوت */
 function copyCastSize(el) { executeCopy(COPY_DATA.castsize, el); }
 
+/* 13. مراكز تطعيم السعار */
+function rabRowText(el) {
+    var nm = el.querySelector('.nm'), sub = el.querySelector('.rab-sub');
+    var a = nm ? nm.textContent.replace(/\s+/g, ' ').trim() : '';
+    var b = sub ? sub.textContent.replace(/\s+/g, ' ').trim() : '';
+    return b ? (a + ' - ' + b) : a;
+}
+function rabAllText(sel) {
+    var list = document.querySelectorAll(sel), out = [];
+    for (var i = 0; i < list.length; i++) { out.push(rabRowText(list[i])); }
+    return out.join('\n');
+}
+function copyHot105(el) { executeCopy(COPY_DATA.hot105, el); }
+function copyHot123(el) { executeCopy(COPY_DATA.hot123, el); }
+function copyRabCai(el) { executeCopy('مراكز تطعيم السعار - القاهرة\n' + rabAllText('#rabCai [data-rab]'), el); }
+function copyRabGiz(el) { executeCopy('مراكز تطعيم السعار - الجيزة\n' + rabAllText('#rabGiz [data-rab]'), el); }
+
 /* 9. عناوين مراكز المصل واللقاح */
 function copyVacsera(el) { executeCopy(COPY_DATA.vacsera, el); }
 
@@ -1882,7 +2247,11 @@ var ACTIONS = {
     vacsera: copyVacsera,
     ems: copyEms,
     nicorette: copyNicorette,
-    castsize: copyCastSize
+    castsize: copyCastSize,
+    hot105: copyHot105,
+    hot123: copyHot123,
+    rabcai: copyRabCai,
+    rabgiz: copyRabGiz
 };
 var SHORTCUTS = {};
 
@@ -1895,6 +2264,10 @@ document.querySelectorAll("[data-act]").forEach(function (el) {
     });
     var k = el.getAttribute("data-k");
     if (k) SHORTCUTS[k] = el;
+});
+
+document.querySelectorAll("[data-rab]").forEach(function (el) {
+    el.addEventListener("click", function () { executeCopy(rabRowText(el), el); });
 });
 
 document.querySelectorAll("[data-num]").forEach(function (el) {
@@ -2779,7 +3152,7 @@ document.querySelectorAll('.tab').forEach(function (b) {
     b.addEventListener('click', function () {
         var v = b.getAttribute('data-view');
         document.querySelectorAll('.tab').forEach(function (x) { x.classList.toggle('on', x === b); });
-        appEl.classList.remove('view-copy', 'view-zone', 'view-drivers', 'view-halabat', 'view-progs', 'view-nasal', 'view-rh');
+        appEl.classList.remove('view-copy', 'view-zone', 'view-drivers', 'view-halabat', 'view-progs', 'view-nasal', 'view-rh', 'view-rabies');
         appEl.classList.add('view-' + v);
         var g = document.querySelector('.grid');
         if (g) g.scrollTop = 0;
@@ -2992,7 +3365,7 @@ document.addEventListener('keydown', function (e) {
     return el;
   }
 
-  var MAP = { numbers: 'numbers', ems: 'ems', nursing: 'nursing', hr: 'hr', deposit: 'deposit', vacsera: 'vacsera', nicorette: 'nicorette', castsize: 'castsize' };
+  var MAP = { numbers: 'numbers', ems: 'ems', nursing: 'nursing', hr: 'hr', deposit: 'deposit', vacsera: 'vacsera', nicorette: 'nicorette', castsize: 'castsize', hot105: 'hot105', hot123: 'hot123' };
   var cards = document.querySelectorAll('.p-tools [data-act]');
   for (var i = 0; i < cards.length; i++) {
     var act = cards[i].getAttribute('data-act');
@@ -3015,6 +3388,20 @@ document.addEventListener('keydown', function (e) {
     var list = document.querySelectorAll(sel), out = [];
     for (var k = 0; k < list.length; k++) { out.push(lineText(list[k])); }
     return out.join('\n');
+  }
+  var rabRows = document.querySelectorAll('#rabCai [data-rab], #rabGiz [data-rab]');
+  for (var r = 0; r < rabRows.length; r++) {
+    var rt = rabRows[r].querySelector('.txt');
+    if (!rt) continue;
+    rt.appendChild(chip((function (el) { return function () { return rabRowText(el); }; })(rabRows[r])));
+  }
+  var rabAlls = [['rabcai', '#rabCai [data-rab]'], ['rabgiz', '#rabGiz [data-rab]']];
+  for (var q = 0; q < rabAlls.length; q++) {
+    var rbtn = document.querySelector('.p-rabies [data-act="' + rabAlls[q][0] + '"]');
+    if (!rbtn) continue;
+    var rtb = rbtn.querySelector('.txt');
+    if (!rtb) continue;
+    rtb.appendChild(chip((function (sel) { return function () { return rabAllText(sel); }; })(rabAlls[q][1])));
   }
   var allBtns = [['hbAll', '#hbList [data-hb]'], ['rhAll', '#rhList [data-rh]']];
   for (var m = 0; m < allBtns.length; m++) {
