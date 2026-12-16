@@ -620,6 +620,7 @@ body::before{
   .view-copy .panel{flex:0 0 auto}
   .view-zone .p-zone,.view-drivers .p-drivers{flex:0 0 auto;min-height:0}
   .view-copy .p-zone,.view-copy .p-drivers,.view-copy .p-phones{display:none}
+  .view-copy .p-loc{order:-1}
   .view-zone .p-loc,.view-zone .p-tools,.view-zone .p-phones,.view-zone .p-drivers{display:none}
   .view-drivers .p-loc,.view-drivers .p-tools,.view-drivers .p-zone{display:none}
   .view-drivers .p-phones{flex:0 0 auto;max-height:none}
@@ -1140,12 +1141,12 @@ body::before{
 
   <nav class="tabs" id="tabs" aria-label="أقسام الصفحة">
   <button class="tab on" data-view="copy" type="button">نسخ سريع لإرسالها للعملاء</button>
-  <button class="tab" data-view="zone" type="button">فاحص التوصيل</button>
   <button class="tab" data-view="drivers" type="button">أرقام الدليفري وأرقام الفروع</button>
-  <button class="tab" data-view="halabat" type="button">تعليمات الصرف من موقع هلبات</button>
-  <button class="tab" data-view="nasal" type="button">البخاخ البحري المناسب</button>
-  <button class="tab" data-view="rh" type="button">تعليمات صرف حقنة RH</button>
   <button class="tab" data-view="rabies" type="button">مراكز تطعيم السعار</button>
+  <button class="tab" data-view="zone" type="button">فاحص التوصيل</button>
+  <button class="tab" data-view="halabat" type="button">تعليمات الصرف من موقع هلبات</button>
+  <button class="tab" data-view="rh" type="button">تعليمات صرف حقنة RH</button>
+  <button class="tab" data-view="nasal" type="button">اختيار نوع بخاخ مياه البحر المناسب</button>
   <button class="tab" data-view="progs" type="button">برامج مهمة للكول سنتر</button>
 </nav>
 
@@ -1156,23 +1157,11 @@ body::before{
     <section class="panel p-tools">
       <div class="p-head"><h2>نسخ سريع</h2><span class="p-hint">نسخ بضغطة</span></div>
       <div class="tiles">
-        <button class="tile t-violet wide" data-act="dose" type="button">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.6" y="2.6" width="14.8" height="18.8" rx="3"/><path d="M8.2 7.4h7.6M8.2 11.4h7.6M8.2 15.4h4.6"/></svg></span>
-          <span class="txt"><span class="nm">حساب جرعة المونجارو</span><span class="ds">افتح جدول الدرجات</span></span>
-          <span class="pill open">فتح</span>
-        </button>
-
-
-        <button class="tile t-sax wide" data-act="saxenda" type="button">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 3.4h4.8v3.1l1.9 2.7a3.5 3.5 0 0 1 .6 1.9v8.5a1.8 1.8 0 0 1-1.8 1.8H8.9a1.8 1.8 0 0 1-1.8-1.8v-8.5a3.5 3.5 0 0 1 .6-1.9l1.9-2.7V3.4Z"/><path d="M9.7 12.6h4.6"/></svg></span>
-          <span class="txt"><span class="nm">حساب جرعة الساكسيندا</span><span class="ds">افتح جدول الدرجات</span></span>
-          <span class="pill open">فتح</span>
-        </button>
-
-        <button class="tile t-weg wide" data-act="wegovy" type="button">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 3.4h4.8v3.1l1.9 2.7a3.5 3.5 0 0 1 .6 1.9v8.5a1.8 1.8 0 0 1-1.8 1.8H8.9a1.8 1.8 0 0 1-1.8-1.8v-8.5a3.5 3.5 0 0 1 .6-1.9l1.9-2.7V3.4Z"/><path d="M9.7 12.6h4.6"/></svg></span>
-          <span class="txt"><span class="nm">حساب جرعة الويجوفي</span><span class="ds">افتح جدول الدرجات</span></span>
-          <span class="pill open">فتح</span>
+        <button class="tile wide" data-act="vacsera" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+          <span class="txt"><span class="nm">عناوين مراكز المصل واللقاح</span><span class="ds">فاكسيرا — القاهرة والجيزة والإسكندرية وكفر الشيخ</span></span>
+          <span class="pill">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
         </button>
 
         <button class="tile t-teal wide" data-act="numbers" data-k="7" type="button">
@@ -1222,16 +1211,27 @@ body::before{
           <span class="check">✓ تم النسخ</span>
         </button>
 
-        <button class="tile wide" data-act="vacsera" type="button">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-          <span class="txt"><span class="nm">عناوين مراكز المصل واللقاح</span><span class="ds">فاكسيرا — القاهرة والجيزة والإسكندرية وكفر الشيخ</span></span>
-          <span class="pill">نسخ</span>
-          <span class="check">✓ تم النسخ</span>
+        <button class="tile t-violet wide" data-act="dose" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.6" y="2.6" width="14.8" height="18.8" rx="3"/><path d="M8.2 7.4h7.6M8.2 11.4h7.6M8.2 15.4h4.6"/></svg></span>
+          <span class="txt"><span class="nm">حساب جرعة المونجارو</span><span class="ds">افتح جدول الدرجات</span></span>
+          <span class="pill open">فتح</span>
+        </button>
+
+        <button class="tile t-sax wide" data-act="saxenda" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 3.4h4.8v3.1l1.9 2.7a3.5 3.5 0 0 1 .6 1.9v8.5a1.8 1.8 0 0 1-1.8 1.8H8.9a1.8 1.8 0 0 1-1.8-1.8v-8.5a3.5 3.5 0 0 1 .6-1.9l1.9-2.7V3.4Z"/><path d="M9.7 12.6h4.6"/></svg></span>
+          <span class="txt"><span class="nm">حساب جرعة الساكسيندا</span><span class="ds">افتح جدول الدرجات</span></span>
+          <span class="pill open">فتح</span>
+        </button>
+
+        <button class="tile t-weg wide" data-act="wegovy" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 3.4h4.8v3.1l1.9 2.7a3.5 3.5 0 0 1 .6 1.9v8.5a1.8 1.8 0 0 1-1.8 1.8H8.9a1.8 1.8 0 0 1-1.8-1.8v-8.5a3.5 3.5 0 0 1 .6-1.9l1.9-2.7V3.4Z"/><path d="M9.7 12.6h4.6"/></svg></span>
+          <span class="txt"><span class="nm">حساب جرعة الويجوفي</span><span class="ds">افتح جدول الدرجات</span></span>
+          <span class="pill open">فتح</span>
         </button>
 
         <button class="tile wide" data-act="nicorettechart" type="button">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="4.4" width="17.2" height="15.2" rx="2.4"/><path d="M3.4 9.4h17.2M3.4 14.6h17.2M9.6 4.4v15.2"/></svg></span>
-          <span class="txt"><span class="nm">نيكوريت إنفيزيباتش</span><span class="ds">افتح صورة اللصقات والجرعات</span></span>
+          <span class="txt"><span class="nm">جرعات <bdi>Nicorette</bdi></span><span class="ds">افتح صورة اللصقات والجرعات</span></span>
           <span class="pill open">فتح</span>
         </button>
 
@@ -1240,6 +1240,7 @@ body::before{
           <span class="txt"><span class="nm">مقاس صندل الجبس</span><span class="ds">افتح جدول المقاسات</span></span>
           <span class="pill open">فتح</span>
         </button>
+
       </div>
     </section>
 
@@ -1272,7 +1273,7 @@ body::before{
 
         <button class="tile" data-act="branch" data-key="الخامس" data-k="3" type="button">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-          <span class="txt"><span class="nm">فرع الخامس - الحي الثاني</span><span class="ds">التجمع الخامس · الحي الثاني</span></span>
+          <span class="txt"><span class="nm">فرع الخامس - الحي الثاني</span><span class="ds">الحي الثاني، المنطقة الخامسة، عند المحلاوي واللوتس مول سنترو</span></span>
           <span class="pill">Location</span>
           <span class="kbd">3</span>
           <span class="check">✓ تم النسخ</span>
@@ -1442,11 +1443,11 @@ body::before{
 
     <!-- البخاخ البحري المناسب -->
     <section class="panel p-nasal">
-      <div class="p-head"><h2>البخاخ البحري المناسب</h2><span class="p-hint">الجدول زي ما هو</span></div>
+      <div class="p-head"><h2>اختيار نوع بخاخ مياه البحر المناسب</h2><span class="p-hint">الجدول زي ما هو</span></div>
       <div class="tiles">
         <button class="tile wide" data-act="nasalchart" type="button">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="4.4" width="17.2" height="15.2" rx="2.4"/><path d="M3.4 9.4h17.2M3.4 14.6h17.2M9.6 4.4v15.2"/></svg></span>
-          <span class="txt"><span class="nm">البخاخ البحري المناسب</span><span class="ds">افتح جدول الأنواع والأعمار</span></span>
+          <span class="txt"><span class="nm">اختيار نوع بخاخ مياه البحر المناسب</span><span class="ds">افتح جدول الأنواع والأعمار</span></span>
           <span class="pill open">فتح</span>
         </button>
       </div>
@@ -1510,16 +1511,7 @@ body::before{
     <section class="panel p-rabies">
       <div class="p-head"><h2>مراكز تطعيم السعار</h2><span class="p-hint">القاهرة والجيزة</span></div>
 
-      <div class="rab-intro">
-        <p>لو حد اتعقر أو اتخدش: اغسل الجرح بالماء والصابون <b>١٥ دقيقة</b>، وبعدين روح أقرب مركز فورًا. الكشف واللقاح <b>مجانًا</b> في المراكز الحكومية.</p>
-      </div>
-
       <div class="tiles">
-        <button class="tile wide" data-act="rabphoto" type="button">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="4.4" width="17.2" height="15.2" rx="2.4"/><path d="M3.4 9.4h17.2M3.4 14.6h17.2M9.6 4.4v15.2"/></svg></span>
-          <span class="txt"><span class="nm">جدول مراكز التطعيم (الصورة الأصلية)</span><span class="ds">افتح الصورة واقراها زي ما هي</span></span>
-          <span class="pill open">فتح</span>
-        </button>
         <button class="tile wide" data-act="hot105" type="button">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.8 3.6h3l1.5 4-2 1.4a12 12 0 0 0 5.7 5.7l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.4 16.4 0 0 1 4.8 5.8a2 2 0 0 1 2-2.2Z"/></svg></span>
           <span class="txt"><span class="nm">الخط الساخن 105</span><span class="ds">وزارة الصحة: يقولك أقرب مركز تطعيم سعار</span></span>
@@ -1531,8 +1523,7 @@ body::before{
           <span class="txt"><span class="nm">الإسعاف 123</span><span class="ds">لو الحالة محتاجة إسعاف فورًا</span></span>
           <span class="pill">نسخ</span>
           <span class="check">✓ تم النسخ</span>
-        </button>
-      </div>
+        </button>      </div>
 
       <div class="rab-sec">
         <div class="rab-h"><h3>القاهرة</h3><button class="rab-all" data-act="rabcai" type="button"><span class="txt">انسخ كل مراكز القاهرة</span></button></div>
@@ -1846,6 +1837,18 @@ body::before{
         </div>
       </div>
 
+      <div class="tiles">
+        <button class="tile wide" data-act="rabphoto" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="4.4" width="17.2" height="15.2" rx="2.4"/><path d="M3.4 9.4h17.2M3.4 14.6h17.2M9.6 4.4v15.2"/></svg></span>
+          <span class="txt"><span class="nm">جدول مراكز التطعيم (الصورة الأصلية)</span><span class="ds">افتح الصورة واقراها زي ما هي</span></span>
+          <span class="pill open">فتح</span>
+        </button>
+      </div>
+
+      <div class="rab-intro">
+        <p>لو حد اتعقر أو اتخدش: اغسل الجرح بالماء والصابون <b>١٥ دقيقة</b>، وبعدين روح أقرب مركز فورًا. الكشف واللقاح <b>مجانًا</b> في المراكز الحكومية.</p>
+      </div>
+
       <div class="rab-note">
         المصدر: جداول وزارة الصحة والسكان لمراكز الوقاية ما بعد التعرض للعقر أو الخدش، وإعلان محافظة الجيزة (يناير ٢٠٢٦) بـ٣٢ موقعًا. القوائم الرسمية مش بتنشر تليفونات للمراكز، فلو محتاج رقم أو عنوان يتأكد اتصل <b>105</b>. في أي محافظة تانية: <b>105</b> يدلك على أقرب مركز.
       </div>
@@ -1938,6 +1941,7 @@ const COPY_DATA = {
 {
 "key": "الخامس",
 "label": "📍 التجمع الخامس - الحي الثاني:",
+"addr": "الحي الثاني، المنطقة الخامسة، عند المحلاوي واللوتس مول سنترو",
 "url": "https://maps.app.goo.gl/XdhHTXcG9MDCcxBu6?g_st=com.google.maps.preview.copy"
 },
 {
@@ -3055,8 +3059,8 @@ document.addEventListener('keydown', function (e) {
   var MV_MOUNJARO = { g: 'MOUNJARO_IMG', f: 'mounjaro-chart.js', t: 'حساب جرعة المونجارو', d: 'حساب-جرعة-المونجارو.jpg' };
   var MV_SAXENDA = { g: 'SAXENDA_IMG', f: 'saxenda-chart.js', t: 'حساب جرعة الساكسيندا', d: 'حساب-جرعة-الساكسيندا.jpg' };
   var MV_WEGOVY = { g: 'WEGOVY_IMG', f: 'wegovy-chart.js', t: 'حساب جرعة الويجوفي', d: 'حساب-جرعة-الويجوفي.jpg' };
-  var MV_NASAL = { g: 'NASAL_IMG', f: 'nasal-chart.js', t: 'البخاخ البحري المناسب', d: 'جدول-البخاخ-البحري.jpg' };
-  var MV_NICORETTE = { g: 'NICORETTE_IMG', f: 'nicorette-chart.js', t: 'نيكوريت إنفيزيباتش', d: 'نيكوريت-إنفيزيباتش.jpg' };
+  var MV_NASAL = { g: 'NASAL_IMG', f: 'nasal-chart.js', t: 'اختيار نوع بخاخ مياه البحر المناسب', d: 'اختيار-بخاخ-مياه-البحر.jpg' };
+  var MV_NICORETTE = { g: 'NICORETTE_IMG', f: 'nicorette-chart.js', t: 'جرعات Nicorette', d: 'جرعات-Nicorette.jpg' };
   var MV_CAST = { g: 'CAST_IMG', f: 'cast-chart.js', t: 'مقاس صندل الجبس', d: 'مقاس-صندل-الجبس.jpg' };
   var MV_RAB = { g: 'RABIES_IMG', f: 'rabies-photo.js', t: 'جدول مراكز التطعيم ضد السعار', d: 'مراكز-تطعيم-السعار.jpg' };
   var mvTitle = mv.querySelector('.mv-t');
