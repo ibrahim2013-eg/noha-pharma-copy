@@ -1157,6 +1157,11 @@ body::before{
   .z-in,.z-btn{border-radius:14px}
   .z-res{border-radius:14px}
 }
+
+/* ===== مراكز السعار جوه نسخ سريع ===== */
+.blk-rabies .p-head h2::before{background:#a33228;box-shadow:0 0 0 3.5px rgba(163,50,40,.15)}
+.blk-rabies .tiles{margin-top:10px}
+.blk-rabies{margin-top:22px;padding-top:18px;border-top:1px dashed rgba(126,104,66,.3)}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 </head>
@@ -1196,9 +1201,6 @@ body::before{
   <button class="tab on" data-view="copy" type="button">نسخ سريع لإرسالها للعملاء</button>
   <button class="tab" data-view="zone" type="button">فاحص التوصيل</button>
   <button class="tab" data-view="drivers" type="button">أرقام الدليفري وأرقام الفروع</button>
-  <button class="tab" data-view="rabies" type="button">مراكز تطعيم السعار</button>
-  <button class="tab" data-view="halabat" type="button">تعليمات الصرف من موقع هلبات</button>
-  <button class="tab" data-view="rh" type="button">تعليمات صرف حقنة RH</button>
   <button class="tab" data-view="progs" type="button">برامج مهمة للكول سنتر</button>
 </nav>
 
@@ -1344,222 +1346,8 @@ body::before{
           <span class="pill open">فتح</span>
         </button>
       </div>
-    </section>
 
-    <!-- مواقع الفروع -->
-    <section class="panel p-loc">
-      <div class="p-head"><h2>مواقع الفروع</h2><span class="p-hint">اضغط لنسخ رابط الموقع</span></div>
-      <div class="tiles">
-        <button class="tile t-admin" data-act="branch" data-key="الإدارة" type="button">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-          <span class="txt"><span class="nm">الإدارة</span><span class="ds2">شارع شريف سامي المتفرع من حسن المأمون، عمارة ٨، دور ٣</span></span>
-          <span class="pill">Location</span>
-          <span class="check">✓ تم النسخ</span>
-        </button>
-
-        <button class="tile primary" data-act="all" data-k="1" type="button">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6 21 7l-9 4.4L3 7l9-4.4Z"/><path d="M3 12l9 4.4L21 12"/><path d="M3 17l9 4.4L21 17"/></svg></span>
-          <span class="txt"><span class="nm">كل الفروع مرة واحدة</span><span class="ds">رسالة واحدة فيها الخمس مواقع</span></span>
-          <span class="pill">Location</span>
-          <span class="kbd">1</span>
-          <span class="check">✓ تم النسخ</span>
-        </button>
-
-        <button class="tile" data-act="branch" data-key="البنفسج" data-k="2" type="button">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-          <span class="txt"><span class="nm">فرع البنفسج</span><span class="ds">التجمع الأول</span></span>
-          <span class="pill">Location</span>
-          <span class="kbd">2</span>
-          <span class="check">✓ تم النسخ</span>
-        </button>
-
-        <button class="tile" data-act="branch" data-key="الخامس" data-k="3" type="button">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-          <span class="txt"><span class="nm">فرع الخامس - الحي الثاني</span><span class="ds2">الحي الثاني، المنطقة الخامسة، عند المحلاوي واللوتس مول سنترو</span></span>
-          <span class="pill">Location</span>
-          <span class="kbd">3</span>
-          <span class="check">✓ تم النسخ</span>
-        </button>
-
-        <button class="tile" data-act="branch" data-key="المحكمة" data-k="4" type="button">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-          <span class="txt"><span class="nm">فرع وايتس (فرع المحكمة)</span><span class="ds">التجمع الخامس · المحكمة</span></span>
-          <span class="pill">Location</span>
-          <span class="kbd">4</span>
-          <span class="check">✓ تم النسخ</span>
-        </button>
-
-        <button class="tile" data-act="branch" data-key="اللوتس" data-k="5" type="button">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-          <span class="txt"><span class="nm">فرع اللوتس</span><span class="ds">اللوتس الجنوبية</span></span>
-          <span class="pill">Location</span>
-          <span class="kbd">5</span>
-          <span class="check">✓ تم النسخ</span>
-        </button>
-
-        <button class="tile" data-act="branch" data-key="الجزيرة" data-k="6" type="button">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-          <span class="txt"><span class="nm">فرع الجزيرة</span><span class="ds">شارع الجزيرة</span></span>
-          <span class="pill">Location</span>
-          <span class="kbd">6</span>
-          <span class="check">✓ تم النسخ</span>
-        </button>
-
-        <button class="tile wait" data-act="branch-wait" type="button">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-          <span class="txt"><span class="nm">فرع التجمع الثالث</span><span class="ds">التجمع الثالث</span></span>
-          <span class="pill wait">لسه من غير لينك</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- أرقام الفروع -->
-    <section class="panel p-phones">
-      <div class="p-head"><h2>أرقام الفروع</h2><span class="p-hint">اضغط على الرقم لنسخه</span></div>
-      <div class="ph-list">
-        <div class="ph">
-          <span class="ph-name">فرع التجمع الأول</span>
-          <span class="nums">
-            <span class="ng"><button class="num land" data-num="23080825" type="button"><bdi>23080825</bdi></button><a class="nb2 call" href="tel:023080825" aria-label="اتصل بـ 23080825"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.6 9 8.2 7.2 10a12.6 12.6 0 0 0 6.8 6.8l1.8-1.8 4.6 2.4v3.1c0 .9-.8 1.6-1.7 1.5C9.6 21 3 14.4 2 5.3c-.1-.9.6-1.7 1.5-1.7z"/></svg></a></span>
-            <span class="ng"><button class="num" data-num="01153511058" type="button"><bdi>01153511058</bdi></button><a class="nb2 call" href="tel:01153511058" aria-label="اتصل بـ 01153511058"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.6 9 8.2 7.2 10a12.6 12.6 0 0 0 6.8 6.8l1.8-1.8 4.6 2.4v3.1c0 .9-.8 1.6-1.7 1.5C9.6 21 3 14.4 2 5.3c-.1-.9.6-1.7 1.5-1.7z"/></svg></a><a class="nb2 wa" href="https://wa.me/201153511058" target="_blank" rel="noopener" aria-label="واتساب 01153511058"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.09-1.33a9.86 9.86 0 0 0 4.95 1.33h.01c5.45 0 9.89-4.44 9.89-9.9 0-2.64-1.03-5.13-2.9-7A9.82 9.82 0 0 0 12.04 2.2Zm0 18.06h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.02.79.8-2.95-.19-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.53 3.69-8.22 8.23-8.22 2.2 0 4.26.86 5.81 2.42a8.16 8.16 0 0 1 2.41 5.81c0 4.54-3.69 8.15-8.29 8.15Zm4.51-6.1c-.25-.13-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.09-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.09s.9 2.43 1.02 2.6c.13.17 1.76 2.69 4.27 3.77.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.46-.6 1.67-1.17.21-.58.21-1.07.14-1.17-.06-.11-.23-.17-.48-.3Z"/></svg></a></span>
-            <span class="ng"><button class="num" data-num="01123431446" type="button"><bdi>01123431446</bdi></button><a class="nb2 call" href="tel:01123431446" aria-label="اتصل بـ 01123431446"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.6 9 8.2 7.2 10a12.6 12.6 0 0 0 6.8 6.8l1.8-1.8 4.6 2.4v3.1c0 .9-.8 1.6-1.7 1.5C9.6 21 3 14.4 2 5.3c-.1-.9.6-1.7 1.5-1.7z"/></svg></a><a class="nb2 wa" href="https://wa.me/201123431446" target="_blank" rel="noopener" aria-label="واتساب 01123431446"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.09-1.33a9.86 9.86 0 0 0 4.95 1.33h.01c5.45 0 9.89-4.44 9.89-9.9 0-2.64-1.03-5.13-2.9-7A9.82 9.82 0 0 0 12.04 2.2Zm0 18.06h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.02.79.8-2.95-.19-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.53 3.69-8.22 8.23-8.22 2.2 0 4.26.86 5.81 2.42a8.16 8.16 0 0 1 2.41 5.81c0 4.54-3.69 8.15-8.29 8.15Zm4.51-6.1c-.25-.13-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.09-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.09s.9 2.43 1.02 2.6c.13.17 1.76 2.69 4.27 3.77.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.46-.6 1.67-1.17.21-.58.21-1.07.14-1.17-.06-.11-.23-.17-.48-.3Z"/></svg></a></span>
-          </span>
-        </div>
-        <div class="ph">
-          <span class="ph-name">فرع التجمع الخامس</span>
-          <span class="nums">
-            <span class="ng"><button class="num land" data-num="25648235" type="button"><bdi>25648235</bdi></button><a class="nb2 call" href="tel:025648235" aria-label="اتصل بـ 25648235"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.6 9 8.2 7.2 10a12.6 12.6 0 0 0 6.8 6.8l1.8-1.8 4.6 2.4v3.1c0 .9-.8 1.6-1.7 1.5C9.6 21 3 14.4 2 5.3c-.1-.9.6-1.7 1.5-1.7z"/></svg></a></span>
-            <span class="ng"><button class="num" data-num="01288939739" type="button"><bdi>01288939739</bdi></button><a class="nb2 call" href="tel:01288939739" aria-label="اتصل بـ 01288939739"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.6 9 8.2 7.2 10a12.6 12.6 0 0 0 6.8 6.8l1.8-1.8 4.6 2.4v3.1c0 .9-.8 1.6-1.7 1.5C9.6 21 3 14.4 2 5.3c-.1-.9.6-1.7 1.5-1.7z"/></svg></a><a class="nb2 wa" href="https://wa.me/201288939739" target="_blank" rel="noopener" aria-label="واتساب 01288939739"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.09-1.33a9.86 9.86 0 0 0 4.95 1.33h.01c5.45 0 9.89-4.44 9.89-9.9 0-2.64-1.03-5.13-2.9-7A9.82 9.82 0 0 0 12.04 2.2Zm0 18.06h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.02.79.8-2.95-.19-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.53 3.69-8.22 8.23-8.22 2.2 0 4.26.86 5.81 2.42a8.16 8.16 0 0 1 2.41 5.81c0 4.54-3.69 8.15-8.29 8.15Zm4.51-6.1c-.25-.13-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.09-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.09s.9 2.43 1.02 2.6c.13.17 1.76 2.69 4.27 3.77.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.46-.6 1.67-1.17.21-.58.21-1.07.14-1.17-.06-.11-.23-.17-.48-.3Z"/></svg></a></span>
-          </span>
-        </div>
-        <div class="ph">
-          <span class="ph-name">فرع اللوتس</span>
-          <span class="nums">
-            <span class="ng"><button class="num" data-num="01119022376" type="button"><bdi>01119022376</bdi></button><a class="nb2 call" href="tel:01119022376" aria-label="اتصل بـ 01119022376"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.6 9 8.2 7.2 10a12.6 12.6 0 0 0 6.8 6.8l1.8-1.8 4.6 2.4v3.1c0 .9-.8 1.6-1.7 1.5C9.6 21 3 14.4 2 5.3c-.1-.9.6-1.7 1.5-1.7z"/></svg></a><a class="nb2 wa" href="https://wa.me/201119022376" target="_blank" rel="noopener" aria-label="واتساب 01119022376"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.09-1.33a9.86 9.86 0 0 0 4.95 1.33h.01c5.45 0 9.89-4.44 9.89-9.9 0-2.64-1.03-5.13-2.9-7A9.82 9.82 0 0 0 12.04 2.2Zm0 18.06h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.02.79.8-2.95-.19-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.53 3.69-8.22 8.23-8.22 2.2 0 4.26.86 5.81 2.42a8.16 8.16 0 0 1 2.41 5.81c0 4.54-3.69 8.15-8.29 8.15Zm4.51-6.1c-.25-.13-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.09-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.09s.9 2.43 1.02 2.6c.13.17 1.76 2.69 4.27 3.77.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.46-.6 1.67-1.17.21-.58.21-1.07.14-1.17-.06-.11-.23-.17-.48-.3Z"/></svg></a></span>
-          </span>
-        </div>
-        <div class="ph">
-          <span class="ph-name">فرع وايتس</span>
-          <span class="nums">
-            <span class="ng"><button class="num" data-num="01009324203" type="button"><bdi>01009324203</bdi></button><a class="nb2 call" href="tel:01009324203" aria-label="اتصل بـ 01009324203"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.6 9 8.2 7.2 10a12.6 12.6 0 0 0 6.8 6.8l1.8-1.8 4.6 2.4v3.1c0 .9-.8 1.6-1.7 1.5C9.6 21 3 14.4 2 5.3c-.1-.9.6-1.7 1.5-1.7z"/></svg></a><a class="nb2 wa" href="https://wa.me/201009324203" target="_blank" rel="noopener" aria-label="واتساب 01009324203"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.09-1.33a9.86 9.86 0 0 0 4.95 1.33h.01c5.45 0 9.89-4.44 9.89-9.9 0-2.64-1.03-5.13-2.9-7A9.82 9.82 0 0 0 12.04 2.2Zm0 18.06h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.02.79.8-2.95-.19-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.53 3.69-8.22 8.23-8.22 2.2 0 4.26.86 5.81 2.42a8.16 8.16 0 0 1 2.41 5.81c0 4.54-3.69 8.15-8.29 8.15Zm4.51-6.1c-.25-.13-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.09-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.09s.9 2.43 1.02 2.6c.13.17 1.76 2.69 4.27 3.77.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.46-.6 1.67-1.17.21-.58.21-1.07.14-1.17-.06-.11-.23-.17-.48-.3Z"/></svg></a></span>
-          </span>
-        </div>
-        <div class="ph">
-          <span class="ph-name">فرع الجزيرة</span>
-          <span class="nums">
-            <span class="ng"><button class="num" data-num="01098795167" type="button"><bdi>01098795167</bdi></button><a class="nb2 call" href="tel:01098795167" aria-label="اتصل بـ 01098795167"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.6 9 8.2 7.2 10a12.6 12.6 0 0 0 6.8 6.8l1.8-1.8 4.6 2.4v3.1c0 .9-.8 1.6-1.7 1.5C9.6 21 3 14.4 2 5.3c-.1-.9.6-1.7 1.5-1.7z"/></svg></a><a class="nb2 wa" href="https://wa.me/201098795167" target="_blank" rel="noopener" aria-label="واتساب 01098795167"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.09-1.33a9.86 9.86 0 0 0 4.95 1.33h.01c5.45 0 9.89-4.44 9.89-9.9 0-2.64-1.03-5.13-2.9-7A9.82 9.82 0 0 0 12.04 2.2Zm0 18.06h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.02.79.8-2.95-.19-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.53 3.69-8.22 8.23-8.22 2.2 0 4.26.86 5.81 2.42a8.16 8.16 0 0 1 2.41 5.81c0 4.54-3.69 8.15-8.29 8.15Zm4.51-6.1c-.25-.13-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.09-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.09s.9 2.43 1.02 2.6c.13.17 1.76 2.69 4.27 3.77.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.46-.6 1.67-1.17.21-.58.21-1.07.14-1.17-.06-.11-.23-.17-.48-.3Z"/></svg></a></span>
-          </span>
-        </div>
-        <div class="ph">
-          <span class="ph-name">فرع التجمع الثالث</span>
-          <span class="nums">
-            <span class="ph-wait">لسه من غير رقم</span>
-          </span>
-        </div>
-      </div>
-    </section>
-
-    <!-- أرقام الدليفري -->
-    <section class="panel p-drivers">
-      <div class="p-head"><h2>ارقام الدليفري</h2><span class="p-hint">اضغط على الرقم للاتصال</span></div>
-      <div class="d-search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.6" cy="10.6" r="6.4"/><path d="m15.4 15.4 4.2 4.2"/></svg>
-        <input id="dSearch" type="search" inputmode="search" autocomplete="off" placeholder="دوّر بالاسم أو الرقم">
-      </div>
-      <div class="d-addwrap">
-        <button class="d-addbtn" id="dAddBtn" type="button"><span aria-hidden="true">+</span> ضيف رقم جديد</button>
-        <div class="d-add" id="dAdd" hidden>
-          <input id="dName" type="text" placeholder="الاسم" autocomplete="off">
-          <input id="dNum" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="off" dir="ltr">
-          <div class="d-addrow">
-            <button id="dSave" type="button">حفظ</button>
-            <button id="dCancel" type="button">إلغاء</button>
-          </div>
-          <div class="d-err" id="dErr" hidden></div>
-        </div>
-      </div>
-      <div class="d-list" id="dList"></div>
-    </section>
-
-    <!-- فاحص مناطق التوصيل -->
-    <section class="panel p-zone" id="zonePanel">
-      <div class="p-head"><h2>فاحص منطقة التوصيل</h2><span class="p-hint">الصق رابط الموقع أو الإحداثيات</span></div>
-      <div class="zone-body">
-        <div class="zone-side">
-          <div class="z-row">
-            <input id="zIn" class="z-in" type="text" dir="ltr" autocomplete="off" spellcheck="false"
-                   placeholder="30.0300, 31.4700" aria-label="رابط الموقع أو الإحداثيات">
-            <button class="z-btn" id="zPaste" type="button">لصق</button>
-            <button class="z-btn ghost" id="zClear" type="button" aria-label="مسح">✕</button>
-          </div>
-          <div class="z-res" id="zRes" role="status" aria-live="polite">
-            <div class="top">جاهز للفحص</div>
-            <div class="sub">اللينك الطويل والقصير الاتنين شغالين.</div>
-          </div>
-        </div>
-        <div class="zone-mapwrap">
-          <div class="z-map">
-            <svg id="zMap" role="img" aria-label="خريطة حدود مناطق الفروع" preserveAspectRatio="xMidYMid meet"></svg>
-          </div>
-          <div class="z-legend" id="zLegend"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- تعليمات الصرف من موقع هلبات -->
-    <section class="panel p-halabat">
-      <div class="p-head"><h2>تعليمات الصرف من موقع هلبات</h2><span class="p-hint">اضغط على التعليمة لنسخها</span></div>
-      <div class="hb-list" id="hbList">
-        <button class="tile hb-item" data-hb type="button">
-          <span class="hb-num" aria-hidden="true">١</span>
-          <span class="txt"><span class="nm">روشتة لم يمر عليها 90 يوم من دكتور قلب</span></span>
-          <span class="hb-cp" aria-hidden="true">نسخ</span>
-          <span class="check">✓ تم النسخ</span>
-        </button>
-        <button class="tile hb-item" data-hb type="button">
-          <span class="hb-num" aria-hidden="true">٢</span>
-          <span class="txt"><span class="nm">التواصل مع موقع هلبات عالخط الساخن 15153 لاستلام كود مكون من 14 رقم</span></span>
-          <span class="hb-cp" aria-hidden="true">نسخ</span>
-          <span class="check">✓ تم النسخ</span>
-        </button>
-        <button class="tile hb-item" data-hb type="button">
-          <span class="hb-num" aria-hidden="true">٣</span>
-          <span class="txt"><span class="nm">نفس الرقم اللي هيتم التواصل من خلاله مع موقع هلبات يتم تبليغنا بيه</span></span>
-          <span class="hb-cp" aria-hidden="true">نسخ</span>
-          <span class="check">✓ تم النسخ</span>
-        </button>
-        <button class="tile hb-item" data-hb type="button">
-          <span class="hb-num" aria-hidden="true">٤</span>
-          <span class="txt"><span class="nm">مع صورة البطاقة</span></span>
-          <span class="hb-cp" aria-hidden="true">نسخ</span>
-          <span class="check">✓ تم النسخ</span>
-        </button>
-      </div>
-      <button class="tile primary hb-all" id="hbAll" type="button">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8.4" y="8.4" width="12.4" height="12.4" rx="2.6"/><path d="M15.6 5.2A2.6 2.6 0 0 0 13 3.2H5.8A2.6 2.6 0 0 0 3.2 5.8V13a2.6 2.6 0 0 0 2 2.5"/></svg></span>
-        <span class="txt"><span class="nm">انسخ التعليمات الأربعة مرة واحدة</span><span class="ds">تجي مع بعضها جاهزة للصق</span></span>
-        <span class="check">✓ تم النسخ</span>
-      </button>
-    </section>
-
-
-
-    <!-- تعليمات صرف حقنة RH -->
-    <section class="panel p-rh">
-      <div class="p-head"><h2>تعليمات صرف حقنة RH</h2><span class="p-hint">الصورة الأصلية زي ما هي</span></div>
-
-      <div class="tiles">
-        <button class="tile wide" data-act="rhchart" type="button">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="4.4" width="17.2" height="15.2" rx="2.4"/><path d="M3.4 9.4h17.2M3.4 14h17.2"/><circle cx="7.2" cy="6.9" r=".9"/></svg></span>
-          <span class="txt"><span class="nm">تعليمات صرف حقنة RH (الصورة الأصلية)</span><span class="ds">افتح الصورة واقراها زي ما هي</span></span>
-          <span class="pill open">فتح</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- برامج مهمة للكول سنتر (أضف برنامج جديد = انسخ كارت .pg تاني جوه #pgList) -->
-    <!-- مراكز تطعيم السعار -->
-    <section class="panel p-rabies">
+      <div class="blk-rabies">
       <div class="p-head"><h2>مراكز تطعيم السعار</h2><span class="p-hint">القاهرة والجيزة</span></div>
 
       <div class="tiles">
@@ -1903,8 +1691,175 @@ body::before{
       <div class="rab-note">
         المصدر: جداول وزارة الصحة والسكان لمراكز الوقاية ما بعد التعرض للعقر أو الخدش، وإعلان محافظة الجيزة (يناير ٢٠٢٦) بـ٣٢ موقعًا. القوائم الرسمية مش بتنشر تليفونات للمراكز، فلو محتاج رقم أو عنوان يتأكد اتصل <b>105</b>. في أي محافظة تانية: <b>105</b> يدلك على أقرب مركز.
       </div>
+      </div>
     </section>
 
+    <!-- مواقع الفروع -->
+    <section class="panel p-loc">
+      <div class="p-head"><h2>مواقع الفروع</h2><span class="p-hint">اضغط لنسخ رابط الموقع</span></div>
+      <div class="tiles">
+        <button class="tile t-admin" data-act="branch" data-key="الإدارة" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+          <span class="txt"><span class="nm">الإدارة</span><span class="ds2">شارع شريف سامي المتفرع من حسن المأمون، عمارة ٨، دور ٣</span></span>
+          <span class="pill">Location</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+
+        <button class="tile primary" data-act="all" data-k="1" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6 21 7l-9 4.4L3 7l9-4.4Z"/><path d="M3 12l9 4.4L21 12"/><path d="M3 17l9 4.4L21 17"/></svg></span>
+          <span class="txt"><span class="nm">كل الفروع مرة واحدة</span><span class="ds">رسالة واحدة فيها الخمس مواقع</span></span>
+          <span class="pill">Location</span>
+          <span class="kbd">1</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+
+        <button class="tile" data-act="branch" data-key="البنفسج" data-k="2" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+          <span class="txt"><span class="nm">فرع البنفسج</span><span class="ds">التجمع الأول</span></span>
+          <span class="pill">Location</span>
+          <span class="kbd">2</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+
+        <button class="tile" data-act="branch" data-key="الخامس" data-k="3" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+          <span class="txt"><span class="nm">فرع الخامس - الحي الثاني</span><span class="ds2">الحي الثاني، المنطقة الخامسة، عند المحلاوي واللوتس مول سنترو</span></span>
+          <span class="pill">Location</span>
+          <span class="kbd">3</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+
+        <button class="tile" data-act="branch" data-key="المحكمة" data-k="4" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+          <span class="txt"><span class="nm">فرع وايتس (فرع المحكمة)</span><span class="ds">التجمع الخامس · المحكمة</span></span>
+          <span class="pill">Location</span>
+          <span class="kbd">4</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+
+        <button class="tile" data-act="branch" data-key="اللوتس" data-k="5" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+          <span class="txt"><span class="nm">فرع اللوتس</span><span class="ds">اللوتس الجنوبية</span></span>
+          <span class="pill">Location</span>
+          <span class="kbd">5</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+
+        <button class="tile" data-act="branch" data-key="الجزيرة" data-k="6" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+          <span class="txt"><span class="nm">فرع الجزيرة</span><span class="ds">شارع الجزيرة</span></span>
+          <span class="pill">Location</span>
+          <span class="kbd">6</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+
+        <button class="tile wait" data-act="branch-wait" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+          <span class="txt"><span class="nm">فرع التجمع الثالث</span><span class="ds">التجمع الثالث</span></span>
+          <span class="pill wait">لسه من غير لينك</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- أرقام الفروع -->
+    <section class="panel p-phones">
+      <div class="p-head"><h2>أرقام الفروع</h2><span class="p-hint">اضغط على الرقم لنسخه</span></div>
+      <div class="ph-list">
+        <div class="ph">
+          <span class="ph-name">فرع التجمع الأول</span>
+          <span class="nums">
+            <span class="ng"><button class="num land" data-num="23080825" type="button"><bdi>23080825</bdi></button><a class="nb2 call" href="tel:023080825" aria-label="اتصل بـ 23080825"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.6 9 8.2 7.2 10a12.6 12.6 0 0 0 6.8 6.8l1.8-1.8 4.6 2.4v3.1c0 .9-.8 1.6-1.7 1.5C9.6 21 3 14.4 2 5.3c-.1-.9.6-1.7 1.5-1.7z"/></svg></a></span>
+            <span class="ng"><button class="num" data-num="01153511058" type="button"><bdi>01153511058</bdi></button><a class="nb2 call" href="tel:01153511058" aria-label="اتصل بـ 01153511058"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.6 9 8.2 7.2 10a12.6 12.6 0 0 0 6.8 6.8l1.8-1.8 4.6 2.4v3.1c0 .9-.8 1.6-1.7 1.5C9.6 21 3 14.4 2 5.3c-.1-.9.6-1.7 1.5-1.7z"/></svg></a><a class="nb2 wa" href="https://wa.me/201153511058" target="_blank" rel="noopener" aria-label="واتساب 01153511058"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.09-1.33a9.86 9.86 0 0 0 4.95 1.33h.01c5.45 0 9.89-4.44 9.89-9.9 0-2.64-1.03-5.13-2.9-7A9.82 9.82 0 0 0 12.04 2.2Zm0 18.06h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.02.79.8-2.95-.19-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.53 3.69-8.22 8.23-8.22 2.2 0 4.26.86 5.81 2.42a8.16 8.16 0 0 1 2.41 5.81c0 4.54-3.69 8.15-8.29 8.15Zm4.51-6.1c-.25-.13-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.09-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.09s.9 2.43 1.02 2.6c.13.17 1.76 2.69 4.27 3.77.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.46-.6 1.67-1.17.21-.58.21-1.07.14-1.17-.06-.11-.23-.17-.48-.3Z"/></svg></a></span>
+            <span class="ng"><button class="num" data-num="01123431446" type="button"><bdi>01123431446</bdi></button><a class="nb2 call" href="tel:01123431446" aria-label="اتصل بـ 01123431446"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.6 9 8.2 7.2 10a12.6 12.6 0 0 0 6.8 6.8l1.8-1.8 4.6 2.4v3.1c0 .9-.8 1.6-1.7 1.5C9.6 21 3 14.4 2 5.3c-.1-.9.6-1.7 1.5-1.7z"/></svg></a><a class="nb2 wa" href="https://wa.me/201123431446" target="_blank" rel="noopener" aria-label="واتساب 01123431446"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.09-1.33a9.86 9.86 0 0 0 4.95 1.33h.01c5.45 0 9.89-4.44 9.89-9.9 0-2.64-1.03-5.13-2.9-7A9.82 9.82 0 0 0 12.04 2.2Zm0 18.06h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.02.79.8-2.95-.19-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.53 3.69-8.22 8.23-8.22 2.2 0 4.26.86 5.81 2.42a8.16 8.16 0 0 1 2.41 5.81c0 4.54-3.69 8.15-8.29 8.15Zm4.51-6.1c-.25-.13-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.09-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.09s.9 2.43 1.02 2.6c.13.17 1.76 2.69 4.27 3.77.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.46-.6 1.67-1.17.21-.58.21-1.07.14-1.17-.06-.11-.23-.17-.48-.3Z"/></svg></a></span>
+          </span>
+        </div>
+        <div class="ph">
+          <span class="ph-name">فرع التجمع الخامس</span>
+          <span class="nums">
+            <span class="ng"><button class="num land" data-num="25648235" type="button"><bdi>25648235</bdi></button><a class="nb2 call" href="tel:025648235" aria-label="اتصل بـ 25648235"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.6 9 8.2 7.2 10a12.6 12.6 0 0 0 6.8 6.8l1.8-1.8 4.6 2.4v3.1c0 .9-.8 1.6-1.7 1.5C9.6 21 3 14.4 2 5.3c-.1-.9.6-1.7 1.5-1.7z"/></svg></a></span>
+            <span class="ng"><button class="num" data-num="01288939739" type="button"><bdi>01288939739</bdi></button><a class="nb2 call" href="tel:01288939739" aria-label="اتصل بـ 01288939739"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.6 9 8.2 7.2 10a12.6 12.6 0 0 0 6.8 6.8l1.8-1.8 4.6 2.4v3.1c0 .9-.8 1.6-1.7 1.5C9.6 21 3 14.4 2 5.3c-.1-.9.6-1.7 1.5-1.7z"/></svg></a><a class="nb2 wa" href="https://wa.me/201288939739" target="_blank" rel="noopener" aria-label="واتساب 01288939739"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.09-1.33a9.86 9.86 0 0 0 4.95 1.33h.01c5.45 0 9.89-4.44 9.89-9.9 0-2.64-1.03-5.13-2.9-7A9.82 9.82 0 0 0 12.04 2.2Zm0 18.06h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.02.79.8-2.95-.19-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.53 3.69-8.22 8.23-8.22 2.2 0 4.26.86 5.81 2.42a8.16 8.16 0 0 1 2.41 5.81c0 4.54-3.69 8.15-8.29 8.15Zm4.51-6.1c-.25-.13-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.09-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.09s.9 2.43 1.02 2.6c.13.17 1.76 2.69 4.27 3.77.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.46-.6 1.67-1.17.21-.58.21-1.07.14-1.17-.06-.11-.23-.17-.48-.3Z"/></svg></a></span>
+          </span>
+        </div>
+        <div class="ph">
+          <span class="ph-name">فرع اللوتس</span>
+          <span class="nums">
+            <span class="ng"><button class="num" data-num="01119022376" type="button"><bdi>01119022376</bdi></button><a class="nb2 call" href="tel:01119022376" aria-label="اتصل بـ 01119022376"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.6 9 8.2 7.2 10a12.6 12.6 0 0 0 6.8 6.8l1.8-1.8 4.6 2.4v3.1c0 .9-.8 1.6-1.7 1.5C9.6 21 3 14.4 2 5.3c-.1-.9.6-1.7 1.5-1.7z"/></svg></a><a class="nb2 wa" href="https://wa.me/201119022376" target="_blank" rel="noopener" aria-label="واتساب 01119022376"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.09-1.33a9.86 9.86 0 0 0 4.95 1.33h.01c5.45 0 9.89-4.44 9.89-9.9 0-2.64-1.03-5.13-2.9-7A9.82 9.82 0 0 0 12.04 2.2Zm0 18.06h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.02.79.8-2.95-.19-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.53 3.69-8.22 8.23-8.22 2.2 0 4.26.86 5.81 2.42a8.16 8.16 0 0 1 2.41 5.81c0 4.54-3.69 8.15-8.29 8.15Zm4.51-6.1c-.25-.13-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.09-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.09s.9 2.43 1.02 2.6c.13.17 1.76 2.69 4.27 3.77.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.46-.6 1.67-1.17.21-.58.21-1.07.14-1.17-.06-.11-.23-.17-.48-.3Z"/></svg></a></span>
+          </span>
+        </div>
+        <div class="ph">
+          <span class="ph-name">فرع وايتس</span>
+          <span class="nums">
+            <span class="ng"><button class="num" data-num="01009324203" type="button"><bdi>01009324203</bdi></button><a class="nb2 call" href="tel:01009324203" aria-label="اتصل بـ 01009324203"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.6 9 8.2 7.2 10a12.6 12.6 0 0 0 6.8 6.8l1.8-1.8 4.6 2.4v3.1c0 .9-.8 1.6-1.7 1.5C9.6 21 3 14.4 2 5.3c-.1-.9.6-1.7 1.5-1.7z"/></svg></a><a class="nb2 wa" href="https://wa.me/201009324203" target="_blank" rel="noopener" aria-label="واتساب 01009324203"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.09-1.33a9.86 9.86 0 0 0 4.95 1.33h.01c5.45 0 9.89-4.44 9.89-9.9 0-2.64-1.03-5.13-2.9-7A9.82 9.82 0 0 0 12.04 2.2Zm0 18.06h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.02.79.8-2.95-.19-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.53 3.69-8.22 8.23-8.22 2.2 0 4.26.86 5.81 2.42a8.16 8.16 0 0 1 2.41 5.81c0 4.54-3.69 8.15-8.29 8.15Zm4.51-6.1c-.25-.13-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.09-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.09s.9 2.43 1.02 2.6c.13.17 1.76 2.69 4.27 3.77.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.46-.6 1.67-1.17.21-.58.21-1.07.14-1.17-.06-.11-.23-.17-.48-.3Z"/></svg></a></span>
+          </span>
+        </div>
+        <div class="ph">
+          <span class="ph-name">فرع الجزيرة</span>
+          <span class="nums">
+            <span class="ng"><button class="num" data-num="01098795167" type="button"><bdi>01098795167</bdi></button><a class="nb2 call" href="tel:01098795167" aria-label="اتصل بـ 01098795167"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.6 9 8.2 7.2 10a12.6 12.6 0 0 0 6.8 6.8l1.8-1.8 4.6 2.4v3.1c0 .9-.8 1.6-1.7 1.5C9.6 21 3 14.4 2 5.3c-.1-.9.6-1.7 1.5-1.7z"/></svg></a><a class="nb2 wa" href="https://wa.me/201098795167" target="_blank" rel="noopener" aria-label="واتساب 01098795167"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.09-1.33a9.86 9.86 0 0 0 4.95 1.33h.01c5.45 0 9.89-4.44 9.89-9.9 0-2.64-1.03-5.13-2.9-7A9.82 9.82 0 0 0 12.04 2.2Zm0 18.06h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.02.79.8-2.95-.19-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.53 3.69-8.22 8.23-8.22 2.2 0 4.26.86 5.81 2.42a8.16 8.16 0 0 1 2.41 5.81c0 4.54-3.69 8.15-8.29 8.15Zm4.51-6.1c-.25-.13-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.09-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.09s.9 2.43 1.02 2.6c.13.17 1.76 2.69 4.27 3.77.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.46-.6 1.67-1.17.21-.58.21-1.07.14-1.17-.06-.11-.23-.17-.48-.3Z"/></svg></a></span>
+          </span>
+        </div>
+        <div class="ph">
+          <span class="ph-name">فرع التجمع الثالث</span>
+          <span class="nums">
+            <span class="ph-wait">لسه من غير رقم</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- أرقام الدليفري -->
+    <section class="panel p-drivers">
+      <div class="p-head"><h2>ارقام الدليفري</h2><span class="p-hint">اضغط على الرقم للاتصال</span></div>
+      <div class="d-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.6" cy="10.6" r="6.4"/><path d="m15.4 15.4 4.2 4.2"/></svg>
+        <input id="dSearch" type="search" inputmode="search" autocomplete="off" placeholder="دوّر بالاسم أو الرقم">
+      </div>
+      <div class="d-addwrap">
+        <button class="d-addbtn" id="dAddBtn" type="button"><span aria-hidden="true">+</span> ضيف رقم جديد</button>
+        <div class="d-add" id="dAdd" hidden>
+          <input id="dName" type="text" placeholder="الاسم" autocomplete="off">
+          <input id="dNum" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="off" dir="ltr">
+          <div class="d-addrow">
+            <button id="dSave" type="button">حفظ</button>
+            <button id="dCancel" type="button">إلغاء</button>
+          </div>
+          <div class="d-err" id="dErr" hidden></div>
+        </div>
+      </div>
+      <div class="d-list" id="dList"></div>
+    </section>
+
+    <!-- فاحص مناطق التوصيل -->
+    <section class="panel p-zone" id="zonePanel">
+      <div class="p-head"><h2>فاحص منطقة التوصيل</h2><span class="p-hint">الصق رابط الموقع أو الإحداثيات</span></div>
+      <div class="zone-body">
+        <div class="zone-side">
+          <div class="z-row">
+            <input id="zIn" class="z-in" type="text" dir="ltr" autocomplete="off" spellcheck="false"
+                   placeholder="30.0300, 31.4700" aria-label="رابط الموقع أو الإحداثيات">
+            <button class="z-btn" id="zPaste" type="button">لصق</button>
+            <button class="z-btn ghost" id="zClear" type="button" aria-label="مسح">✕</button>
+          </div>
+          <div class="z-res" id="zRes" role="status" aria-live="polite">
+            <div class="top">جاهز للفحص</div>
+            <div class="sub">اللينك الطويل والقصير الاتنين شغالين.</div>
+          </div>
+        </div>
+        <div class="zone-mapwrap">
+          <div class="z-map">
+            <svg id="zMap" role="img" aria-label="خريطة حدود مناطق الفروع" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+          <div class="z-legend" id="zLegend"></div>
+        </div>
+      </div>
+    </section>
+
+    
+
+
+    
+    <!-- برامج مهمة للكول سنتر (أضف برنامج جديد = انسخ كارت .pg تاني جوه #pgList) -->
+    
     <section class="panel p-progs">
       <div class="p-head"><h2>برامج مهمة للكول سنتر</h2><span class="p-hint">برامج مجانية بتسهل الشغل</span></div>
       <div class="pg-list" id="pgList">
@@ -3323,7 +3278,7 @@ document.addEventListener('keydown', function (e) {
   }
   var rabAlls = [['rabcai', '#rabCai [data-rab]'], ['rabgiz', '#rabGiz [data-rab]']];
   for (var q = 0; q < rabAlls.length; q++) {
-    var rbtn = document.querySelector('.p-rabies [data-act="' + rabAlls[q][0] + '"]');
+    var rbtn = document.querySelector('.blk-rabies [data-act="' + rabAlls[q][0] + '"]');
     if (!rbtn) continue;
     var rtb = rbtn.querySelector('.txt');
     if (!rtb) continue;
