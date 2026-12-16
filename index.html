@@ -1423,12 +1423,12 @@ function branchReport(lon, lat) {
             if (d < best) best = d;
         });
         var locs = BRANCH_LOC[b.name] || [];
-        var dLoc = Infinity;
+        var dLoc = Infinity, pLoc = null;
         locs.forEach(function (p2) {
             var dd = kmDist(lat, lon, p2[1], p2[0]);
-            if (dd < dLoc) dLoc = dd;
+            if (dd < dLoc) { dLoc = dd; pLoc = p2; }
         });
-        return { name: b.name, color: b.color, inside: inside, d: best, dLoc: dLoc };
+        return { name: b.name, color: b.color, inside: inside, d: best, dLoc: dLoc, pLoc: pLoc };
     });
 }
 function kmTxt(d) {
@@ -1443,12 +1443,66 @@ function branchRows(lon, lat) {
     });
     return '<div class="b-list">' + rows.map(function (r) {
         var st = r.inside ? 'جوه النطاق ✓' : 'بره';
-        if (isFinite(r.dLoc)) st += ' · ' + (r.dLoc * 1000 < 50 ? 'الفرع هنا' : 'الفرع ' + kmTxt(r.dLoc * 1000));
-        return '<div class="b-row ' + (r.inside ? 'in' : 'out') + '">' +
+        var at = r.pLoc ? ' data-lat="' + r.pLoc[1] + '" data-lon="' + r.pLoc[0] + '"' : '';
+        if (r.dLoc * 1000 < 50) at += ' data-here="1"';
+        return '<div class="b-row ' + (r.inside ? 'in' : 'out') + '"' + at + '>' +
             '<span class="b-nm"><i style="background:' + r.color + '"></i>' + r.name + '</span>' +
-            '<span class="b-st">' + st + '</span>' +
+            '<span class="b-st">' + st + ' · <span class="b-d">…</span></span>' +
             '</div>';
     }).join('') + '</div>';
+}
+var ROAD_CACHE = {};
+function roadKm(aLat, aLon, bLat, bLon) {
+    var key = aLat.toFixed(5) + ',' + aLon.toFixed(5) + '>' + bLat.toFixed(5) + ',' + bLon.toFixed(5);
+    if (ROAD_CACHE[key] !== undefined) return Promise.resolve(ROAD_CACHE[key]);
+    var url = 'https://router.project-osrm.org/route/v1/driving/' +
+        aLon.toFixed(6) + ',' + aLat.toFixed(6) + ';' + bLon.toFixed(6) + ',' + bLat.toFixed(6) +
+        '?overview=false&alternatives=false&steps=false';
+    var ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 9000);
+    var opts = ctrl ? { signal: ctrl.signal } : {};
+    return fetch(url, opts).then(function (res) {
+        if (!res.ok) throw new Error('http ' + res.status);
+        return res.json();
+    }).then(function (j) {
+        clearTimeout(timer);
+        var r0 = j && j.routes && j.routes[0];
+        if (!r0 || !isFinite(r0.distance)) throw new Error('no route');
+        var km = r0.distance / 1000;
+        ROAD_CACHE[key] = km;
+        return km;
+    }).catch(function () { clearTimeout(timer); return null; });
+}
+function fillRoad(lon, lat) {
+    var list = document.querySelector('.b-list');
+    if (!list) return;
+    var els = [].slice.call(list.querySelectorAll('.b-row'));
+    var got = [];
+    var chain = Promise.resolve();
+    els.forEach(function (el) {
+        chain = chain.then(function () {
+            var d = el.querySelector('.b-d');
+            if (!d) return;
+            if (el.getAttribute('data-here') === '1') { d.textContent = 'الفرع هنا'; return; }
+            var bl = parseFloat(el.getAttribute('data-lat')), bo = parseFloat(el.getAttribute('data-lon'));
+            if (!isFinite(bl) || !isFinite(bo)) { d.textContent = 'المسافة مش متاحة'; return; }
+            return roadKm(lat, lon, bl, bo).then(function (km) {
+                if (km === null) { d.textContent = 'المسافة مش متاحة'; return; }
+                d.textContent = 'الفرع ' + kmTxt(km * 1000);
+                got.push({ el: el, km: km });
+            });
+        });
+    });
+    return chain.then(function () {
+        var hdr = document.querySelector('.b-hdr');
+        if (!hdr) return;
+        var best = null;
+        got.forEach(function (x) { if (best === null || x.km < best.km) best = x; });
+        if (!best) { hdr.textContent = 'المسافة مش متاحة'; return; }
+        var nm = best.el.querySelector('.b-nm');
+        var name = nm ? nm.textContent.replace(/^\s+|\s+$/g, '') : '';
+        hdr.innerHTML = 'أقرب فرع هو <b>' + name + '</b> على بعد حوالي ' + kmTxt(best.km * 1000) + '.';
+    });
 }
 
 /* ---------- الكود الجغرافي (Plus Code) ---------- */
@@ -1925,15 +1979,10 @@ function showPoint(p) {
         setRes('warn', 'الموقع في نطاق أكتر من فرع',
             names + '<br>الموقع على منطقة متداخلة — قرر حسب الأقرب أو سياسة الشركة.', co);
     } else {
-        var nb = null;
-        branchReport(p.lon, p.lat).forEach(function (x) {
-            if (isFinite(x.dLoc) && (!nb || x.dLoc < nb.dLoc)) nb = x;
-        });
-        var km = nb ? kmTxt(nb.dLoc * 1000) :
-            (r.nearest.d >= 1000 ? (r.nearest.d / 1000).toFixed(1) + ' كم' : Math.round(r.nearest.d) + ' متر');
         setRes('bad', 'برّه نطاق التوصيل',
-            'أقرب فرع هو <b>' + (nb ? nb.name : r.nearest.branch) + '</b> على بعد حوالي ' + km + '.', co);
+            '<span class="b-hdr">…</span>', co);
     }
+    fillRoad(p.lon, p.lat);
 }
 var zSeq = 0;
 function runZone() {
@@ -2221,4 +2270,4 @@ document.addEventListener('keydown', function (e) {
 })();
 </script>
 </body>
-</html>
+          </html>
