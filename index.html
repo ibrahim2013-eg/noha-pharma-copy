@@ -162,6 +162,8 @@ body::before{
 }
 .pill.open{background:var(--teal-soft);color:#1f5563}
 .pill.wait{background:rgba(126,104,66,.06);color:var(--muted);border:1px dashed rgba(126,104,66,.28)}
+.tile .ds2{font-size:clamp(12.5px,.95vw,14.5px);font-weight:700;color:var(--ink2);line-height:1.55;white-space:normal}
+.tile.t-admin{background:linear-gradient(180deg,#f7fbf8 0%,#eef6f1 100%);border-color:rgba(47,107,87,.3)}
 .kbd{
   position:absolute;top:6px;left:7px;
   font-size:9.5px;font-weight:700;color:var(--muted);
@@ -277,6 +279,36 @@ body::before{
   font:inherit;font-weight:700;font-size:15px;color:#fff;
   background:var(--brand);border:none;border-radius:13px;
   padding:13px;cursor:pointer;
+}
+
+/* ===== شوف اللي هيتنسخ ===== */
+.peek{
+  display:flex;width:fit-content;align-items:center;gap:5px;
+  margin-top:6px;padding:6px 11px;border-radius:999px;
+  border:1px dashed rgba(47,107,87,.5);background:#f2faf5;color:#1b6350;
+  font-size:clamp(11px,.85vw,12.5px);font-weight:800;line-height:1.35;
+  white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.peek svg{width:14px;height:14px;flex:none}
+.peek:active{background:#e6f5ec}
+.pk{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:14px;background:rgba(10,32,26,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.pk[hidden]{display:none}
+.pk-card{width:min(620px,100%);max-height:88vh;display:flex;flex-direction:column;gap:12px;background:#fff;border-radius:20px;padding:16px;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.pk-card h3{margin:0;font-size:clamp(16px,1.15vw,18px);font-weight:800;color:var(--ink)}
+.pk-text{
+  margin:0;flex:1;min-height:110px;max-height:52vh;overflow:auto;
+  white-space:pre-wrap;word-break:break-word;
+  font-family:inherit;font-size:clamp(15px,1.05vw,17.5px);line-height:1.9;font-weight:600;
+  color:var(--ink);background:#f7fbf9;border:1px solid var(--line2);border-radius:14px;padding:12px 14px;
+}
+.pk-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pk-actions button{font:inherit;font-weight:800;font-size:clamp(15px,1.05vw,17px);border:none;border-radius:14px;padding:15px 12px;min-height:56px;cursor:pointer}
+.pk-copy{background:var(--brand);color:#fff}
+.pk-copy:active{background:#175d49}
+.pk-close{background:#eef2ef;color:var(--ink2)}
+@media (max-width:760px){
+  .pk-text{max-height:46vh}
+  .peek{font-size:11.5px;padding:6px 10px}
 }
 
 /* ===== responsive ===== */
@@ -558,17 +590,27 @@ body::before{
 @media (max-width:1120px){
   .app{height:auto;min-height:100vh;min-height:100dvh;overflow:visible}
   .tabs{
-    display:flex;gap:4px;flex:none;
-    background:rgba(255,255,255,.82);border:1px solid var(--line);
-    border-radius:13px;padding:3px;box-shadow:var(--sh-t);
+    display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:none;
+    background:rgba(255,253,247,.9);border:1px solid rgba(126,104,66,.18);
+    border-radius:14px;padding:6px;box-shadow:var(--sh-t);
   }
   .tab{
-    flex:1;font:inherit;font-size:clamp(12px,.9vw,13.5px);font-weight:700;
-    color:var(--ink2);background:transparent;border:none;border-radius:10px;
-    padding:9px 4px;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;
-    transition:background .16s,color .16s;
+    display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;
+    font:inherit;font-size:clamp(12px,.9vw,13.5px);font-weight:700;line-height:1.28;
+    color:var(--ink2);background:#fff;border:1px solid rgba(126,104,66,.3);
+    border-radius:11px;padding:10px 8px;min-height:46px;cursor:pointer;
+    touch-action:manipulation;-webkit-appearance:none;
+    box-shadow:0 1px 1px rgba(96,76,42,.07),inset 0 1px 0 #fff;
+    transition:background .16s,color .16s,border-color .16s,box-shadow .16s,transform .1s;
   }
-  .tab.on{background:var(--brand);color:#fff;box-shadow:0 8px 16px -10px rgba(24,92,74,1)}
+  .tab:active{transform:scale(.985)}
+  .tab.on{
+    background:linear-gradient(150deg,#2f8f72,var(--brand) 62%,#14563f);
+    color:#fff;border-color:#14563f;
+    box-shadow:0 10px 18px -12px rgba(24,92,74,1),inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .tab.on::before{content:"✓";font-size:12px;font-weight:800;line-height:1;opacity:.95}
+  .tab[data-view="copy"]{grid-column:1 / -1}
   .tab:focus-visible{outline:2px solid var(--brand2);outline-offset:2px}
   .grid{
     flex:0 0 auto;min-height:0;overflow:visible;
@@ -600,8 +642,8 @@ body::before{
 /* ===== الموبايل ===== */
 @media (max-width:760px){
   .app{height:auto;min-height:100vh;min-height:100dvh;padding:6px 6px 7px;gap:6px;overflow:visible}
-  .tabs{padding:3px;border-radius:12px;position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-  .tab{font-size:11.5px;padding:7px 2px;border-radius:9px;line-height:1.22}
+  .tabs{padding:5px;border-radius:14px;position:sticky;top:0;z-index:30;background:rgba(255,253,247,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .tab{font-size:11.5px;padding:10px 6px;border-radius:10px;line-height:1.3;min-height:46px}
   .grid{overflow:visible}
   .p-drivers{padding:6px 7px;gap:5px;min-height:0}
   .p-drivers .p-head{padding:0 2px}
@@ -682,8 +724,9 @@ body::before{
 .tabs{background:rgba(255,253,247,.88);border-color:rgba(126,104,66,.16)}
 .tab{color:var(--ink2)}
 .tab.on{
-  background:var(--brand-soft);color:#1d5344;
-  box-shadow:inset 0 0 0 1px rgba(47,107,87,.3);
+  background:linear-gradient(150deg,#2f8f72,var(--brand) 62%,#14563f);color:#fff;
+  border-color:#14563f;
+  box-shadow:0 10px 18px -12px rgba(24,92,74,1),inset 0 1px 0 rgba(255,255,255,.25);
 }
 
 /* البلاطات: أسطح فاتحة بدل البلوكات الملوّنة */
@@ -714,6 +757,7 @@ body::before{
 .pill.open{background:var(--teal-soft);color:#2f5f6b}
 .tile.t-teal .ico{color:var(--teal);background:var(--teal-soft)}
 .tile.t-amber .ico{color:var(--amber);background:var(--amber-soft)}
+.tile.t-sax .ico{color:#2f7fd1;background:#e7f0fa}
 
 /* أرقام الفروع: فواصل رقيقة بدل صناديق */
 .ph{
@@ -976,9 +1020,35 @@ body::before{
   .hb-cp{font-size:11.5px;padding:6px 10px}
   .hb-all{padding:12px}
   .hb-all .nm{font-size:15.5px}
-  .tabs{flex-wrap:wrap}
-  .tab[data-view="halabat"]{flex:1 1 100%}
+  .tabs{padding:5px}
 }
+
+
+/* ===== تاب البخاخ البحري المناسب ===== */
+.p-nasal .p-head h2::before{background:#2f7fd1;box-shadow:0 0 0 3.5px rgba(47,127,209,.14)}
+.ns-wrap{display:flex;flex-direction:column;gap:clamp(8px,.7vw,12px);flex:1;min-height:0}
+.ns-card{background:#fffdf8;border:1px solid rgba(126,104,66,.16);border-radius:var(--r-t);padding:clamp(10px,.85vw,15px);display:flex;flex-direction:column;gap:8px}
+.ns-brand{margin:0;font-size:clamp(16px,1.2vw,19px);font-weight:800;color:var(--ink);letter-spacing:.2px}
+.ns-sub{font-size:clamp(12px,.88vw,13.5px);font-weight:800;color:var(--muted)}
+.ns-rows{display:flex;flex-direction:column;gap:7px}
+.ns-row{background:#fbf8f0;border:1px solid rgba(126,104,66,.13);border-radius:12px;padding:9px 11px;display:flex;flex-direction:column;gap:3px}
+.ns-top{display:flex;align-items:center;gap:8px}
+.ns-p{flex:1;min-width:0;font-size:clamp(14.5px,1.08vw,16.5px);font-weight:700;line-height:1.45;color:var(--ink)}
+.ns-eq{display:block;font-size:clamp(11px,.82vw,12.5px);font-weight:600;color:var(--muted);line-height:1.5}
+.ns-s{font-size:clamp(12px,.88vw,13.5px);font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums}
+.ns-n{font-size:clamp(12px,.88vw,13.5px);font-weight:600;color:var(--teal);line-height:1.55}
+.ns-a{flex:none;font-size:clamp(12.5px,.9vw,14px);font-weight:800;padding:4px 11px;border-radius:999px;color:#fff;white-space:nowrap}
+.ns-a.g{background:#1c9b57}
+.ns-a.o{background:#e08b2c}
+.ns-a.b{background:#2f7fd1}
+.ns-a.r{background:#cf3b34}
+.ns-ar{font-size:clamp(12.5px,.92vw,14px);font-weight:700;line-height:1.7;color:var(--amber);background:var(--amber-soft);border:1px solid rgba(138,97,39,.22);border-radius:11px;padding:8px 11px}
+
+/* ===== تاب تعليمات صرف حقنة RH ===== */
+.p-rh .p-head h2::before{background:#b0503f;box-shadow:0 0 0 3.5px rgba(176,80,63,.14)}
+.p-rh .hb-list{gap:clamp(7px,.62vw,10px)}
+.rh-fee{background:var(--amber-soft)!important;border-color:rgba(138,97,39,.3)!important}
+.rh-fee .nm{color:var(--amber)}
 
 /* ===== تاب برامج مهمة للكول سنتر ===== */
 .p-progs .p-head h2::before{background:var(--teal);box-shadow:0 0 0 3.5px rgba(42,107,123,.16)}
@@ -993,16 +1063,22 @@ body::before{
 .pg-how b{display:inline-block;direction:ltr;unicode-bidi:isolate;background:#fff;border-radius:7px;padding:0 7px;font-weight:800}
 .pg-note{margin:0;padding:11px 13px;border-radius:12px;background:var(--amber-soft);font-size:15.5px;line-height:1.75;font-weight:600;color:var(--amber)}
 @media (min-width:1121px){
+  .p-nasal{grid-column:1 / -1;grid-row:5}
+  .p-rh{grid-column:1 / -1;grid-row:6}
   .p-progs{grid-column:1 / -1;grid-row:4}
   .pg-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));align-items:start}
 }
 @media (max-width:1120px){
+  .p-nasal,.p-rh{display:none}
+  .view-nasal .p-nasal,.view-rh .p-rh{display:block;flex:0 0 auto;min-height:0}
+  .view-nasal .p-loc,.view-nasal .p-tools,.view-nasal .p-phones,.view-nasal .p-drivers,.view-nasal .p-zone,.view-nasal .p-halabat,.view-nasal .p-progs{display:none}
+  .view-rh .p-loc,.view-rh .p-tools,.view-rh .p-phones,.view-rh .p-drivers,.view-rh .p-zone,.view-rh .p-halabat,.view-rh .p-progs{display:none}
   .view-copy .p-progs,.view-zone .p-progs,.view-drivers .p-progs,.view-halabat .p-progs{display:none}
   .view-progs .p-loc,.view-progs .p-tools,.view-progs .p-phones,.view-progs .p-drivers,.view-progs .p-zone,.view-progs .p-halabat{display:none}
   .view-progs .p-progs{flex:0 0 auto;min-height:0}
 }
 @media (max-width:760px){
-  .tab[data-view="progs"]{flex:1 1 100%}
+  .tab{padding:10px 6px}
 }
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
@@ -1044,6 +1120,8 @@ body::before{
   <button class="tab" data-view="zone" type="button">فاحص التوصيل</button>
   <button class="tab" data-view="drivers" type="button">أرقام الدليفري وأرقام الفروع</button>
   <button class="tab" data-view="halabat" type="button">تعليمات الصرف من موقع هلبات</button>
+  <button class="tab" data-view="nasal" type="button">البخاخ البحري المناسب</button>
+  <button class="tab" data-view="rh" type="button">تعليمات صرف حقنة RH</button>
   <button class="tab" data-view="progs" type="button">برامج مهمة للكول سنتر</button>
 </nav>
 
@@ -1060,6 +1138,12 @@ body::before{
           <span class="pill open">فتح</span>
         </button>
 
+        <button class="tile t-sax wide" data-act="saxenda" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 3.4h4.8v3.1l1.9 2.7a3.5 3.5 0 0 1 .6 1.9v8.5a1.8 1.8 0 0 1-1.8 1.8H8.9a1.8 1.8 0 0 1-1.8-1.8v-8.5a3.5 3.5 0 0 1 .6-1.9l1.9-2.7V3.4Z"/><path d="M9.7 12.6h4.6"/></svg></span>
+          <span class="txt"><span class="nm">حساب جرعة الساكسيندا</span><span class="ds">افتح جدول الدرجات</span></span>
+          <span class="pill open">فتح</span>
+        </button>
+
         <button class="tile t-teal wide" data-act="numbers" data-k="7" type="button">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 3.5h2.3l1.5 3.6-1.9 1.4a11.5 11.5 0 0 0 5.2 5.2l1.4-1.9 3.6 1.5v2.3a2.4 2.4 0 0 1-2.6 2.4A15.6 15.6 0 0 1 4 6.1 2.4 2.4 0 0 1 6.4 3.5Z"/></svg></span>
           <span class="txt"><span class="nm">أرقامنا</span>
@@ -1067,6 +1151,13 @@ body::before{
           </span>
           <span class="pill">نسخ</span>
           <span class="kbd">7</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+
+        <button class="tile" data-act="ems" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 3.5h2.3l1.5 3.6-1.9 1.4a11.5 11.5 0 0 0 5.2 5.2l1.4-1.9 3.6 1.5v2.3a2.4 2.4 0 0 1-2.6 2.4A15.6 15.6 0 0 1 4 6.1 2.4 2.4 0 0 1 6.4 3.5Z"/></svg></span>
+          <span class="txt"><span class="nm">صيدلية الإسعاف</span><span class="ds keep">16682</span></span>
+          <span class="pill">نسخ</span>
           <span class="check">✓ تم النسخ</span>
         </button>
 
@@ -1099,6 +1190,13 @@ body::before{
           <span class="pill">نسخ</span>
           <span class="check">✓ تم النسخ</span>
         </button>
+
+        <button class="tile wide" data-act="vacsera" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+          <span class="txt"><span class="nm">عناوين مراكز المصل واللقاح</span><span class="ds">فاكسيرا — القاهرة والجيزة والإسكندرية وكفر الشيخ</span></span>
+          <span class="pill">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
       </div>
     </section>
 
@@ -1106,6 +1204,13 @@ body::before{
     <section class="panel p-loc">
       <div class="p-head"><h2>مواقع الفروع</h2><span class="p-hint">اضغط لنسخ رابط الموقع</span></div>
       <div class="tiles">
+        <button class="tile t-admin" data-act="branch" data-key="الإدارة" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+          <span class="txt"><span class="nm">الإدارة</span><span class="ds2">شارع شريف سامي المتفرع من حسن المأمون، عمارة ٨، دور ٣</span></span>
+          <span class="pill">Location</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+
         <button class="tile primary" data-act="all" data-k="1" type="button">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6 21 7l-9 4.4L3 7l9-4.4Z"/><path d="M3 12l9 4.4L21 12"/><path d="M3 17l9 4.4L21 17"/></svg></span>
           <span class="txt"><span class="nm">كل الفروع مرة واحدة</span><span class="ds">رسالة واحدة فيها الخمس مواقع</span></span>
@@ -1292,6 +1397,212 @@ body::before{
     </section>
 
 
+    <!-- البخاخ البحري المناسب -->
+    <section class="panel p-nasal">
+      <div class="p-head"><h2>البخاخ البحري المناسب</h2><span class="p-hint">السن مكتوب جنب كل نوع</span></div>
+      <div class="ns-wrap">
+        <div class="ns-card">
+          <h3 class="ns-brand">Physiomer</h3>
+          <div class="ns-rows">
+            <div class="ns-row">
+              <div class="ns-top"><span class="ns-p">HYPERTONIC</span><span class="ns-a b"><bdi>2y+</bdi></span></div>
+              <div class="ns-s"><bdi>135ml &amp; 20ml</bdi></div>
+              <div class="ns-n">Safe to use during pregnancy</div>
+            </div>
+            <div class="ns-row">
+              <div class="ns-top"><span class="ns-p">KIDS</span><span class="ns-a o"><bdi>2y+</bdi></span></div>
+              <div class="ns-s"><bdi>115ml</bdi></div>
+            </div>
+            <div class="ns-row">
+              <div class="ns-top"><span class="ns-p">NORMAL JET</span><span class="ns-a o"><bdi>6y+</bdi></span></div>
+              <div class="ns-s"><bdi>135ml</bdi></div>
+            </div>
+            <div class="ns-row">
+              <div class="ns-top"><span class="ns-p">EUCALYPTUS</span><span class="ns-a o"><bdi>6y+</bdi></span></div>
+              <div class="ns-s"><bdi>135ml &amp; 20ml</bdi></div>
+              <div class="ns-n">Instant freshness sensation</div>
+            </div>
+            <div class="ns-row">
+              <div class="ns-top"><span class="ns-p">STRONG JET</span><span class="ns-a r"><bdi>10y+</bdi></span></div>
+              <div class="ns-s"><bdi>210ml</bdi></div>
+              <div class="ns-n">Recommended in post-operative care</div>
+            </div>
+            <div class="ns-row">
+              <div class="ns-top"><span class="ns-p">BABY UNIDOSES</span><span class="ns-a g"><bdi>0m+</bdi></span></div>
+              <div class="ns-s"><bdi>5ML</bdi></div>
+            </div>
+            <div class="ns-row">
+              <div class="ns-top"><span class="ns-p">BABY</span><span class="ns-a o"><bdi>from 15 days</bdi></span></div>
+              <div class="ns-s"><bdi>115ML</bdi></div>
+            </div>
+            <div class="ns-row">
+              <div class="ns-top"><span class="ns-p">BABY HYPERTONIC</span><span class="ns-a g"><bdi>2m+</bdi></span></div>
+              <div class="ns-s"><bdi>60ML</bdi></div>
+            </div>
+          </div>
+        </div>
+        <div class="ns-card">
+          <h3 class="ns-brand">Sinomarin</h3>
+          <div class="ns-rows">
+            <div class="ns-row">
+              <div class="ns-top"><span class="ns-p">Babies</span><span class="ns-a g"><bdi>0m+</bdi></span></div>
+              <div class="ns-s"><bdi>5 ml</bdi></div>
+            </div>
+            <div class="ns-row">
+              <div class="ns-top"><span class="ns-p">Mini Spray</span><span class="ns-a g"><bdi>0m+</bdi></span></div>
+              <div class="ns-s"><bdi>30 / 50 ml</bdi></div>
+            </div>
+            <div class="ns-row">
+              <div class="ns-top"><span class="ns-p">Children</span><span class="ns-a g"><bdi>1m+</bdi></span></div>
+              <div class="ns-s"><bdi>100 ml</bdi></div>
+            </div>
+            <div class="ns-row">
+              <div class="ns-top"><span class="ns-p">Adults</span><span class="ns-a o"><bdi>6y+</bdi></span></div>
+              <div class="ns-s"><bdi>125 ml</bdi></div>
+            </div>
+            <div class="ns-row">
+              <div class="ns-top"><span class="ns-p">E.N.T.</span><span class="ns-a r"><bdi>12y+</bdi></span></div>
+              <div class="ns-s"><bdi>200 ml</bdi></div>
+            </div>
+          </div>
+        </div>
+        <div class="ns-card">
+          <h3 class="ns-brand">Polymer</h3>
+          <div class="ns-rows">
+            <div class="ns-row">
+              <div class="ns-top"><span class="ns-p">ADULT</span></div>
+              <div class="ns-s"><bdi>100 ml</bdi></div>
+            </div>
+            <div class="ns-row">
+              <div class="ns-top"><span class="ns-p">BABY</span><span class="ns-a b"><bdi>3 years old</bdi></span></div>
+              <div class="ns-s"><bdi>100 ml</bdi></div>
+            </div>
+            <div class="ns-row">
+              <div class="ns-top"><span class="ns-p">KIDS</span></div>
+              <div class="ns-s"><bdi>100 ml</bdi></div>
+            </div>
+          </div>
+        </div>
+        <div class="ns-card">
+          <h3 class="ns-brand">Marimer</h3>
+          <div class="ns-sub">Baby</div>
+          <div class="ns-rows">
+            <div class="ns-row">
+              <div class="ns-top"><span class="ns-p">BABY DAILY NASAL HYGIENE 9% <span class="ns-eq">(equivalent to 9 g/L of salts)</span></span><span class="ns-a g"><bdi>0m+</bdi></span></div>
+              <div class="ns-s"><bdi>100 ml</bdi></div>
+            </div>
+            <div class="ns-row">
+              <div class="ns-top"><span class="ns-p">BABY BLOCKED NOSE - COLD 22% <span class="ns-eq">(equal to 22 g/L of salts)</span></span><span class="ns-a g"><bdi>0m+</bdi></span></div>
+              <div class="ns-s"><bdi>100 ml</bdi></div>
+            </div>
+          </div>
+          <div class="ns-sub">Adult</div>
+          <div class="ns-rows">
+            <div class="ns-row">
+              <div class="ns-top"><span class="ns-p">DAILY NASAL HYGIENE 9% <span class="ns-eq">(equivalent to 9 g/L of salts)</span></span><span class="ns-a g"><bdi>0m+</bdi></span></div>
+              <div class="ns-s"><bdi>100 ml</bdi></div>
+            </div>
+            <div class="ns-row">
+              <div class="ns-top"><span class="ns-p">BLOCKED NOSE - COLD 22% <span class="ns-eq">(equal to 22 g/L of salts)</span></span><span class="ns-a g"><bdi>0m+</bdi></span></div>
+              <div class="ns-s"><bdi>100 ml</bdi></div>
+            </div>
+            <div class="ns-row">
+              <div class="ns-top"><span class="ns-p">SINUSITIS AND RHINITIS 28% <span class="ns-eq">(equivalent to 28 g/L of salts)</span></span><span class="ns-a o"><bdi>6y+</bdi></span></div>
+              <div class="ns-s"><bdi>30ml</bdi></div>
+            </div>
+            <div class="ns-row">
+              <div class="ns-top"><span class="ns-p">RHINOPHARYNGITIS - ACUTE SINUSITIS 22‰ <span class="ns-eq">(equal to 22 g/L of salts)</span></span><span class="ns-a o"><bdi>6y+</bdi></span></div>
+              <div class="ns-s"><bdi>100 ml</bdi></div>
+              <div class="ns-n">Do not use on children with a history of febrile convulsions</div>
+            </div>
+          </div>
+        </div>
+        <div class="ns-card">
+          <h3 class="ns-brand">Unimer</h3>
+          <div class="ns-sub">Kids</div>
+          <div class="ns-rows">
+            <div class="ns-row">
+              <div class="ns-top"><span class="ns-p">Baby Isotonic 9%</span><span class="ns-a g"><bdi>0m+</bdi></span></div>
+              <div class="ns-s"><bdi>unit dose 12×5 ml box · 30×5 ml box · 50×5 ml boxes</bdi></div>
+            </div>
+            <div class="ns-row">
+              <div class="ns-top"><span class="ns-p">Baby Isotonic 9%</span><span class="ns-a g"><bdi>0m+</bdi></span></div>
+              <div class="ns-s"><bdi>100ml Spray</bdi></div>
+            </div>
+            <div class="ns-row">
+              <div class="ns-top"><span class="ns-p">Ped. Hypertonic (18% and 22%)</span><span class="ns-a g"><bdi>0m+</bdi></span></div>
+              <div class="ns-s"><bdi>18% 100ml spray</bdi></div>
+            </div>
+            <div class="ns-row">
+              <div class="ns-top"><span class="ns-p">Ped. Hypertonic (18% and 22%)</span><span class="ns-a g"><bdi>0m+</bdi></span></div>
+              <div class="ns-s"><bdi>22% 100ml spray</bdi></div>
+            </div>
+            <div class="ns-ar">التركيز ده موجود في مصر لكن غير موجود على الموقع الرسمي للمنتج</div>
+          </div>
+          <div class="ns-sub">Adult</div>
+          <div class="ns-rows">
+            <div class="ns-row">
+              <div class="ns-top"><span class="ns-p">Adult Hypertonic 28%</span><span class="ns-a o"><bdi>6y+</bdi></span></div>
+              <div class="ns-s"><bdi>30ml spray</bdi></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- تعليمات صرف حقنة RH -->
+    <section class="panel p-rh">
+      <div class="p-head"><h2>تعليمات صرف حقنة RH</h2><span class="p-hint">اضغط على التعليمة لنسخها</span></div>
+      <div class="hb-list" id="rhList">
+        <button class="tile hb-item" data-rh type="button">
+          <span class="hb-num" aria-hidden="true">١</span>
+          <span class="txt"><span class="nm">صورة بطاقة الزوج والزوجة</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item" data-rh type="button">
+          <span class="hb-num" aria-hidden="true">٢</span>
+          <span class="txt"><span class="nm">صورة قسيمة الزواج</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item" data-rh type="button">
+          <span class="hb-num" aria-hidden="true">٣</span>
+          <span class="txt"><span class="nm">تحليل RH مختوم (زوج وزوجة)</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item" data-rh type="button">
+          <span class="hb-num" aria-hidden="true">٤</span>
+          <span class="txt"><span class="nm">تصرف بعد الولادة بإخطار من المستشفى مختوم</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item" data-rh type="button">
+          <span class="hb-num" aria-hidden="true">٥</span>
+          <span class="txt"><span class="nm">في حالة الاجهاض تقرير الاجهاض مختوم</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item" data-rh type="button">
+          <span class="hb-num" aria-hidden="true">٦</span>
+          <span class="txt"><span class="nm">في حالة الاحتياج لها قبل الولادة في أي شهر: تقرير السونار + صورة من السونار + تقرير الطبيب مختوم</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+        <button class="tile hb-item rh-fee" data-rh type="button">
+          <span class="txt"><span class="nm">الرسوم: 720 جنيه</span></span>
+          <span class="hb-cp" aria-hidden="true">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
+        </button>
+      </div>
+      <button class="tile primary hb-all" id="rhAll" type="button">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8.4" y="8.4" width="12.4" height="12.4" rx="2.6"/><path d="M15.6 5.2A2.6 2.6 0 0 0 13 3.2H5.8A2.6 2.6 0 0 0 3.2 5.8V13a2.6 2.6 0 0 0 2 2.5"/></svg></span>
+        <span class="txt"><span class="nm">انسخ التعليمات والرسوم مرة واحدة</span><span class="ds">تجي مع بعضها جاهزة للصق</span></span>
+        <span class="check">✓ تم النسخ</span>
+      </button>
+    </section>
+
     <!-- برامج مهمة للكول سنتر (أضف برنامج جديد = انسخ كارت .pg تاني جوه #pgList) -->
     <section class="panel p-progs">
       <div class="p-head"><h2>برامج مهمة للكول سنتر</h2><span class="p-hint">برامج مجانية بتسهل الشغل</span></div>
@@ -1331,6 +1642,17 @@ body::before{
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+
+<div class="pk" id="pk" hidden>
+  <div class="pk-card" role="dialog" aria-modal="true" aria-labelledby="pkTitle">
+    <h3 id="pkTitle">اللي هيتنسخ بالظبط</h3>
+    <pre class="pk-text" id="pkText"></pre>
+    <div class="pk-actions">
+      <button class="pk-copy" id="pkCopy" type="button">انسخ</button>
+      <button class="pk-close" id="pkClose" type="button">قفل</button>
+    </div>
+  </div>
+</div>
 <div class="sheet" id="sheet" hidden>
   <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <h3 id="sheetTitle">تعذّر النسخ التلقائي على المتصفح</h3>
@@ -1347,8 +1669,16 @@ const COPY_DATA = {
 "numbers": "دي جميع أرقامنا المتاحة لطلب الأوردرات من خلالها\n15509\n01022777676\n01113555573\n01271430006",
 "hr": "برجاء التواصل مع رقم الـ HR للمتابعة\n01101737531",
 "deposit": "01119022564",
+"ems": "16682",
+"vacsera": 'عناوين المراكز التابعة لـ"فاكسيرا" على مستوى الجمهورية\n\nمحافظة القاهرة\nالمركز الرئيسي: 51 شارع وزارة الزراعة، العجوزة، وللتواصل عبر الهاتف على الرقم 0237611111\nفرع الرحاب: 01155666282\nنادي الطيران: 01146668440\nنادي القطامية الرياضي: 01145556599\nنادي الزهور: 011212355777\nنادي المعادي: 01154007720\n\nمحافظة الجيزة\n6 أكتوبر بمستشفى الوادي: 01111102662\nداندي مول: 01121234555\n\nمحافظة الإسكندرية\nالوطنية مول - لوران: 01117604407\n\nمحافظة كفر الشيخ\nمستشفى كفر الشيخ العام: 01117604406',
 "sheet": "https://docs.google.com/spreadsheets/d/14WCTG9RXWCyKs9iJstalo8Q9dA_WHuwmIyO6GOxt8x8/edit?usp=sharing",
 "branches": [
+{
+"key": "الإدارة",
+"label": "📍 الإدارة:",
+"addr": "شارع شريف سامي المتفرع من حسن المأمون، عمارة ٨، دور ٣",
+"url": "https://maps.app.goo.gl/oDEV11q7ZZicfyvb8?g_st=ac"
+},
 {
 "key": "البنفسج",
 "label": "📍 التجمع الأول:",
@@ -1466,7 +1796,7 @@ function copyBranchLocation(key, el) {
         if (COPY_DATA.branches[i].key === key) { b = COPY_DATA.branches[i]; break; }
     }
     if (!b) return;
-    executeCopy(b.label + "\n" + b.url, el);
+    executeCopy(b.label + "\n" + (b.addr ? b.addr + "\n" : "") + b.url, el);
 }
 
 /* 3. كارت مركز التمريض */
@@ -1487,6 +1817,12 @@ function copyHR(el) { executeCopy(COPY_DATA.hr, el); }
 /* 7. رقم الـ Deposit */
 function copyDeposit(el) { executeCopy(COPY_DATA.deposit, el); }
 
+/* 10. صيدلية الإسعاف */
+function copyEms(el) { executeCopy(COPY_DATA.ems, el); }
+
+/* 9. عناوين مراكز المصل واللقاح */
+function copyVacsera(el) { executeCopy(COPY_DATA.vacsera, el); }
+
 /* 8. رقم فرع مفرد */
 function copyNumber(n, el) { executeCopy(n, el); }
 
@@ -1497,7 +1833,9 @@ var ACTIONS = {
     nursing: copyNursingCard,
     numbers: copyOurNumbers,
     hr: copyHR,
-    deposit: copyDeposit
+    deposit: copyDeposit,
+    vacsera: copyVacsera,
+    ems: copyEms
 };
 var SHORTCUTS = {};
 
@@ -2394,7 +2732,7 @@ document.querySelectorAll('.tab').forEach(function (b) {
     b.addEventListener('click', function () {
         var v = b.getAttribute('data-view');
         document.querySelectorAll('.tab').forEach(function (x) { x.classList.toggle('on', x === b); });
-        appEl.classList.remove('view-copy', 'view-zone', 'view-drivers', 'view-halabat', 'view-progs');
+        appEl.classList.remove('view-copy', 'view-zone', 'view-drivers', 'view-halabat', 'view-progs', 'view-nasal', 'view-rh');
         appEl.classList.add('view-' + v);
         var g = document.querySelector('.grid');
         if (g) g.scrollTop = 0;
@@ -2432,28 +2770,38 @@ document.addEventListener('keydown', function (e) {
   function close() { if (pushed) { try { history.back(); return; } catch (e) { } } closeNow(); }
   window.addEventListener('popstate', function () { if (!mv.hidden) { closeNow(); } else { pushed = false; } });
   var dl = document.getElementById('mvDl'), hint = mv.querySelector('.mv-hint'), hint0 = hint.textContent;
-  function ensureImage(cb) {
-    if (window.MOUNJARO_IMG) { cb(); return; }
+  var MV_MOUNJARO = { g: 'MOUNJARO_IMG', f: 'mounjaro-chart.js', t: 'حساب جرعة المونجارو', d: 'حساب-جرعة-المونجارو.jpg' };
+  var MV_SAXENDA = { g: 'SAXENDA_IMG', f: 'saxenda-chart.js', t: 'حساب جرعة الساكسيندا', d: 'حساب-جرعة-الساكسيندا.jpg' };
+  var mvTitle = mv.querySelector('.mv-t');
+  function ensureImage(spec, cb) {
+    if (window[spec.g]) { cb(); return; }
     var sc2 = document.createElement('script');
-    sc2.src = 'mounjaro-chart.js';
+    sc2.src = spec.f;
     sc2.onload = cb;
     sc2.onerror = function () { hint.textContent = 'الصورة مش راضية تفتح، اقفل وجرّب تاني.'; };
     document.head.appendChild(sc2);
   }
-  function open() {
+  function open(spec) {
+    spec = spec || MV_MOUNJARO;
     mv.hidden = false; document.documentElement.style.overflow = 'hidden'; reset();
     if (!pushed) { try { history.pushState({ mv: 1 }, ''); pushed = true; } catch (e) { } }
     hint.textContent = 'بيفتح الصورة…';
-    ensureImage(function () {
-      if (!img.getAttribute('src')) {
-        img.src = window.MOUNJARO_IMG;
-        dl.href = window.MOUNJARO_IMG;
+    if (mvTitle) mvTitle.textContent = spec.t;
+    img.setAttribute('alt', spec.t);
+    dl.setAttribute('download', spec.d);
+    ensureImage(spec, function () {
+      var url = window[spec.g];
+      if (img.getAttribute('src') !== url) {
+        img.src = url;
+        dl.href = url;
         img.onload = function () { hint.textContent = hint0; reset(); };
       } else { hint.textContent = hint0; }
     });
   }
   var btns = document.querySelectorAll('[data-act="dose"]');
-  for (var i = 0; i < btns.length; i++) { btns[i].addEventListener('click', open); }
+  for (var i = 0; i < btns.length; i++) { btns[i].addEventListener('click', function () { open(); }); }
+  var sbtns = document.querySelectorAll('[data-act="saxenda"]');
+  for (var j = 0; j < sbtns.length; j++) { sbtns[j].addEventListener('click', function () { open(MV_SAXENDA); }); }
   document.getElementById('mvClose').addEventListener('click', close);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !mv.hidden) close(); });
 
@@ -2527,6 +2875,103 @@ document.addEventListener('keydown', function (e) {
       for (var j = 0; j < items.length; j++) { out.push(textOf(items[j])); }
       executeCopy(out.join('\n'), all);
     });
+  }
+})();
+
+/* ---------- تاب تعليمات صرف حقنة RH ---------- */
+(function () {
+  var list = document.getElementById('rhList');
+  if (!list) return;
+  var items = list.querySelectorAll('[data-rh]');
+  function textOf(el) {
+    var nm = el.querySelector('.nm');
+    return nm ? nm.textContent.replace(/\s+/g, ' ').trim() : '';
+  }
+  for (var i = 0; i < items.length; i++) {
+    (function (b) {
+      b.addEventListener('click', function () { executeCopy(textOf(b), b); });
+    })(items[i]);
+  }
+  var all = document.getElementById('rhAll');
+  if (all) {
+    all.addEventListener('click', function () {
+      var out = [];
+      for (var j = 0; j < items.length; j++) { out.push(textOf(items[j])); }
+      executeCopy(out.join('\n'), all);
+    });
+  }
+})();
+
+/* ---------- شوف اللي هيتنسخ ---------- */
+(function () {
+  var pk = document.getElementById('pk');
+  if (!pk) return;
+  var pkText = document.getElementById('pkText');
+  var pkCopy = document.getElementById('pkCopy');
+  var pkClose = document.getElementById('pkClose');
+  var cur = '';
+  function open(text) {
+    cur = text || '';
+    pkText.textContent = cur;
+    pk.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+  }
+  function close() {
+    pk.hidden = true;
+    document.documentElement.style.overflow = '';
+  }
+  pkCopy.addEventListener('click', function () {
+    if (!cur) return;
+    executeCopy(cur, pkCopy);
+    showToast('تم نسخ النص');
+  });
+  pkClose.addEventListener('click', close);
+  pk.addEventListener('click', function (e) { if (e.target === pk) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pk.hidden) close(); });
+
+  function chip(getText) {
+    var el = document.createElement('span');
+    el.className = 'peek';
+    el.setAttribute('role', 'button');
+    el.tabIndex = 0;
+    el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.4 12S6 5.6 12 5.6 21.6 12 21.6 12 18 18.4 12 18.4 2.4 12 2.4 12Z"/><circle cx="12" cy="12" r="3.1"/></svg><span>شوف اللي هيتنسخ</span>';
+    function go(e) { e.preventDefault(); e.stopPropagation(); open(getText()); }
+    el.addEventListener('click', go);
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') go(e); });
+    return el;
+  }
+
+  var MAP = { numbers: 'numbers', ems: 'ems', nursing: 'nursing', hr: 'hr', deposit: 'deposit', vacsera: 'vacsera' };
+  var cards = document.querySelectorAll('.p-tools [data-act]');
+  for (var i = 0; i < cards.length; i++) {
+    var act = cards[i].getAttribute('data-act');
+    if (!MAP[act]) continue;
+    var box = cards[i].querySelector('.txt');
+    if (!box) continue;
+    box.appendChild(chip((function (k) { return function () { return COPY_DATA[k]; }; })(MAP[act])));
+  }
+  function lineText(card) {
+    var nm = card.querySelector('.nm');
+    return nm ? nm.textContent.replace(/\s+/g, ' ').trim() : '';
+  }
+  var lines = document.querySelectorAll('#hbList [data-hb], #rhList [data-rh]');
+  for (var j = 0; j < lines.length; j++) {
+    var t = lines[j].querySelector('.txt');
+    if (!t) continue;
+    t.appendChild(chip((function (card) { return function () { return lineText(card); }; })(lines[j])));
+  }
+  function allText(sel) {
+    var list = document.querySelectorAll(sel), out = [];
+    for (var k = 0; k < list.length; k++) { out.push(lineText(list[k])); }
+    return out.join('\n');
+  }
+  var allBtns = [['hbAll', '#hbList [data-hb]'], ['rhAll', '#rhList [data-rh]']];
+  for (var m = 0; m < allBtns.length; m++) {
+    var btn = document.getElementById(allBtns[m][0]);
+    if (!btn) continue;
+    var tb = btn.querySelector('.txt');
+    if (!tb) continue;
+    tb.appendChild(chip((function (sel) { return function () { return allText(sel); }; })(allBtns[m][1])));
   }
 })();
 </script>
