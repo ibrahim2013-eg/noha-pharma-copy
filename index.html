@@ -1285,10 +1285,13 @@ body::before{
   .p-drivers .drv-nm{white-space:normal;overflow:visible;font-size:13.5px}
   .p-drivers .drv-nums{margin-top:0;flex:1 1 auto;justify-content:flex-start}
 
-  /* الخريطة بارتفاع محدد بدل ما تتمدد مع البانل */
-  .p-zone .zone-body{flex:0 0 auto}
-  .p-zone .zone-mapwrap{flex:0 0 auto}
-  .p-zone .z-map{height:clamp(280px,44vh,460px);min-height:280px;flex:0 0 auto}
+  /* فاحص التوصيل: عمودي بعرض الصفحة — اللصق فوق، النتيجة، والخريطة كبيرة تحتهم */
+  .p-zone .zone-body{flex:0 0 auto;flex-direction:column;gap:14px}
+  .p-zone .zone-side{width:100%;max-width:none;flex:0 0 auto;gap:10px}
+  .p-zone .zone-mapwrap{flex:0 0 auto;width:100%}
+  .p-zone .z-map{height:clamp(600px,76vh,980px);min-height:600px;flex:0 0 auto}
+  .p-zone .z-in{font-size:16px;padding:12px 14px}
+  .p-zone .z-btn{font-size:15px;padding:12px 18px}
 
   .panel{padding:clamp(14px,1.1vw,20px)}
 }
@@ -1617,7 +1620,7 @@ body::before{
           </div>
           <div class="z-res" id="zRes" role="status" aria-live="polite">
             <div class="top">جاهز للفحص</div>
-            <div class="sub">اللينك الطويل والقصير الاتنين شغالين.</div>
+            <div class="sub">الصق رابط الموقع من جوجل ماب أو إحداثيات النقطة، والنتيجة تظهر هنا.</div>
           </div>
         </div>
         <div class="zone-mapwrap">
@@ -2089,7 +2092,7 @@ function branchRows(lon, lat) {
         return (b.inside ? 1 : 0) - (a.inside ? 1 : 0) || rank(a) - rank(b);
     });
     return '<div class="b-list">' + rows.map(function (r) {
-        var st = r.inside ? 'جوه النطاق ✓' : 'بره';
+        var st = r.inside ? 'جوه النطاق ✓' : 'برّه النطاق';
         var at = r.pLoc ? ' data-lat="' + r.pLoc[1] + '" data-lon="' + r.pLoc[0] + '"' : '';
         if (isFinite(r.dLoc)) at += ' data-sl="' + r.dLoc + '"';
         if (r.dLoc * 1000 < 50) at += ' data-here="1"';
@@ -2138,14 +2141,14 @@ function fillRoad(lon, lat) {
             return roadKm(lat, lon, bl, bo).then(function (km) {
                 if (km === null) {
                     if (isFinite(sl)) {
-                        d.textContent = 'الفرع ~' + kmTxt(sl * 1000);
+                        d.textContent = 'يبعد ~' + kmTxt(sl * 1000);
                         got.push({ el: el, km: sl, est: true });
                     } else {
                         d.textContent = 'المسافة مش متاحة';
                     }
                     return;
                 }
-                d.textContent = 'الفرع ' + kmTxt(km * 1000);
+                d.textContent = 'يبعد ' + kmTxt(km * 1000);
                 got.push({ el: el, km: km, est: false });
             });
         });
@@ -2634,10 +2637,10 @@ function showPoint(p) {
                 branchColor(n) + ';margin-inline-end:4px"></span>فرع ' + n;
         }).join(' &nbsp;·&nbsp; ');
         setRes('warn', 'الموقع في نطاق أكتر من فرع',
-            names + '<br>الموقع على منطقة متداخلة — قرر حسب الأقرب أو سياسة الشركة.', co);
+            names + '<br>الموقع واقع في منطقة متداخلة، اختار الفرع حسب الأقرب أو سياسة الشركة.', co);
     } else {
         setRes('bad', 'برّه نطاق التوصيل',
-            '<span class="b-hdr">…</span>', co);
+            '<span class="b-hdr">بجيب أقرب فرع…</span>', co);
     }
     fillRoad(p.lon, p.lat);
 }
@@ -2645,22 +2648,22 @@ var zSeq = 0;
 function runZone() {
     var raw = zIn.value.trim();
     var my = ++zSeq;
-    if (!raw) { drawMap(null, null); setRes('', 'جاهز للفحص', 'اللينك الطويل والقصير الاتنين شغالين.'); return; }
+    if (!raw) { drawMap(null, null); setRes('', 'جاهز للفحص', 'الصق رابط الموقع من جوجل ماب أو إحداثيات النقطة، والنتيجة تظهر هنا.'); return; }
     var p = parsePoint(raw);
     if (p) { showPoint(p); return; }
     if (/^https?:\/\//i.test(raw) || SHORT_RE.test(raw)) {
-        setRes('', '<span class="spin"></span>بفتح اللينك…', 'ثانية واحدة، بجيب مكان الدبوس.');
+        setRes('', '<span class="spin"></span>بفتح اللينك…', 'ثانية واحدة، بحدد مكان النقطة.');
         drawMap(null, null);
         resolveShort(raw).then(function (r) {
             if (my !== zSeq) return;
             if (r) { showPoint(r); return; }
-            setRes('bad', 'مش عارف أفتح اللينك ده',
-                'افتحه في جوجل ماب وانسخ الإحداثيات من شريط العنوان، أو الصق اللينك الطويل. اللينك الطويل والإحداثيات بيشتغلوا على طول من غير إنترنت.');
+            setRes('bad', 'مش قادر أفتح اللينك ده',
+                'افتح اللينك في جوجل ماب وانسخ الإحداثيات من فوق، أو الصق اللينك الطويل.');
         });
         return;
     }
     drawMap(null, null);
-    setRes('warn', 'مش قادر أقرا موقع من اللي اتلصق',
+    setRes('warn', 'مش قادر أقرأ مكان من اللي اتلصق',
         'الصق رابط جوجل ماب (طويل أو قصير) أو إحداثيات بالشكل ده: 30.0300, 31.4700');
 }
 var zTimer = null;
@@ -2683,11 +2686,11 @@ document.getElementById('zPaste').addEventListener('click', function () {
             zIn.value = t; runZone();
         }, function () {
             zIn.focus();
-            setRes('warn', 'المتصفح منع القراءة من الحافظة', 'اضغط ضغطة طويلة جوه المربع واختار «لصق».');
+            setRes('warn', 'المتصفح منع القراءة من الحافظة', 'دوس كليك يمين جوه المربع واختار «لصق»، أو على الموبايل ضغطة طويلة.');
         });
     } else {
         zIn.focus();
-        setRes('warn', 'المتصفح منع القراءة من الحافظة', 'اضغط ضغطة طويلة جوه المربع واختار «لصق».');
+        setRes('warn', 'المتصفح منع القراءة من الحافظة', 'دوس كليك يمين جوه المربع واختار «لصق»، أو على الموبايل ضغطة طويلة.');
     }
 });
 
