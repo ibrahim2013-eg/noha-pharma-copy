@@ -2787,8 +2787,8 @@ document.addEventListener('keydown', function (e) {
   var MV_MOUNJARO = { g: 'MOUNJARO_IMG', f: 'mounjaro-chart.js', t: 'حساب جرعة المونجارو', d: 'حساب-جرعة-المونجارو.jpg' };
   var MV_SAXENDA = { g: 'SAXENDA_IMG', f: 'saxenda-chart.js', t: 'حساب جرعة الساكسيندا', d: 'حساب-جرعة-الساكسيندا.jpg' };
   var MV_WEGOVY = {
-    g: 'WEGOVY_IMG', f: 'wegovy-chart.js', t: 'حساب جرعة الويجوفي', d: 'حساب-جرعة-الويجوفي.jpg',
-    more: [{ g: 'WEGOVY_PRICE_IMG', f: 'wegovy-price-chart.js', t: 'أسعار Wegovy وعدد الكليكات', d: 'أسعار-Wegovy.jpg' }]
+    g: 'WEGOVY_PRICE_IMG', f: 'wegovy-price-chart.js', t: 'أسعار Wegovy وعدد الكليكات', d: 'أسعار-Wegovy.jpg',
+    more: [{ g: 'WEGOVY_IMG', f: 'wegovy-chart.js', t: 'حساب جرعة الويجوفي', d: 'حساب-جرعة-الويجوفي.jpg' }]
   };
   var MV_NASAL = { g: 'NASAL_IMG', f: 'nasal-chart.js', t: 'اختيار نوع بخاخ مياه البحر المناسب', d: 'اختيار-بخاخ-مياه-البحر.jpg' };
   var MV_NICORETTE = { g: 'NICORETTE_IMG', f: 'nicorette-chart.js', t: 'جرعات Nicorette', d: 'جرعات-Nicorette.jpg' };
@@ -2876,7 +2876,7 @@ document.addEventListener('keydown', function (e) {
     return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.sqrt(Math.pow(a.x - b.x, 2) + Math.pow(a.y - b.y, 2)) };
   }
   stage.addEventListener('pointerdown', function (e) {
-    pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+    pts[e.pointerId] = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY };
     try { stage.setPointerCapture(e.pointerId); } catch (err) { }
     var m = mid(); if (m) { lastMid = m; lastDist = m.d; }
     if (e.pointerType === 'touch') {
@@ -2901,14 +2901,26 @@ document.addEventListener('keydown', function (e) {
     }
     clamp(); apply();
   });
-  function up(e) {
+  function up(e, allowSwipe) {
+    var st = pts[e.pointerId];
     delete pts[e.pointerId];
     var m = mid();
     if (m) { lastMid = m; lastDist = m.d; } else { lastMid = null; lastDist = 0; }
-    if (sc <= 1.02) { sc = 1; tx = 0; ty = 0; apply(); }
+    if (sc <= 1.02) {
+      sc = 1; tx = 0; ty = 0; apply();
+      if (allowSwipe && st && cur.length > 1 && e.clientX !== undefined) {
+        var dx = e.clientX - st.sx, dy = e.clientY - st.sy;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          var rtl = getComputedStyle(document.documentElement).direction === 'rtl';
+          var fwd = rtl ? dx > 0 : dx < 0;
+          var nx = curIdx + (fwd ? 1 : -1);
+          if (nx >= 0 && nx < cur.length) showAt(nx);
+        }
+      }
+    }
   }
-  stage.addEventListener('pointerup', up);
-  stage.addEventListener('pointercancel', up);
+  stage.addEventListener('pointerup', function (e) { up(e, true); });
+  stage.addEventListener('pointercancel', function (e) { up(e, false); });
   stage.addEventListener('wheel', function (e) {
     if (mv.hidden) return;
     e.preventDefault();
