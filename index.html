@@ -942,6 +942,12 @@ body::before{
 .mv-dl{background:#1f6f57;color:#fff;text-decoration:none;padding:11px 18px;border-radius:12px;font-size:16px;font-weight:800;white-space:nowrap}
 .mv-stage{flex:1;min-height:0;overflow:hidden;touch-action:none;display:flex;align-items:center;justify-content:center;background:#0d0f10}
 .mv-stage img{max-width:100%;max-height:100%;width:auto;height:auto;transform-origin:50% 50%;will-change:transform;user-select:none;-webkit-user-drag:none;-webkit-user-select:none}
+.mv-thumbs{display:flex;gap:8px;padding:9px 12px 2px;background:#141719;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mv-thumbs[hidden]{display:none}
+.mv-thumbs button{flex:none;width:70px;height:48px;border-radius:10px;border:2px solid rgba(255,255,255,.20);background:#0d0f10;padding:0;overflow:hidden;cursor:pointer;line-height:0}
+.mv-thumbs button img{width:100%;height:100%;object-fit:cover;display:block;opacity:.7}
+.mv-thumbs button.on{border-color:#1f6f57}
+.mv-thumbs button.on img{opacity:1}
 .mv-hint{padding:8px 14px calc(8px + env(safe-area-inset-bottom));text-align:center;color:#cfc9bd;font-size:12.5px;line-height:1.5;background:#141719}
 
 /* ===== أسماء المناطق كبيرة جوّه المنطقة ===== */
@@ -1592,6 +1598,7 @@ body::before{
   <div class="mv-stage" id="mvStage">
     <img id="mvImg" alt="حساب جرعة المونجارو" draggable="false">
   </div>
+  <div class="mv-thumbs" id="mvThumbs" hidden></div>
   <div class="mv-hint">اسحب بإيدك للتحريك · قرّب بإصبعين للتكبير · دوس مرتين للتكبير · على الآيفون اضغط مطوّل على الصورة واختار «حفظ»</div>
 </div>
 
@@ -2776,9 +2783,13 @@ document.addEventListener('keydown', function (e) {
   function close() { if (pushed) { try { history.back(); return; } catch (e) { } } closeNow(); }
   window.addEventListener('popstate', function () { if (!mv.hidden) { closeNow(); } else { pushed = false; } });
   var dl = document.getElementById('mvDl'), hint = mv.querySelector('.mv-hint'), hint0 = hint.textContent;
+  var thumbs = document.getElementById('mvThumbs');
   var MV_MOUNJARO = { g: 'MOUNJARO_IMG', f: 'mounjaro-chart.js', t: 'حساب جرعة المونجارو', d: 'حساب-جرعة-المونجارو.jpg' };
   var MV_SAXENDA = { g: 'SAXENDA_IMG', f: 'saxenda-chart.js', t: 'حساب جرعة الساكسيندا', d: 'حساب-جرعة-الساكسيندا.jpg' };
-  var MV_WEGOVY = { g: 'WEGOVY_IMG', f: 'wegovy-chart.js', t: 'حساب جرعة الويجوفي', d: 'حساب-جرعة-الويجوفي.jpg' };
+  var MV_WEGOVY = {
+    g: 'WEGOVY_IMG', f: 'wegovy-chart.js', t: 'حساب جرعة الويجوفي', d: 'حساب-جرعة-الويجوفي.jpg',
+    more: [{ g: 'WEGOVY_PRICE_IMG', f: 'wegovy-price-chart.js', t: 'أسعار Wegovy وعدد الكليكات', d: 'أسعار-Wegovy.jpg' }]
+  };
   var MV_NASAL = { g: 'NASAL_IMG', f: 'nasal-chart.js', t: 'اختيار نوع بخاخ مياه البحر المناسب', d: 'اختيار-بخاخ-مياه-البحر.jpg' };
   var MV_NICORETTE = { g: 'NICORETTE_IMG', f: 'nicorette-chart.js', t: 'جرعات Nicorette', d: 'جرعات-Nicorette.jpg' };
   var MV_CAST = { g: 'CAST_IMG', f: 'cast-chart.js', t: 'مقاس صندل الجبس', d: 'مقاس-صندل-الجبس.jpg' };
@@ -2793,22 +2804,61 @@ document.addEventListener('keydown', function (e) {
     sc2.onerror = function () { hint.textContent = 'الصورة مش راضية تفتح، اقفل وجرّب تاني.'; };
     document.head.appendChild(sc2);
   }
-  function open(spec) {
-    spec = spec || MV_MOUNJARO;
-    mv.hidden = false; document.documentElement.style.overflow = 'hidden'; reset();
-    if (!pushed) { try { history.pushState({ mv: 1 }, ''); pushed = true; } catch (e) { } }
+  var cur = [], curIdx = 0;
+  function markThumbs() {
+    if (!thumbs) return;
+    var bs = thumbs.querySelectorAll('button');
+    for (var t = 0; t < bs.length; t++) { bs[t].classList.toggle('on', t === curIdx); }
+  }
+  function showAt(i) {
+    if (!cur.length) return;
+    curIdx = Math.max(0, Math.min(cur.length - 1, i));
+    var spec = cur[curIdx];
     hint.textContent = 'بيفتح الصورة…';
     if (mvTitle) mvTitle.textContent = spec.t;
     img.setAttribute('alt', spec.t);
     dl.setAttribute('download', spec.d);
+    markThumbs();
     ensureImage(spec, function () {
       var url = window[spec.g];
+      if (!url) { hint.textContent = 'الصورة مش راضية تفتح، اقفل وجرّب تاني.'; return; }
+      reset();
       if (img.getAttribute('src') !== url) {
         img.src = url;
         dl.href = url;
         img.onload = function () { hint.textContent = hint0; reset(); };
       } else { hint.textContent = hint0; }
     });
+  }
+  function buildThumbs(list) {
+    if (!thumbs) return;
+    thumbs.innerHTML = '';
+    if (list.length < 2) { thumbs.hidden = true; return; }
+    for (var k = 0; k < list.length; k++) {
+      (function (idx) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', list[idx].t);
+        var th = document.createElement('img');
+        th.alt = list[idx].t;
+        b.appendChild(th);
+        b.addEventListener('click', function () { if (idx !== curIdx) showAt(idx); });
+        thumbs.appendChild(b);
+        ensureImage(list[idx], function () {
+          var u = window[list[idx].g];
+          if (u) { th.src = u; }
+        });
+      })(k);
+    }
+    thumbs.hidden = false;
+  }
+  function open(spec) {
+    spec = spec || MV_MOUNJARO;
+    cur = [spec].concat(spec.more || []);
+    mv.hidden = false; document.documentElement.style.overflow = 'hidden'; reset();
+    if (!pushed) { try { history.pushState({ mv: 1 }, ''); pushed = true; } catch (e) { } }
+    buildThumbs(cur);
+    showAt(0);
   }
   var CHART_ACTS = { dose: MV_MOUNJARO, saxenda: MV_SAXENDA, wegovy: MV_WEGOVY, nasalchart: MV_NASAL, nicorettechart: MV_NICORETTE, castchart: MV_CAST, rabphoto: MV_RAB, rhchart: MV_RH };
   Object.keys(CHART_ACTS).forEach(function (act) {
