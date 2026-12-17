@@ -2875,21 +2875,15 @@ document.addEventListener('keydown', function (e) {
     var a = pts[k[0]], b = pts[k[1]];
     return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.sqrt(Math.pow(a.x - b.x, 2) + Math.pow(a.y - b.y, 2)) };
   }
-  stage.addEventListener('pointerdown', function (e) {
-    pts[e.pointerId] = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY };
-    try { stage.setPointerCapture(e.pointerId); } catch (err) { }
-    var m = mid(); if (m) { lastMid = m; lastDist = m.d; }
-    if (e.pointerType === 'touch') {
-      var now = Date.now();
-      if (now - lastTap < 300) {
-        sc = sc > 1.2 ? 1 : 2.4; tx = 0; ty = 0; clamp(); apply(); lastTap = 0;
-      } else { lastTap = now; }
-    }
-  });
-  stage.addEventListener('pointermove', function (e) {
-    if (!pts[e.pointerId]) return;
-    var prev = pts[e.pointerId];
-    pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+  var dragDist = 0;
+  function startGesture(id, x, y) { pts[id] = { x: x, y: y, sx: x, sy: y }; dragDist = 0; }
+  function moveGesture(id, x, y) {
+    var prev = pts[id];
+    if (!prev) return;
+    pts[id] = { x: x, y: y, sx: prev.sx, sy: prev.sy };
+    var ddx = x - prev.sx, ddy = y - prev.sy;
+    var dd = Math.sqrt(ddx * ddx + ddy * ddy);
+    if (dd > dragDist) { dragDist = dd; }
     var m = mid();
     if (m && lastMid && m.d > 0 && lastDist > 0) {
       var k = m.d / lastDist;
@@ -2897,30 +2891,73 @@ document.addEventListener('keydown', function (e) {
       tx += m.x - lastMid.x; ty += m.y - lastMid.y;
       lastMid = m; lastDist = m.d;
     } else {
-      tx += e.clientX - prev.x; ty += e.clientY - prev.y;
+      tx += x - prev.x; ty += y - prev.y;
     }
     clamp(); apply();
-  });
-  function up(e, allowSwipe) {
-    var st = pts[e.pointerId];
-    delete pts[e.pointerId];
+  }
+  function endGesture(id, x, y, isTouch) {
+    var st = pts[id];
+    delete pts[id];
     var m = mid();
     if (m) { lastMid = m; lastDist = m.d; } else { lastMid = null; lastDist = 0; }
+    var wasSwipe = false;
     if (sc <= 1.02) {
       sc = 1; tx = 0; ty = 0; apply();
-      if (allowSwipe && st && cur.length > 1 && e.clientX !== undefined) {
-        var dx = e.clientX - st.sx, dy = e.clientY - st.sy;
-        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (st && cur.length > 1 && typeof x === 'number' && typeof y === 'number') {
+        var dx = x - st.sx, dy = y - st.sy;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
           var rtl = getComputedStyle(document.documentElement).direction === 'rtl';
           var fwd = rtl ? dx > 0 : dx < 0;
           var nx = curIdx + (fwd ? 1 : -1);
-          if (nx >= 0 && nx < cur.length) showAt(nx);
+          if (nx >= 0 && nx < cur.length) { showAt(nx); wasSwipe = true; }
         }
       }
     }
+    if (wasSwipe) { lastTap = 0; return; }
+    if (isTouch && dragDist < 12) {
+      var now = Date.now();
+      if (now - lastTap < 300) { sc = sc > 1.2 ? 1 : 2.4; tx = 0; ty = 0; clamp(); apply(); lastTap = 0; }
+      else { lastTap = now; }
+    }
   }
-  stage.addEventListener('pointerup', function (e) { up(e, true); });
-  stage.addEventListener('pointercancel', function (e) { up(e, false); });
+  stage.addEventListener('pointerdown', function (e) {
+    startGesture(e.pointerId, e.clientX, e.clientY);
+    try { stage.setPointerCapture(e.pointerId); } catch (err) { }
+    var m = mid(); if (m) { lastMid = m; lastDist = m.d; }
+  });
+  stage.addEventListener('pointermove', function (e) {
+    if (!pts[e.pointerId]) return;
+    moveGesture(e.pointerId, e.clientX, e.clientY);
+  });
+  stage.addEventListener('pointerup', function (e) {
+    endGesture(e.pointerId, e.clientX, e.clientY, e.pointerType !== 'mouse');
+  });
+  stage.addEventListener('pointercancel', function (e) {
+    endGesture(e.pointerId, null, null, false);
+  });
+  if (!window.PointerEvent) {
+    stage.addEventListener('touchstart', function (e) {
+      var t = e.changedTouches[0];
+      startGesture('t' + t.identifier, t.clientX, t.clientY);
+      var m = mid(); if (m) { lastMid = m; lastDist = m.d; }
+    }, { passive: true });
+    stage.addEventListener('touchmove', function (e) {
+      for (var i = 0; i < e.changedTouches.length; i++) {
+        var t = e.changedTouches[i], k = 't' + t.identifier;
+        if (!pts[k]) continue;
+        if (Math.abs(t.clientX - pts[k].sx) > 8 && e.cancelable) { e.preventDefault(); }
+        moveGesture(k, t.clientX, t.clientY);
+      }
+    }, { passive: false });
+    stage.addEventListener('touchend', function (e) {
+      var t = e.changedTouches[0];
+      endGesture('t' + t.identifier, t.clientX, t.clientY, true);
+    });
+    stage.addEventListener('touchcancel', function (e) {
+      var t = e.changedTouches[0];
+      endGesture('t' + t.identifier, null, null, false);
+    });
+  }
   stage.addEventListener('wheel', function (e) {
     if (mv.hidden) return;
     e.preventDefault();
