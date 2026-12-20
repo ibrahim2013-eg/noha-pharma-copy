@@ -2707,10 +2707,50 @@ function escHtml(s) {
 function normAr(s) {
     return String(s).replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
 }
-var DRV_KEY = 'noha_drivers_extra';
-var DRV_EXTRA = [];
-try { DRV_EXTRA = JSON.parse(localStorage.getItem(DRV_KEY) || '[]') || []; } catch (e) { DRV_EXTRA = []; }
-if (!Array.isArray(DRV_EXTRA)) DRV_EXTRA = [];
+/* ===== مخزن مشترك على جوجل (Apps Script) =====
+   الأرقام بتتخزن في مكان واحد على حساب جوجل بتاعنا، فكل الأجهزة تشوف نفس القائمة.
+   لو النت قطع: القائمة الأخيرة بتتقرا من الكاش، والإضافة بتستنى وتتزامن لوحدها. */
+var DRV_API = 'https://script.google.com/macros/s/AKfycbzSp4ARn_0WpIbRRdXJclhv_qhcOJmBBpqDsxxwE2hewpaTPkTMVfihsi8XjOkisit2GQ/exec';
+var DRV_CACHE = 'noha_drivers_shared_v1';
+var DRV_PEND = 'noha_drivers_pending_v1';
+var SHARED = [];
+var PENDING = [];
+var SHARED_OK = false;
+var SHARED_BUSY = false;
+var SHARED_LAST = 0;
+try { SHARED = JSON.parse(localStorage.getItem(DRV_CACHE) || '[]') || []; } catch (e) { SHARED = []; }
+if (!Array.isArray(SHARED)) SHARED = [];
+try { PENDING = JSON.parse(localStorage.getItem(DRV_PEND) || '[]') || []; } catch (e) { PENDING = []; }
+if (!Array.isArray(PENDING)) PENDING = [];
+
+function drvKeep(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { }
+}
+
+function drvJsonp(params, cb) {
+    var name = '__drvcb' + Math.floor(Math.random() * 1e9);
+    var done = false, s = document.createElement('script');
+    function finish(data) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        try { delete window[name]; } catch (e) { window[name] = undefined; }
+        if (s.parentNode) s.parentNode.removeChild(s);
+        cb(data || null);
+    }
+    var timer = setTimeout(function () { finish(null); }, 15000);
+    window[name] = function (d) { finish(d); };
+    var q = '?callback=' + name + '&_=' + Date.now();
+    for (var k in params) {
+        if (params[k] !== undefined && params[k] !== null) {
+            q += '&' + k + '=' + encodeURIComponent(params[k]);
+        }
+    }
+    s.src = DRV_API + q;
+    s.onerror = function () { finish(null); };
+    document.head.appendChild(s);
+}
+
 var COPY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.6" y="8.6" width="11.4" height="11.4" rx="2.2"/><path d="M5.4 15.4H4.6A1.6 1.6 0 0 1 3 13.8V4.6A1.6 1.6 0 0 1 4.6 3h9.2a1.6 1.6 0 0 1 1.6 1.6v.8"/></svg>';
 var WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.09-1.33a9.86 9.86 0 0 0 4.95 1.33h.01c5.45 0 9.89-4.44 9.89-9.9 0-2.64-1.03-5.13-2.9-7A9.82 9.82 0 0 0 12.04 2.2Zm0 18.06h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.02.79.8-2.95-.19-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.53 3.69-8.22 8.23-8.22 2.2 0 4.26.86 5.81 2.42a8.16 8.16 0 0 1 2.41 5.81c0 4.54-3.69 8.15-8.29 8.15Zm4.51-6.1c-.25-.13-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.09-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.09s.9 2.43 1.02 2.6c.13.17 1.76 2.69 4.27 3.77.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.46-.6 1.67-1.17.21-.58.21-1.07.14-1.17-.06-.11-.23-.17-.48-.3Z"/></svg>';
 var HR_NUM = '01101737531';
@@ -2723,12 +2763,92 @@ function waNum(n) {
     return d;
 }
 function drvAll() {
-    return DRIVERS.concat(DRV_EXTRA.map(function (d) { return { name: d.name, nums: d.nums, extra: true, id: d.id }; }));
+    var list = DRIVERS.map(function (d) { return { name: d.name, nums: d.nums }; });
+    SHARED.forEach(function (d) { list.push({ name: d.name, nums: d.nums, extra: true, id: d.id }); });
+    PENDING.forEach(function (d) {
+        list.push({ name: d.name, nums: d.nums, extra: true, id: d.id, pending: true });
+    });
+    return list;
 }
-function drvSave() {
-    try {
-        localStorage.setItem(DRV_KEY, JSON.stringify(DRV_EXTRA.map(function (d) { return { id: d.id, name: d.name, nums: d.nums }; })));
-    } catch (e) { showToast('المتصفح مش بيحفظ، افتح الصفحة في تاب عادي وجرب', true); }
+
+function drvApply(res) {
+    if (!res || !res.ok || !Array.isArray(res.drivers)) return false;
+    SHARED = res.drivers;
+    drvKeep(DRV_CACHE, SHARED);
+    SHARED_OK = true;
+    SHARED_LAST = Date.now();
+    return true;
+}
+
+function drvSync(cb) {
+    if (SHARED_BUSY) { if (cb) cb(SHARED_OK); return; }
+    SHARED_BUSY = true;
+    drvJsonp({ action: 'list' }, function (res) {
+        SHARED_BUSY = false;
+        if (drvApply(res)) {
+            renderDrivers();
+            drvFlush();
+        } else {
+            SHARED_OK = false;
+            renderDrivers();
+        }
+        if (cb) cb(SHARED_OK);
+    });
+}
+
+function drvFlush() {
+    if (!PENDING.length) return;
+    var item = PENDING[0];
+    var params = (item.op === 'del')
+        ? { action: 'del', id: item.id }
+        : { action: 'add', name: item.name, nums: (item.nums || []).join(',') };
+    drvJsonp(params, function (res) {
+        if (res && res.ok) {
+            PENDING = PENDING.filter(function (p) { return p.id !== item.id; });
+            drvKeep(DRV_PEND, PENDING);
+            drvApply(res);
+            renderDrivers();
+            drvFlush();
+        }
+    });
+}
+
+function drvAdd(name, num) {
+    var tmp = { op: 'add', id: 'p' + Date.now(), name: name, nums: [num] };
+    PENDING.push(tmp);
+    drvKeep(DRV_PEND, PENDING);
+    renderDrivers();
+    drvJsonp({ action: 'add', name: name, nums: num }, function (res) {
+        if (res && res.ok) {
+            PENDING = PENDING.filter(function (p) { return p.id !== tmp.id; });
+            drvKeep(DRV_PEND, PENDING);
+            drvApply(res);
+        } else {
+            showToast('مش قادر أوصل للسيرفر — الرقم محفوظ على الجهاز وهيتزامن لوحده', true);
+        }
+        renderDrivers();
+    });
+}
+
+function drvDel(id) {
+    if (PENDING.some(function (p) { return p.id === id; })) {
+        PENDING = PENDING.filter(function (p) { return p.id !== id; });
+        drvKeep(DRV_PEND, PENDING);
+        renderDrivers();
+        return;
+    }
+    var before = SHARED.slice();
+    SHARED = SHARED.filter(function (d) { return d.id !== id; });
+    renderDrivers();
+    drvJsonp({ action: 'del', id: id }, function (res) {
+        if (res && res.ok) {
+            drvApply(res);
+        } else {
+            SHARED = before;
+            showToast('مش قادر أمسح دلوقتي — جرّب تاني', true);
+        }
+        renderDrivers();
+    });
 }
 function numBlock(n, name, hr) {
     return '<span class="nblock"><bdi class="nval">' + n + '</bdi>' +
@@ -2749,7 +2869,7 @@ function renderDrivers() {
         return false;
     });
     var hint = document.querySelector('.p-drivers .p-hint');
-    if (hint) hint.textContent = all.length + ' رقم · اضغط للاتصال أو واتساب';
+    if (hint) hint.textContent = all.length + ' رقم · اضغط للاتصال أو واتساب' + (SHARED_OK ? '' : ' · مش متصل بالسيرفر');
     if (!list.length) {
         dList.innerHTML = '<div class="d-empty">مفيش حد بالاسم أو الرقم ده</div>';
         return;
@@ -2758,7 +2878,7 @@ function renderDrivers() {
         var nums = d.nums.map(function (n) { return numBlock(n, d.name, d.hr); }).join('');
         return '<div class="drv' + (d.extra ? ' extra' : '') + (d.hr ? ' hr' : '') + '">' +
             '<span class="drv-top"><span class="drv-nm">' + escHtml(d.name) + '</span>' +
-            (d.extra ? '<span class="drv-tag">مضاف</span><button class="drv-del" type="button" data-del="' + d.id + '" aria-label="امسح الرقم">✕</button>' : '') +
+            (d.extra ? '<span class="drv-tag">' + (d.pending ? 'مستني نت' : 'مضاف') + '</span><button class="drv-del" type="button" data-del="' + d.id + '" aria-label="امسح الرقم">✕</button>' : '') +
             '</span><span class="drv-nums">' + nums + '</span></div>';
     }).join('');
 }
@@ -2790,9 +2910,7 @@ document.getElementById('dSave').addEventListener('click', function () {
     if (!nm) { dErrShow('اكتب الاسم الأول'); dName.focus(); return; }
     if (!/^0[0-9]{9,10}$/.test(raw)) { dErrShow('الرقم لازم يبدأ بـ 0 ويكون 10 أو 11 رقم'); dNum.focus(); return; }
     var dup = drvAll().some(function (d) { return d.nums.indexOf(raw) >= 0; });
-    DRV_EXTRA.push({ id: 'x' + Date.now(), name: nm, nums: [raw] });
-    drvSave();
-    renderDrivers();
+    drvAdd(nm, raw);
     dName.value = ''; dNum.value = ''; dErrShow('');
     dAdd.hidden = true; dAddBtn.classList.remove('on');
     showToast(dup ? 'الرقم موجود قبل كده، بس اتضاف باسم ' + nm : 'اتحفظ ✓');
@@ -2806,11 +2924,19 @@ dList.addEventListener('click', function (e) {
     var b = e.target && e.target.closest ? e.target.closest('[data-del]') : null;
     if (!b) return;
     var id = b.getAttribute('data-del');
-    DRV_EXTRA = DRV_EXTRA.filter(function (d) { return d.id !== id; });
-    drvSave();
-    renderDrivers();
-    showToast('اتشال');
+    drvDel(id);
 });
+
+/* ---------- مزامنة المخزن المشترك ---------- */
+setInterval(function () { if (!document.hidden) drvSync(); }, 120000);
+document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && Date.now() - SHARED_LAST > 30000) drvSync();
+});
+window.addEventListener('focus', function () {
+    if (Date.now() - SHARED_LAST > 30000) drvSync();
+});
+window.addEventListener('online', function () { drvSync(); });
+drvSync();
 
 /* ---------- تبويبات الموبايل ---------- */
 var appEl = document.querySelector('.app');
