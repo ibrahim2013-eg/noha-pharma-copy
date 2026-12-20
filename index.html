@@ -2720,6 +2720,14 @@ var SHARED_BUSY = false;
 var SHARED_LAST = 0;
 try { SHARED = JSON.parse(localStorage.getItem(DRV_CACHE) || '[]') || []; } catch (e) { SHARED = []; }
 if (!Array.isArray(SHARED)) SHARED = [];
+SHARED = SHARED.map(function (d) {
+    var ns = (d.nums || []).map(function (n) {
+        n = String(n).replace(/[^0-9]/g, '');
+        if (n.length === 10 && n.charAt(0) === '1') n = '0' + n;
+        return n;
+    });
+    return { id: d.id, name: d.name, nums: ns, by: d.by, ts: d.ts };
+});
 try { PENDING = JSON.parse(localStorage.getItem(DRV_PEND) || '[]') || []; } catch (e) { PENDING = []; }
 if (!Array.isArray(PENDING)) PENDING = [];
 
@@ -2771,9 +2779,20 @@ function drvAll() {
     return list;
 }
 
+function drvFixNums(list) {
+    return (list || []).map(function (d) {
+        var ns = (d.nums || []).map(function (n) {
+            n = String(n).replace(/[^0-9]/g, '');
+            if (n.length === 10 && n.charAt(0) === '1') n = '0' + n;
+            return n;
+        });
+        return { id: d.id, name: d.name, nums: ns, by: d.by, ts: d.ts };
+    });
+}
+
 function drvApply(res) {
     if (!res || !res.ok || !Array.isArray(res.drivers)) return false;
-    SHARED = res.drivers;
+    SHARED = drvFixNums(res.drivers);
     drvKeep(DRV_CACHE, SHARED);
     SHARED_OK = true;
     SHARED_LAST = Date.now();
