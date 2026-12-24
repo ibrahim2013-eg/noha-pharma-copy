@@ -1067,6 +1067,20 @@ body::before{
 .rh-fee{background:var(--amber-soft)!important;border-color:rgba(138,97,39,.3)!important}
 .rh-fee .nm{color:var(--amber)}
 
+/* ===== مشغل فيديو إنستاباي داخل الصفحة ===== */
+.instapay-player[hidden]{display:none}
+.instapay-player{position:fixed;inset:0;z-index:10001;background:#09090d;color:#fff;display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:contain}
+.instapay-player-bar{flex:none;min-height:52px;display:flex;align-items:center;gap:12px;padding:6px 12px;background:#14141a;border-bottom:1px solid rgba(255,255,255,.12)}
+.instapay-player-close{width:40px;height:40px;flex:none;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:#26262e;color:#fff;font:inherit;font-size:21px;line-height:1;cursor:pointer;touch-action:manipulation}
+.instapay-player-title{font-size:15px;font-weight:800;line-height:1.4}
+.instapay-player-stage{flex:1;min-height:0;display:grid;place-items:center;padding:8px;overflow:hidden}
+.instapay-player video{display:block;width:auto;height:auto;max-width:min(320px,100%);max-height:100%;object-fit:contain;background:#000}
+.pg-video-open{width:100%;border:0;cursor:pointer}
+html.noha-video-open .instapay-player{bottom:calc(var(--noha-tabs-height, 160px) + env(safe-area-inset-bottom, 0px))}
+@media (max-width:1120px){
+  html.noha-video-open #tabs{position:fixed;inset-inline:6px;top:auto;bottom:env(safe-area-inset-bottom, 0px);z-index:10002}
+}
+
 /* ===== تاب برامج مهمة للكول سنتر ===== */
 .p-progs .p-head h2::before{background:var(--teal);box-shadow:0 0 0 3.5px rgba(42,107,123,.16)}
 
@@ -1649,6 +1663,15 @@ body::before{
           <h3 class="pg-name">طريقة الاستخدام</h3>
           <p class="pg-desc">طريقة الاستخدام: حدد النص واضغط <b class="pg-k">F10</b> يتحول للغة التانية.</p>
         </article>
+
+        <article class="pg">
+          <h3 class="pg-name">دليل التحويل عبر إنستاباي</h3>
+          <p class="pg-desc">شرح مرئي لخطوات التحويل من خلال إنستاباي.</p>
+          <button class="pg-dl pg-video-open" id="openInstaPayVideo" type="button" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 10 7-10 7V5Z"/></svg>
+            <span>شاهد الفيديو</span>
+          </button>
+        </article>
       </div>
     </section>
 
@@ -1671,6 +1694,18 @@ body::before{
   </div>
   <div class="mv-thumbs" id="mvThumbs" hidden></div>
   <div class="mv-hint">اسحب بإيدك للتحريك · قرّب بإصبعين للتكبير · دوس مرتين للتكبير · على الآيفون اضغط مطوّل على الصورة واختار «حفظ»</div>
+</div>
+
+<div class="instapay-player" id="instapayPlayer" hidden>
+  <div class="instapay-player-bar">
+    <button class="instapay-player-close" id="instapayVideoClose" type="button" aria-label="قفل الفيديو">✕</button>
+    <span class="instapay-player-title">دليل التحويل عبر إنستاباي</span>
+  </div>
+  <div class="instapay-player-stage">
+    <video id="instapayVideo" controls playsinline preload="metadata" aria-label="دليل التحويل عبر إنستاباي">
+      <source src="instapay-guide.mp4" type="video/mp4">
+    </video>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -3479,7 +3514,7 @@ if ('serviceWorker' in navigator) {
 <script>
 /* زرار الرجوع في الموبايل يقفل الشاشة المفتوحة بس (معاينة نسخ / صورة / نص) */
 (function () {
-  var IDS = ['pv', 'pk', 'sheet'];
+  var IDS = ['pv', 'pk', 'sheet', 'instapayPlayer'];
   var info = {};
   var suppress = false;
 
@@ -3532,6 +3567,38 @@ if ('serviceWorker' in navigator) {
 </script>
 
 <script>
+/* مشغل فيديو إنستاباي: زر الإغلاق والرجوع يوقفان الفيديو ويغلقان الطبقة فقط. */
+(function () {
+  var overlay = document.getElementById('instapayPlayer');
+  var video = document.getElementById('instapayVideo');
+  var open = document.getElementById('openInstaPayVideo');
+  var close = document.getElementById('instapayVideoClose');
+  var tabs = document.getElementById('tabs');
+  if (!overlay || !video || !open || !close) return;
+  function closePlayer() {
+    video.pause();
+    try { video.currentTime = 0; } catch (e) {}
+    overlay.hidden = true;
+    document.documentElement.classList.remove('noha-video-open');
+    document.documentElement.style.removeProperty('--noha-tabs-height');
+    document.documentElement.style.overflow = '';
+  }
+  open.addEventListener('click', function () {
+    if (tabs) document.documentElement.style.setProperty('--noha-tabs-height', Math.ceil(tabs.getBoundingClientRect().height) + 'px');
+    document.documentElement.classList.add('noha-video-open');
+    document.documentElement.style.overflow = 'hidden';
+    overlay.hidden = false;
+    var result = video.play();
+    if (result && result.catch) result.catch(function () {});
+  });
+  close.addEventListener('click', closePlayer);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) closePlayer(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !overlay.hidden) closePlayer(); });
+  video.addEventListener('ended', function () { video.pause(); });
+})();
+</script>
+
+<script>
 /* ── زر الرجوع في الموبايل ──
    أي تاب غير «نسخ سريع» بيبقى طبقة: زر الرجوع بيرجعك للتاب الأول بدل ما يقفل الصفحة.
    والطبقات اللي فوق (معاينة نسخ / صورة / جرعة) بتتقفل الأول زي ما هي. */
@@ -3545,7 +3612,7 @@ if ('serviceWorker' in navigator) {
     var t = document.querySelector('.tab.on');
     return t ? t.getAttribute('data-view') : MAIN;
   }
-  ['pv', 'pk', 'sheet', 'mv'].forEach(function (id) {
+  ['pv', 'pk', 'sheet', 'mv', 'instapayPlayer'].forEach(function (id) {
     var el = document.getElementById(id);
     if (!el || !window.MutationObserver) return;
     new MutationObserver(function () { if (el.hidden) lastOverlayClose = Date.now(); })
