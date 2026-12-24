@@ -1464,6 +1464,13 @@ html.noha-video-open .instapay-player{bottom:calc(var(--noha-tabs-height, 160px)
         </button>
 
       </div>
+      <div class="tiles">
+        <button class="tile t-teal wide" type="button" data-instapay-open aria-haspopup="dialog">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 10 7-10 7V5Z"/></svg></span>
+          <span class="txt"><span class="nm">دليل التحويل عبر إنستاباي</span><span class="ds">شرح مرئي لخطوات التحويل من خلال إنستاباي</span></span>
+          <span class="pill open">شاهد الفيديو</span>
+        </button>
+      </div>
     </section>
 
     <!-- مواقع الفروع -->
@@ -1667,7 +1674,7 @@ html.noha-video-open .instapay-player{bottom:calc(var(--noha-tabs-height, 160px)
         <article class="pg">
           <h3 class="pg-name">دليل التحويل عبر إنستاباي</h3>
           <p class="pg-desc">شرح مرئي لخطوات التحويل من خلال إنستاباي.</p>
-          <button class="pg-dl pg-video-open" id="openInstaPayVideo" type="button" aria-haspopup="dialog">
+          <button class="pg-dl pg-video-open" id="openInstaPayVideo" type="button" data-instapay-open aria-haspopup="dialog">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 10 7-10 7V5Z"/></svg>
             <span>شاهد الفيديو</span>
           </button>
@@ -3571,26 +3578,35 @@ if ('serviceWorker' in navigator) {
 (function () {
   var overlay = document.getElementById('instapayPlayer');
   var video = document.getElementById('instapayVideo');
-  var open = document.getElementById('openInstaPayVideo');
+  var opens = document.querySelectorAll('[data-instapay-open]');
   var close = document.getElementById('instapayVideoClose');
   var tabs = document.getElementById('tabs');
-  if (!overlay || !video || !open || !close) return;
-  function closePlayer() {
+  if (!overlay || !video || !opens.length || !close) return;
+  function cleanupPlayer() {
     video.pause();
     try { video.currentTime = 0; } catch (e) {}
-    overlay.hidden = true;
     document.documentElement.classList.remove('noha-video-open');
     document.documentElement.style.removeProperty('--noha-tabs-height');
     document.documentElement.style.overflow = '';
   }
-  open.addEventListener('click', function () {
-    if (tabs) document.documentElement.style.setProperty('--noha-tabs-height', Math.ceil(tabs.getBoundingClientRect().height) + 'px');
-    document.documentElement.classList.add('noha-video-open');
-    document.documentElement.style.overflow = 'hidden';
-    overlay.hidden = false;
-    var result = video.play();
-    if (result && result.catch) result.catch(function () {});
+  function closePlayer() {
+    cleanupPlayer();
+    overlay.hidden = true;
+  }
+  Array.prototype.forEach.call(opens, function (open) {
+    open.addEventListener('click', function () {
+      if (tabs) document.documentElement.style.setProperty('--noha-tabs-height', Math.ceil(tabs.getBoundingClientRect().height) + 'px');
+      document.documentElement.classList.add('noha-video-open');
+      document.documentElement.style.overflow = 'hidden';
+      overlay.hidden = false;
+      var result = video.play();
+      if (result && result.catch) result.catch(function () {});
+    });
   });
+  if (window.MutationObserver) {
+    new MutationObserver(function () { if (overlay.hidden) cleanupPlayer(); })
+      .observe(overlay, { attributes: true, attributeFilter: ['hidden'] });
+  }
   close.addEventListener('click', closePlayer);
   overlay.addEventListener('click', function (e) { if (e.target === overlay) closePlayer(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !overlay.hidden) closePlayer(); });
