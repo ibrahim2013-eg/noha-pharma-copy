@@ -1189,6 +1189,10 @@ body::before{
 .pv-actions button{flex:1;min-height:50px;border-radius:14px;border:1px solid var(--line2);background:#fff;color:var(--ink);font-family:inherit;font-size:16px;font-weight:800;cursor:pointer}
 .pv-actions .pv-copy{background:var(--brand);border-color:var(--brand);color:#fff}
 .pv-actions .pv-copy.done{background:var(--brand2);border-color:var(--brand2)}
+.pv-dose-row{padding:10px 16px 0;border-top:0}
+.pv-dose-row[hidden]{display:none}
+.pv-actions .pv-dose{background:var(--brand-soft);border-color:rgba(31,111,87,.4);color:#165c47}
+.pv-actions .pv-dose:active{background:#d3e9de}
 .pv-src{display:none !important}
 .pv-nocopy .num{cursor:default;pointer-events:none}
 .brand-title{display:block;text-align:center;width:100%;font-size:clamp(21px,5.4vw,30px);font-weight:800;color:var(--brand);letter-spacing:.4px;line-height:1.2;margin-top:8px}
@@ -1395,10 +1399,11 @@ body::before{
           <span class="pill open">فتح</span>
         </button>
 
-        <button class="tile t-weg wide" data-act="wegovy" type="button">
+        <button class="tile t-weg wide" data-act="pvwegovy" type="button">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 3.4h4.8v3.1l1.9 2.7a3.5 3.5 0 0 1 .6 1.9v8.5a1.8 1.8 0 0 1-1.8 1.8H8.9a1.8 1.8 0 0 1-1.8-1.8v-8.5a3.5 3.5 0 0 1 .6-1.9l1.9-2.7V3.4Z"/><path d="M9.7 12.6h4.6"/></svg></span>
-          <span class="txt"><span class="nm">حساب جرعة الويجوفي</span><span class="ds">افتح جدول الدرجات</span></span>
-          <span class="pill open">فتح</span>
+          <span class="txt"><span class="nm">عرض الويجوفي وجدول الجرعات</span><span class="ds">الأسعار والعرض واستلام العبوة التالتة، وجدول الجرعات من جوه</span></span>
+          <span class="pill">نسخ</span>
+          <span class="check">✓ تم النسخ</span>
         </button>
 
         <button class="tile wide" data-act="nicorettechart" type="button">
@@ -1440,13 +1445,6 @@ body::before{
         <button class="tile wide" data-act="pvtransfers" type="button">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="4" width="17.6" height="16" rx="2.4"/><path d="M3.2 9.6h17.6M3.2 14.8h17.6M9.6 9.6V20"/></svg></span>
           <span class="txt"><span class="nm">نظام التحويلات بين الفروع</span><span class="ds">خط سير التحويلات الصباحية والمسائية</span></span>
-          <span class="pill">نسخ</span>
-          <span class="check">✓ تم النسخ</span>
-        </button>
-
-        <button class="tile wide" data-act="pvwegovy" type="button">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="4" width="17.6" height="16" rx="2.4"/><path d="M3.2 9.6h17.6M3.2 14.8h17.6M9.6 9.6V20"/></svg></span>
-          <span class="txt"><span class="nm">عرض ال <bdi>Wegovy</bdi></span><span class="ds">الأسعار والعرض الحالي واستلام العبوة التالتة</span></span>
           <span class="pill">نسخ</span>
           <span class="check">✓ تم النسخ</span>
         </button>
@@ -3005,10 +3003,12 @@ document.addEventListener('keydown', function (e) {
   var thumbs = document.getElementById('mvThumbs');
   var MV_MOUNJARO = { g: 'MOUNJARO_IMG', f: 'mounjaro-chart.js', t: 'حساب جرعة المونجارو', d: 'حساب-جرعة-المونجارو.jpg' };
   var MV_SAXENDA = { g: 'SAXENDA_IMG', f: 'saxenda-chart.js', t: 'حساب جرعة الساكسيندا', d: 'حساب-جرعة-الساكسيندا.jpg' };
+  var MV_WEGOVY_PRICE = { g: 'WEGOVY_PRICE_IMG', f: 'wegovy-price-chart.js', t: 'أسعار Wegovy وعدد الكليكات', d: 'أسعار-Wegovy.jpg' };
   var MV_WEGOVY = {
-    g: 'WEGOVY_PRICE_IMG', f: 'wegovy-price-chart.js', t: 'أسعار Wegovy وعدد الكليكات', d: 'أسعار-Wegovy.jpg',
-    more: [{ g: 'WEGOVY_IMG', f: 'wegovy-chart.js', t: 'حساب جرعة الويجوفي', d: 'حساب-جرعة-الويجوفي.jpg' }]
+    g: 'WEGOVY_IMG', f: 'wegovy-chart.js', t: 'جدول جرعات الويجوفي', d: 'حساب-جرعة-الويجوفي.jpg',
+    more: [MV_WEGOVY_PRICE]
   };
+  window.openWegovyDose = function () { open(MV_WEGOVY); };
   var MV_NASAL = { g: 'NASAL_IMG', f: 'nasal-chart.js', t: 'اختيار نوع بخاخ مياه البحر المناسب', d: 'اختيار-بخاخ-مياه-البحر.jpg' };
   var MV_NICORETTE = { g: 'NICORETTE_IMG', f: 'nicorette-chart.js', t: 'جرعات Nicorette', d: 'جرعات-Nicorette.jpg' };
   var MV_CAST = { g: 'CAST_IMG', f: 'cast-chart.js', t: 'مقاس صندل الجبس', d: 'مقاس-صندل-الجبس.jpg' };
@@ -3079,7 +3079,7 @@ document.addEventListener('keydown', function (e) {
     buildThumbs(cur);
     showAt(0);
   }
-  var CHART_ACTS = { dose: MV_MOUNJARO, saxenda: MV_SAXENDA, wegovy: MV_WEGOVY, nasalchart: MV_NASAL, nicorettechart: MV_NICORETTE, castchart: MV_CAST, rabphoto: MV_RAB, rhchart: MV_RH };
+  var CHART_ACTS = { dose: MV_MOUNJARO, saxenda: MV_SAXENDA, nasalchart: MV_NASAL, nicorettechart: MV_NICORETTE, castchart: MV_CAST, rabphoto: MV_RAB, rhchart: MV_RH };
   Object.keys(CHART_ACTS).forEach(function (act) {
     var els = document.querySelectorAll('[data-act="' + act + '"]');
     for (var i = 0; i < els.length; i++) {
@@ -3330,6 +3330,9 @@ document.addEventListener('keydown', function (e) {
   <div class="pv-box" role="dialog" aria-modal="true" aria-labelledby="pvTitle">
     <div class="pv-head"><h3 id="pvTitle">معاينة النص</h3><button class="pv-x" id="pvX" type="button" aria-label="قفل">✕</button></div>
     <pre class="pv-body" id="pvBody"></pre>
+    <div class="pv-actions pv-dose-row" id="pvDoseRow" hidden>
+      <button class="pv-dose" id="pvDose" type="button">شوف جدول جرعات الويجوفي</button>
+    </div>
     <div class="pv-actions">
       <button class="pv-copy" id="pvCopy" type="button">نسخ</button>
       <button id="pvClose" type="button">قفل</button>
@@ -3345,17 +3348,33 @@ document.addEventListener('keydown', function (e) {
   var pvCopy = document.getElementById('pvCopy');
   var pvText = '';
 
-  function closePv() { pv.hidden = true; pvCopy.classList.remove('done'); pvCopy.textContent = 'نسخ'; }
-  function openPv(title, text) {
+  var pvDoseRow = document.getElementById('pvDoseRow');
+  function closePv() { pv.hidden = true; pvCopy.classList.remove('done'); pvCopy.textContent = 'نسخ'; if (pvDoseRow) pvDoseRow.hidden = true; }
+  function openPv(title, text, opts) {
     pvText = text || '';
     pvTitle.textContent = title;
     pvBody.textContent = pvText;
+    if (pvDoseRow) pvDoseRow.hidden = !(opts && opts.dose);
     pv.hidden = false;
     pvCopy.classList.remove('done');
     pvCopy.textContent = 'نسخ';
     pvBody.scrollTop = 0;
   }
   window.openPv = openPv;
+
+  var pvDose = document.getElementById('pvDose');
+  if (pvDose) pvDose.addEventListener('click', function () {
+    var done = false;
+    function openDose() {
+      if (done) return;
+      done = true;
+      window.removeEventListener('popstate', openDose);
+      if (window.openWegovyDose) window.openWegovyDose();
+    }
+    window.addEventListener('popstate', openDose);
+    closePv();
+    setTimeout(function () { if (pv.hidden) openDose(); }, 250);
+  });
 
   document.getElementById('pvX').addEventListener('click', closePv);
   document.getElementById('pvClose').addEventListener('click', closePv);
@@ -3435,7 +3454,7 @@ document.addEventListener('keydown', function (e) {
     pvbranches: function () { openPv('أرقام الفروع', branchesText()); },
     pvdrivers: function () { openPv('أرقام الدليفري', driversText()); },
     pvrabies: function () { openPv('مراكز تطعيم السعار', rabiesText()); },
-    pvwegovy: function () { openPv('عرض ال Wegovy', COPY_DATA.wegovyOffer); },
+    pvwegovy: function () { openPv('عرض الويجوفي وجدول الجرعات', COPY_DATA.wegovyOffer, { dose: true }); },
     pvtransfers: function () { openPv('نظام التحويلات بين الفروع', COPY_DATA.transfers); }
   };
 
