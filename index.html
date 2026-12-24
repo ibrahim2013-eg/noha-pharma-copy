@@ -1070,9 +1070,18 @@ body::before{
 /* ===== مشغل فيديو إنستاباي داخل الصفحة ===== */
 .instapay-player[hidden]{display:none}
 .instapay-player{position:fixed;inset:0;z-index:10001;background:#09090d;color:#fff;display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:contain}
-.instapay-player-bar{flex:none;min-height:52px;display:flex;align-items:center;gap:12px;padding:6px 12px;background:#14141a;border-bottom:1px solid rgba(255,255,255,.12)}
+.instapay-player-bar{flex:none;min-height:52px;display:flex;align-items:center;gap:8px;padding:6px 10px;background:#14141a;border-bottom:1px solid rgba(255,255,255,.12)}
 .instapay-player-close{width:40px;height:40px;flex:none;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:#26262e;color:#fff;font:inherit;font-size:21px;line-height:1;cursor:pointer;touch-action:manipulation}
-.instapay-player-title{font-size:15px;font-weight:800;line-height:1.4}
+.instapay-player-title{flex:1;min-width:0;font-size:14px;font-weight:800;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.instapay-player-copy.tile{position:relative;flex:none;width:auto;min-width:58px;height:40px;min-height:40px;padding:6px 10px;border:1px solid rgba(255,255,255,.22);border-radius:10px;background:var(--brand);color:#fff;font:inherit;font-size:14px;font-weight:800;line-height:1.2;text-align:center;white-space:nowrap;overflow:hidden;box-shadow:none;touch-action:manipulation}
+.instapay-player-copy.tile:active{transform:scale(.97);background:#175d49}
+.instapay-player-copy.tile.ok{background:#f3fbf7;border-color:rgba(44,139,108,.6);color:#12795a}
+.instapay-player-copy.tile .check{z-index:1;font-size:12px;padding:4px}
+@media (max-width:380px){
+  .instapay-player-bar{gap:6px;padding:6px 8px}
+  .instapay-player-title{font-size:13px}
+  .instapay-player-copy.tile{min-width:54px;padding:6px 8px}
+}
 .instapay-player-stage{flex:1;min-height:0;display:grid;place-items:center;padding:8px;overflow:hidden}
 .instapay-player video{display:block;width:auto;height:auto;max-width:min(320px,100%);max-height:100%;object-fit:contain;background:#000}
 .pg-video-open{width:100%;border:0;cursor:pointer}
@@ -1707,6 +1716,10 @@ html.noha-video-open .instapay-player{bottom:calc(var(--noha-tabs-height, 160px)
   <div class="instapay-player-bar">
     <button class="instapay-player-close" id="instapayVideoClose" type="button" aria-label="قفل الفيديو">✕</button>
     <span class="instapay-player-title">دليل التحويل عبر إنستاباي</span>
+    <button class="tile instapay-player-copy" id="instapayVideoCopy" type="button" aria-label="نسخ رابط الفيديو">
+      <span class="instapay-copy-label">نسخ</span>
+      <span class="check">✓ تم النسخ</span>
+    </button>
   </div>
   <div class="instapay-player-stage">
     <video id="instapayVideo" controls playsinline preload="metadata" aria-label="دليل التحويل عبر إنستاباي">
@@ -3580,8 +3593,9 @@ if ('serviceWorker' in navigator) {
   var video = document.getElementById('instapayVideo');
   var opens = document.querySelectorAll('[data-instapay-open]');
   var close = document.getElementById('instapayVideoClose');
+  var copyButton = document.getElementById('instapayVideoCopy');
   var tabs = document.getElementById('tabs');
-  if (!overlay || !video || !opens.length || !close) return;
+  if (!overlay || !video || !opens.length || !close || !copyButton) return;
   function cleanupPlayer() {
     video.pause();
     try { video.currentTime = 0; } catch (e) {}
@@ -3607,6 +3621,12 @@ if ('serviceWorker' in navigator) {
     new MutationObserver(function () { if (overlay.hidden) cleanupPlayer(); })
       .observe(overlay, { attributes: true, attributeFilter: ['hidden'] });
   }
+  copyButton.addEventListener('click', function () {
+    var source = video.querySelector('source');
+    var videoUrl = video.currentSrc || (source && source.src);
+    if (!videoUrl) return;
+    executeCopy(new URL(videoUrl, window.location.href).href, copyButton);
+  });
   close.addEventListener('click', closePlayer);
   overlay.addEventListener('click', function (e) { if (e.target === overlay) closePlayer(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !overlay.hidden) closePlayer(); });
