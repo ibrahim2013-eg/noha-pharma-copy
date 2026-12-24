@@ -3531,5 +3531,52 @@ if ('serviceWorker' in navigator) {
 })();
 </script>
 
+<script>
+/* ── زر الرجوع في الموبايل ──
+   أي تاب غير «نسخ سريع» بيبقى طبقة: زر الرجوع بيرجعك للتاب الأول بدل ما يقفل الصفحة.
+   والطبقات اللي فوق (معاينة نسخ / صورة / جرعة) بتتقفل الأول زي ما هي. */
+(function () {
+  if (window.__nohaTabBack) return;
+  window.__nohaTabBack = true;
+  var TABS = document.getElementById('tabs');
+  if (!TABS) return;
+  var MAIN = 'copy', pushed = false, suppress = false, lastOverlayClose = 0;
+  function activeTab() {
+    var t = document.querySelector('.tab.on');
+    return t ? t.getAttribute('data-view') : MAIN;
+  }
+  ['pv', 'pk', 'sheet', 'mv'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el || !window.MutationObserver) return;
+    new MutationObserver(function () { if (el.hidden) lastOverlayClose = Date.now(); })
+      .observe(el, { attributes: true, attributeFilter: ['hidden'] });
+  });
+  TABS.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('.tab') : null;
+    if (!b || suppress) return;
+    var v = b.getAttribute('data-view');
+    if (v === MAIN) {
+      if (pushed) { pushed = false; try { history.back(); } catch (err) {} }
+      return;
+    }
+    if (!pushed) {
+      pushed = true;
+      try { history.pushState({ nohaTab: 1 }, ''); } catch (err) { pushed = false; }
+    }
+  }, true);
+  window.addEventListener('popstate', function () {
+    setTimeout(function () {
+      if (Date.now() - lastOverlayClose < 400) return;   /* طبقة أعلى اتقفلت للتو */
+      if (activeTab() !== MAIN) {
+        pushed = false; suppress = true;
+        var t = document.querySelector('.tab[data-view="' + MAIN + '"]');
+        if (t) t.click();
+        setTimeout(function () { suppress = false; }, 0);
+      } else { pushed = false; }
+    }, 30);
+  });
+})();
+</script>
+
 </body>
                         </html>
