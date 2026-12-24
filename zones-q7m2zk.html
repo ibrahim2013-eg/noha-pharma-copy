@@ -862,5 +862,21 @@
   window.addEventListener('resize', function () { setTimeout(function () { map.invalidateSize(false); }, 150); });
 })();
 </script>
+
+<script>
+/* زر الرجوع في الموبايل: يقفل نافذة التأكيد، وبعدها لوحة النطاق، وما يسيبش الصفحة أبداً. */
+(function () {
+  function guard() { try { history.pushState({ app: 1 }, ''); } catch (e) { } }
+  guard();
+  window.addEventListener('popstate', function () {
+    try {
+      var ask = document.getElementById('ask');
+      if (ask && !ask.hidden) { document.getElementById('askNo').click(); }
+      else if (document.body.classList.contains('sheet-open')) { document.getElementById('backToMap').click(); }
+    } catch (e) { }
+    guard();
+  });
+})();
+</script>
 </body>
 </html>

@@ -341,5 +341,20 @@
   window.addEventListener('resize', function () { setTimeout(function () { map.invalidateSize(false); }, 150); });
 })();
 </script>
+
+<script>
+/* زر الرجوع في الموبايل: يقفل شاشة اللينك، وما يسيبش الصفحة أبداً. */
+(function () {
+  function guard() { try { history.pushState({ app: 1 }, ''); } catch (e) { } }
+  guard();
+  window.addEventListener('popstate', function () {
+    try {
+      var s = document.getElementById('sheet');
+      if (s && !s.hidden) { s.hidden = true; }
+    } catch (e) { }
+    guard();
+  });
+})();
+</script>
 </body>
 </html>
