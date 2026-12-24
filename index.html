@@ -3576,6 +3576,23 @@ if ('serviceWorker' in navigator) {
     }, 30);
   });
 })();
+
+(function(){
+  if (window.__nohaRootBack) return;
+  window.__nohaRootBack = true;
+  function atHome(){
+    var t=document.querySelector('.tab.on');
+    return !t || t.getAttribute('data-view') === 'copy';
+  }
+  try { history.pushState({nohaRoot:1}, ''); } catch (err) {}
+  window.addEventListener('popstate', function(){
+    setTimeout(function(){
+      if (atHome()) {
+        try { history.pushState({nohaRoot:1}, ''); } catch (err) {}
+      }
+    }, 60);
+  });
+})();
 </script>
 
 </body>
